@@ -1,4 +1,5 @@
 exclude = [
+  "\\{\\{",
   "localhost",
   "127\\.0\\.0\\.1",
   "example\\.com",
@@ -10,4 +11,3 @@ exclude_path = [
 ]
 max_retries = 2
 retry_wait_time = 2
-fail = true

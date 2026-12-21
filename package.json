@@ -15,10 +15,18 @@
     "docs:build": "npm run build --workspace docs",
     "docs:preview": "npm run preview --workspace docs",
     "lint:md": "markdownlint-cli2 \"**/*.{md,mdx}\" \"#node_modules\" \"#docs/dist\" \"#docs/.astro\" \"#CHANGELOG.md\"",
+    "lint:yaml": "yamllint -c .yamllint.yml .github",
+    "lint:actions": "zizmor .github/workflows",
+    "lint:spell": "typos",
+    "lint:links": "lychee --config .lychee.toml \"**/*.md\"",
+    "lighthouse": "lhci autorun",
+    "hooks:install": "node scripts/install-hooks.mjs",
     "brand:export": "node scripts/render-brand.mjs",
     "check": "npm run lint:md && npm run docs:build"
   },
   "devDependencies": {
+    "@lhci/cli": "^0.18.0",
+    "lefthook": "^2.3.3",
     "markdownlint-cli2": "^0.25.0",
     "opentype.js": "^2.0.2",
     "sharp": "^0.35.6"
