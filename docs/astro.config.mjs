@@ -18,6 +18,8 @@ const site = cfPagesUrl || (hasPlaceholders ? 'http://localhost:4321' : `https:/
 const base = cfPagesUrl || hasPlaceholders ? '/' : `/${projectName}`;
 const projectTitle = process.env.PROJECT_TITLE || '{{PROJECT_TITLE}}';
 const projectDescription = process.env.PROJECT_DESCRIPTION || '{{DESCRIPTION}}';
+const baseForUrl = base.endsWith('/') ? base : `${base}/`;
+const ogImage = new URL(`${baseForUrl}brand/og-default.png`, site).href;
 
 export default defineConfig({
   site,
@@ -42,6 +44,15 @@ export default defineConfig({
       editLink: {
         baseUrl: `https://github.com/${owner}/${projectName}/edit/production/docs/`,
       },
+      favicon: '/favicon.svg',
+      head: [
+        { tag: 'meta', attrs: { property: 'og:image', content: ogImage } },
+        { tag: 'meta', attrs: { property: 'og:image:width', content: '1200' } },
+        { tag: 'meta', attrs: { property: 'og:image:height', content: '630' } },
+        { tag: 'meta', attrs: { property: 'og:image:alt', content: 'Prelude: Start every repository on the right note.' } },
+        { tag: 'meta', attrs: { name: 'twitter:card', content: 'summary_large_image' } },
+        { tag: 'meta', attrs: { name: 'twitter:image', content: ogImage } },
+      ],
       customCss: ['./src/styles/custom.css'],
       lastUpdated: true,
     }),
