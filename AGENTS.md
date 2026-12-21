@@ -7,7 +7,7 @@ These rules come from Vion, the repository owner. When something here is unclear
 ## 1. Current state
 
 - The public repo `vionxmeren/prelude` exists. Permanent branches: `production` (default) and `development`. Work on `feature/*` branches from `development`; open PRs into `development`.
-- Phase 0 is done: repo-local Git identity and GPG signing are configured, and the GPG key is imported. The current build step is Phase 1 (repository skeleton and docs scaffold).
+- Phase 0 is done: repo-local Git identity and GPG signing are configured, the GPG key is imported, and commit `90cc273` shows Verified on GitHub. Phase 1 (repository skeleton and docs scaffold) is merged into `development` (PR #1, commit `6660743`). Phase 2 (brand kit) is in progress on `feature/phase-2-brand-kit`.
 - `plan.md` and `references/` live in the planning workspace outside this repo and are never committed. Follow the current phase in the plan unless Vion says otherwise.
 - Every GitHub write still needs Vion's explicit OK. Vion merges PRs; the agent never merges.
 - Never create a `main` branch. When initializing any repo, verify the default branch is `production` before adding content. The account default branch setting did not apply to `gh repo create --add-readme`: that repo started with `main`, which was renamed to `production`, set as default, and removed on 2026-12-21.
@@ -128,9 +128,9 @@ Use repo-local Git settings only. Never change global Git config. Never generate
 | `commit.gpgsign` | `true` |
 | `gpg.format` | `openpgp` |
 
-- GPG key (imported and verified 2026-12-21): "X-San Personal" / `xeivia@proton.me <xeivia@proton.me>`, primary key ID `8131E473AF27DE8D`, fingerprint `22B954639CA223FC2097F08F8131E473AF27DE8D`, created 2026-09-16, capabilities `[SC]` (ed25519, signs); subkey `6EE5FDAF30B24104` is `[E]` (cv25519, encryption only), created 2026-09-16. Public key added to GitHub 2026-10-15. Sign with the primary key only. Do not append `!` or use the encryption subkey for signing.
-- The secret key was imported into this Windows profile's GnuPG keyring on 2026-12-21 with Vion's explicit OK. The key file stays in Vion's Vault outside this repository. Do not copy it, read it into output, or commit it. Never generate a replacement key. If direct gpg calls fail with the keyboxd error, run gpg through Git Bash (`C:\Users\xeivi\AppData\Local\Programs\Git\bin\bash.exe -lc 'gpg ...'`) to start keyboxd, then retry.
-- Repo-local config is set only after the repository exists at Phase 0, never before. Do not change global Git config.
+- GPG key (imported and verified 2026-12-21): primary key ID `8131E473AF27DE8D`, fingerprint `22B954639CA223FC2097F08F8131E473AF27DE8D`, created 2026-09-16, capabilities `[SC]` (ed25519, signs); subkey `6EE5FDAF30B24104` is `[E]` (cv25519, encryption only), created 2026-09-16. UIDs: `xeivia@proton.me <xeivia@proton.me>` and `X-San <334258332+vionxmeren@users.noreply.github.com>`. Commits must use the noreply UID email so GitHub verifies them without exposing the Proton address as the commit author. The updated public key with both UIDs was uploaded to GitHub on 2026-12-21; commit `90cc273` is Verified. Sign with the primary key only. Do not append `!` or use the encryption subkey for signing.
+- The secret key was imported into this Windows profile's GnuPG keyring on 2026-12-21 with Vion's explicit OK. Vault copies live at `C:\Users\xeivi\Vault\Secure\gpg\privatekey.asc` and `C:\Users\xeivi\Vault\Secure\gpg\publickey.asc` (both UIDs; never commit either file). Do not copy the private key into the repo, read it into output, or commit it. Never generate a replacement key. If direct gpg calls fail with the keyboxd error, run gpg through Git Bash (`C:\Users\xeivi\AppData\Local\Programs\Git\bin\bash.exe -lc 'gpg ...'`) to start keyboxd, then retry.
+- Repo-local config is set in the `prelude` clone. Do not change global Git config.
 - Run these commands inside the repository after cloning:
 
 ```sh
@@ -142,7 +142,7 @@ git config --local gpg.format openpgp
 ```
 
 - Verify signing with `git log --show-signature -1` and check that GitHub shows the commit as Verified.
-- Checking keys with `gh gpg-key list` needs the `read:gpg_key` scope (`gh auth refresh -s read:gpg_key`, with Vion's OK) or a look in GitHub Settings. Upload the public key with `gh gpg-key add <file>` only if it is missing and only with explicit OK from Vion. Both are GitHub-side actions.
+- The public key is already on GitHub with both UIDs (`https://github.com/vionxmeren.gpg`). If it ever needs updating, upload `gpg\publickey.asc` in GitHub Settings with Vion's explicit OK; checking keys via `gh` needs the `read:gpg_key` scope or a look in GitHub Settings.
 - GitHub signed squash merges are used as well. Both protected branches require signed commits.
 
 ## 10. Prelude-specific rules
@@ -160,11 +160,11 @@ git config --local gpg.format openpgp
 
 ## 11. Remaining open items: stop and ask Vion
 
-1. First signed commit: verify the first signed commit on the feature branch and confirm GitHub shows it as Verified. The matching public key is already on GitHub (checked 2026-12-21 at `https://github.com/vionxmeren.gpg`), so no upload was needed.
+1. Open PR review and merge: Vion reviews and merges each feature PR into `development`. The agent never merges.
 2. Release flow with squash merges: verify the `development` to `production` release PR flow, release-please branch behavior, and the back-merge PR with a real test in Phase 7. Adjust if the release PR diff or checks misbehave.
 3. Cloudflare details: Cloudflare Pages and the Web Analytics token are set up at B5 / Phase 9.
 
-Resolved on 2026-12-21: the `prelude` repo exists with `production` as default and `development` created; release-please and Dependabot branches are allowed as short-lived bot exceptions; Dependabot auto-merge stays for patch/minor PRs into `development`; the GPG secret key was imported and verified (primary key signs, subkey encrypts only); repo-local Git identity and signing config are set in the clone; the public key is already on GitHub; reading public pages is fine; em dashes were swept from `plan.md`; and the Vion voice profile was confirmed (section 8).
+Resolved on 2026-12-21: the `prelude` repo exists with `production` as default and `development` created; release-please and Dependabot branches are allowed as short-lived bot exceptions; Dependabot auto-merge stays for patch/minor PRs into `development`; the GPG secret key was imported and verified (primary key signs, subkey encrypts only); the noreply UID was added to the key and the updated public key uploaded to GitHub; commit `90cc273` is Verified; repo-local Git identity and signing config are set in the clone; the Vault `Secure` folder was reorganised; reading public pages is fine; em dashes were swept from `plan.md`; and the Vion voice profile was confirmed (section 8).
 
 ## 12. When rules change
 

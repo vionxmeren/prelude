@@ -15,9 +15,12 @@
     "docs:build": "npm run build --workspace docs",
     "docs:preview": "npm run preview --workspace docs",
     "lint:md": "markdownlint-cli2 \"**/*.{md,mdx}\" \"#node_modules\" \"#docs/dist\" \"#docs/.astro\" \"#CHANGELOG.md\"",
+    "brand:export": "node scripts/render-brand.mjs",
     "check": "npm run lint:md && npm run docs:build"
   },
   "devDependencies": {
-    "markdownlint-cli2": "^0.25.0"
+    "markdownlint-cli2": "^0.25.0",
+    "opentype.js": "^2.0.2",
+    "sharp": "^0.35.6"
   }
 }
