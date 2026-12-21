@@ -15,12 +15,16 @@
     "docs:build": "npm run build --workspace docs",
     "docs:preview": "npm run preview --workspace docs",
     "lint:md": "markdownlint-cli2 \"**/*.{md,mdx}\" \"#node_modules\" \"#docs/dist\" \"#docs/.astro\" \"#CHANGELOG.md\"",
+    "lint:i18n": "node scripts/check-i18n.mjs",
+    "test": "node --test scripts/",
     "brand:export": "node scripts/render-brand.mjs",
-    "check": "npm run lint:md && npm run docs:build"
+    "check": "npm run lint:md && npm run lint:i18n && npm test && npm run docs:build"
   },
   "devDependencies": {
     "markdownlint-cli2": "^0.25.0",
+    "mdast-util-from-markdown": "^2.0.2",
     "opentype.js": "^2.0.2",
-    "sharp": "^0.35.6"
+    "sharp": "^0.35.6",
+    "unist-util-visit": "^5.0.0"
   }
 }
