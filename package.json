@@ -1,0 +1,23 @@
+{
+  "name": "prelude",
+  "version": "0.0.0",
+  "private": true,
+  "description": "{{DESCRIPTION}}",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "workspaces": [
+    "docs"
+  ],
+  "scripts": {
+    "docs:dev": "npm run dev --workspace docs",
+    "docs:build": "npm run build --workspace docs",
+    "docs:preview": "npm run preview --workspace docs",
+    "lint:md": "markdownlint-cli2 \"**/*.{md,mdx}\" \"#node_modules\" \"#docs/dist\" \"#docs/.astro\" \"#CHANGELOG.md\"",
+    "check": "npm run lint:md && npm run docs:build"
+  },
+  "devDependencies": {
+    "markdownlint-cli2": "^0.25.0"
+  }
+}
