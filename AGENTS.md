@@ -7,7 +7,7 @@ These rules come from Vion, the repository owner. When something here is unclear
 ## 1. Current state
 
 - The public repo `vionxmeren/prelude` exists. Permanent branches: `production` (default) and `development`. Work on `feature/*` branches from `development`; open PRs into `development`.
-- Phase 0 is done: repo-local Git identity and GPG signing are configured, the GPG key is imported, and commit `90cc273` shows Verified on GitHub. Phase 1 (repository skeleton and docs scaffold) is merged into `development` (PR #1, commit `6660743`). Phase 2 (brand kit) is in progress on `feature/phase-2-brand-kit`.
+- Phase 0 is done: repo-local Git identity and GPG signing are configured, the GPG key is imported, and commits are Verified on GitHub. Phase 1 (skeleton and docs scaffold) is merged into `development` (PR #1, commit `6660743`). Phase 2 (brand kit) is merged (PR #2, commit `3538c57`). Phase 3 (English health files) is in progress on `feature/phase-3-health-files`.
 - `plan.md` and `references/` live in the planning workspace outside this repo and are never committed. Follow the current phase in the plan unless Vion says otherwise.
 - Every GitHub write still needs Vion's explicit OK. Vion merges PRs; the agent never merges.
 - Never create a `main` branch. When initializing any repo, verify the default branch is `production` before adding content. The account default branch setting did not apply to `gh repo create --add-readme`: that repo started with `main`, which was renamed to `production`, set as default, and removed on 2026-12-21.
