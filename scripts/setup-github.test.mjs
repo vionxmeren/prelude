@@ -529,6 +529,8 @@ test('dry-run for the template itself skips TEMPLATE_REPO and sets the template 
       .filter((call) => call.endpoint && call.endpoint.endsWith('/actions/variables'))
       .map((call) => call.payload.name);
     assert.deepEqual(varNames, ['PROJECT_TITLE', 'PROJECT_DESCRIPTION']);
+    const secretCalls = variableStep.calls.filter((call) => call.argv);
+    assert.equal(secretCalls.length, 0);
     assert.match(variableStep.notes.join(' '), /TEMPLATE_REPO is skipped/);
   } finally {
     await fs.rm(root, { recursive: true, force: true });
