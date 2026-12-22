@@ -1,0 +1,75 @@
+---
+title: GitHub settings
+description: Repository settings, rulesets, Pages deployment, Cloudflare previews, analytics and security features.
+---
+
+This guide walks through the GitHub repository settings that `npm run setup:github` tries to apply and the manual dashboard steps that remain.
+
+## Repository basics
+
+- Set the description and the website URL to `https://{{OWNER}}.github.io/{{PROJECT_NAME}}/`.
+- Add topics such as `github-template`, `repository-template`, `community-health`, `issue-forms`, `github-actions`, `release-please`, `astro-starlight`, `documentation`, `i18n`, `conventional-commits` and `prelude`.
+- Turn on Issues, Discussions and Projects. Turn off the Wiki.
+- Turn on **Template repository** only for Prelude itself. Generated projects leave it off.
+- Upload `assets/brand/export/social-preview.png` (1280 by 640, under 1 MB) as the social preview.
+
+## Merging and branches
+
+- Make `production` the default branch and keep `development` as the permanent integration branch. Never create `main`.
+- Allow squash merging only, turn on auto-delete of head branches, allow auto-merge and enable branch update suggestions.
+- Set the default squash commit title to the pull request title.
+- Protect both permanent branches so changes arrive only through pull requests. Read the [contributing guide](../contributing/) for the branch flow.
+
+## Rulesets
+
+| Ruleset | Target | Main rules |
+| --- | --- | --- |
+| `protect-production` | `production` | Restrict deletions, block force pushes, require linear history, signed commits, up-to-date branches, a pull request with conversation resolution, and required status checks |
+| `protect-development` | `development` | Same rules as `protect-production`, targeting `development` |
+| `protect-tags` | Tags matching `v*` | Restrict deletions and block force pushes |
+
+Both branch rulesets start with **0 required approvals** while there is one maintainer. When a second maintainer joins, raise required approvals to 1, enable Code Owners review, and confirm the Dependabot approval bypass. Keep dismissal of stale approvals enabled. Admin bypass is an emergency escape hatch only.
+
+Required check names may need a second setup run after the first CI run creates the checks.
+
+## Security features
+
+- Turn on private vulnerability reporting, Dependabot alerts, Dependabot security updates, the dependency graph, secret scanning and push protection.
+- Set the default Actions token permissions to read-only and require approval for first-time contributors.
+- Dependency review blocks high and critical vulnerabilities on pull requests. Moderate and low findings are reported without failing.
+- OpenSSF Scorecard runs weekly and uploads results to code scanning. CodeQL stays in `.github/workflows-optional/` until the project adds real code.
+- Run zizmor in CI to audit workflows, and fix or document every finding.
+
+## Pages and docs deploy
+
+GitHub Pages builds from the `deploy-docs` workflow and publishes `docs/dist` through the `github-pages` environment. Set **Pages → Source** to **GitHub Actions**. The site is served at:
+
+- `https://{{OWNER}}.github.io/{{PROJECT_NAME}}/` for English.
+- `https://{{OWNER}}.github.io/{{PROJECT_NAME}}/ja/` for Japanese.
+- `https://{{OWNER}}.github.io/{{PROJECT_NAME}}/zh-cn/` for Simplified Chinese.
+
+The site and base path come from `GITHUB_REPOSITORY` in Actions or from placeholders in local, uninitialized builds. A custom domain is optional: add `docs/public/CNAME`, set `site` to the domain and drop `base` in `docs/astro.config.mjs`.
+
+## Cloudflare Pages previews
+
+Connect the repository to Cloudflare Pages through its Git integration for a preview build on every pull request. Use root `/`, build command `npm run docs:build`, output directory `docs/dist` and Node 24. `astro.config.mjs` detects `CF_PAGES_URL` and serves previews from the root path. GitHub Pages stays canonical, and removing the integration has no effect on the repository files.
+
+## Cloudflare Web Analytics
+
+Cloudflare Web Analytics is optional, cookie-less and privacy-friendly. Create a Web Analytics site and set the public site token as the build variable `PUBLIC_CF_ANALYTICS_TOKEN`. The token is a public site token, not a secret.
+
+When the variable is set, the docs build appends the beacon to Starlight's `head` using this exact script URL and shape:
+
+```html
+<script
+  type="module"
+  src="https://static.cloudflareinsights.com/beacon.min.js"
+  data-cf-beacon='{"token": "YOUR_SITE_TOKEN"}'
+></script>
+```
+
+When the variable is unset, no beacon script is emitted, so local development, forks and pull request builds without the variable send nothing. Set the same variable in GitHub Actions variables or Cloudflare Pages environment variables when you want analytics on those builds.
+
+## Automated setup
+
+`npm run setup:github` attempts the repository description, features, merge settings, security features, Pages source, rulesets, Discussions categories, labels, variables, secrets prompts and a best-effort Projects v2 board. Review its dry-run output and printed manual gaps. Read the [customize guide](customize/) and the [FAQ](faq/) for common follow-up questions.

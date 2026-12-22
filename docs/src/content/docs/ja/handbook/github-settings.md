@@ -1,0 +1,75 @@
+---
+title: GitHub 設定
+description: リポジトリ設定、ルールセット、Pages のデプロイ、Cloudflare のプレビュー、分析、セキュリティ機能。
+---
+
+このガイドでは、`npm run setup:github` が適用を試みる GitHub リポジトリ設定と、ダッシュボードで手動対応が残る手順を説明します。
+
+## リポジトリの基本設定
+
+- 説明とウェブサイト URL を `https://{{OWNER}}.github.io/{{PROJECT_NAME}}/` に設定します。
+- `github-template`、`repository-template`、`community-health`、`issue-forms`、`github-actions`、`release-please`、`astro-starlight`、`documentation`、`i18n`、`conventional-commits`、`prelude` などのトピックを追加します。
+- Issues、Discussions、Projects を有効にします。Wiki は無効にします。
+- **Template repository** は Prelude 自体でのみ有効にします。生成したプロジェクトでは無効のままにします。
+- `assets/brand/export/social-preview.png`（1280 x 640、1 MB 未満）をソーシャルプレビューとしてアップロードします。
+
+## マージとブランチ
+
+- デフォルトブランチを `production` にし、`development` を常設の統合ブランチとして保ちます。`main` は作成しません。
+- スカッシュマージだけを許可し、ヘッドブランチの自動削除を有効にし、自動マージを許可し、ブランチ更新の提案を有効にします。
+- スカッシュコミットの既定のタイトルをプルリクエストのタイトルに設定します。
+- 変更がプルリクエスト経由でのみ届くよう、両方の常設ブランチを保護します。ブランチフローは [コントリビュートガイド](../contributing/) を読んでください。
+
+## ルールセット
+
+| ルールセット | 対象 | 主なルール |
+| --- | --- | --- |
+| `protect-production` | `production` | 削除の制限、強制プッシュの禁止、線形履歴の必須化、署名付きコミット、最新のブランチ、会話の解決を伴うプルリクエスト、必須ステータスチェック |
+| `protect-development` | `development` | `protect-production` と同じルールを `development` に適用 |
+| `protect-tags` | `v*` に一致するタグ | 削除の制限と強制プッシュの禁止 |
+
+両方のブランチルールセットは、メンテナーが 1 人の間は **必須承認数 0** で始まります。2 人目のメンテナーが加わったら、必須承認数を 1 に上げ、Code Owners レビューを有効にし、Dependabot の承認バイパスを確認します。古い承認の無効化は有効のままにします。管理者によるバイパスは緊急時の回避手段としてだけ使います。
+
+最初の CI がチェックを作成した後、必須チェック名の設定にもう一度セットアップを実行する必要がある場合があります。
+
+## セキュリティ機能
+
+- 非公開の脆弱性報告、Dependabot アラート、Dependabot のセキュリティ更新、依存関係グラフ、シークレットスキャン、プッシュ保護を有効にします。
+- Actions の既定のトークン権限を読み取り専用にし、初めてコントリビュートする人の承認を必須にします。
+- 依存関係レビューは、プルリクエストで高深刻度と重大の脆弱性をブロックします。中程度と低深刻度の検出結果は失敗にせず報告します。
+- OpenSSF Scorecard は毎週実行され、結果をコードスキャンにアップロードします。CodeQL はプロジェクトに実際のコードが加わるまで `.github/workflows-optional/` に置きます。
+- CI で zizmor を実行してワークフローを監査し、すべての検出結果を修正するか理由を文書化します。
+
+## Pages とドキュメントのデプロイ
+
+GitHub Pages は `deploy-docs` ワークフローからビルドし、`github-pages` 環境を通じて `docs/dist` を公開します。**Pages → Source** を **GitHub Actions** に設定します。サイトは次の URL で提供されます。
+
+- 英語: `https://{{OWNER}}.github.io/{{PROJECT_NAME}}/`
+- 日本語: `https://{{OWNER}}.github.io/{{PROJECT_NAME}}/ja/`
+- 簡体字中国語: `https://{{OWNER}}.github.io/{{PROJECT_NAME}}/zh-cn/`
+
+サイトとベースパスは、Actions では `GITHUB_REPOSITORY` から、ローカルの未初期化ビルドではプレースホルダーから決まります。カスタムドメインは任意です。`docs/public/CNAME` を追加し、`docs/astro.config.mjs` で `site` をドメインに設定し、`base` を外します。
+
+## Cloudflare Pages のプレビュー
+
+Cloudflare Pages の Git 連携でリポジトリを接続すると、プルリクエストごとにプレビューがビルドされます。ルート `/`、ビルドコマンド `npm run docs:build`、出力ディレクトリ `docs/dist`、Node 24 を使います。`astro.config.mjs` は `CF_PAGES_URL` を検出し、プレビューをルートパスから提供します。GitHub Pages が正規のサイトのままで、連携を外してもリポジトリのファイルには影響しません。
+
+## Cloudflare Web Analytics
+
+Cloudflare Web Analytics は任意で、Cookie を使わずプライバシーに配慮した分析です。Web Analytics のサイトを作成し、公開サイトトークンをビルド変数 `PUBLIC_CF_ANALYTICS_TOKEN` に設定します。トークンは公開サイトトークンであり、シークレットではありません。
+
+変数が設定されている場合、ドキュメントのビルドは次のスクリプト URL と形で Starlight の `head` にビーコンを追加します。
+
+```html
+<script
+  type="module"
+  src="https://static.cloudflareinsights.com/beacon.min.js"
+  data-cf-beacon='{"token": "YOUR_SITE_TOKEN"}'
+></script>
+```
+
+変数が設定されていない場合、ビーコンスクリプトは出力されないため、ローカル開発、フォーク、変数のないプルリクエストのビルドは何も送信しません。それらのビルドでも分析を有効にしたい場合は、GitHub Actions の変数または Cloudflare Pages の環境変数に同じ変数を設定してください。
+
+## 自動セットアップ
+
+`npm run setup:github` は、リポジトリの説明、機能、マージ設定、セキュリティ機能、Pages のソース、ルールセット、Discussions のカテゴリ、ラベル、変数、シークレットの入力、Projects v2 ボードの作成を可能な範囲で試みます。ドライランの出力と表示される手動の不足分を確認してください。よくある質問は [カスタマイズガイド](customize/) と [FAQ](faq/) を読んでください。
