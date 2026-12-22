@@ -7,7 +7,7 @@ These rules come from Vion, the repository owner. When something here is unclear
 ## 1. Current state
 
 - The public repo `vionxmeren/prelude` exists. Permanent branches: `production` (default) and `development`. Work on `feature/*` branches from `development`; open PRs into `development`.
-- Phase 0 is done: repo-local Git identity and GPG signing are configured, the GPG key is imported, and commits are Verified on GitHub. Phase 1 (skeleton and docs scaffold) is merged into `development` (PR #1, commit `6660743`). Phase 2 (brand kit) is merged (PR #2, commit `3538c57`). Phase 3 (English health files) is in progress on `feature/phase-3-health-files`.
+- Phase 0 is done. Phases 1 to 8 merged. PR #9, #10, #12 and release PR #11 merged (PR #12 as `3da2496` on `development`; `production` head `6ab412f`). Phase 9 settings applied: repo settings/topics/template flag, security, Pages source GitHub Actions, rulesets, 23 clean labels (extras deleted), variables. Auto-delete head branches and auto-merge are now OFF. `development` was recreated at `6ab412f` after GitHub auto-deleted it on release PR #11 merge. Discussions categories exist and pass. Project v2 still needs `project` scope. Cloudflare blank; PAT not required for Prelude (release-please falls back to GITHUB_TOKEN; generated projects get PAT docs). PR #12 fixed release-please package-name/tag config, init rewrite, auto-delete docs/script, Lighthouse 404 exclusion. Current branch `feature/ci-trigger-fixes` from `development`: rewrites Welcome to `pull_request`, removes `dependabot-auto-merge.yml`, sets `allow_auto_merge` false, adds npm overrides for `css-what` and `katex`; local checks pass, PR pending Vion OK. After it merges, open a release PR `development` -> `production` with a `feat:` or `fix:` title so release-please creates the 0.1.0 release PR. Old failed runs deleted.
 - `plan.md` and `references/` live in the planning workspace outside this repo and are never committed. Follow the current phase in the plan unless Vion says otherwise.
 - Every GitHub write still needs Vion's explicit OK. Vion merges PRs; the agent never merges.
 - Never create a `main` branch. When initializing any repo, verify the default branch is `production` before adding content. The account default branch setting did not apply to `gh repo create --add-readme`: that repo started with `main`, which was renamed to `production`, set as default, and removed on 2026-12-21.
@@ -17,7 +17,7 @@ These rules come from Vion, the repository owner. When something here is unclear
 - Every GitHub write needs Vion's explicit OK first. This includes creating branches, pushing commits, opening or editing PRs, opening or editing issues, comments and replies, labels, repository settings, secrets, releases, and merges.
 - Show Vion the exact actions you plan to take before asking. After the write, report the URL, number, or commit SHA.
 - One approval covers one write, unless Vion explicitly approves a named batch.
-- Vion merges PRs. Never merge, approve, close, or reopen a PR. Never enable auto-merge. Dependabot auto-merge for patch/minor PRs into `development` stays as repository automation (confirmed). It is not the agent merging; do not use it or turn it on for other PRs.
+- Vion merges PRs. Never merge, approve, close, or reopen a PR. Never enable auto-merge. Dependabot update PRs are reviewed and merged manually; there is no auto-merge workflow (confirmed 2026-12-22).
 - Always get explicit OK, even inside an approved task, before:
   - changing repository settings or secrets
   - force-pushing, amending or rebasing pushed commits, or rewriting history
@@ -44,7 +44,7 @@ Use only these four branch types. Never create `main`.
 - Normal flow for a feature: branch from `development`, commit, push with OK, open a PR into `development`.
 - Release flow: open and merge a release PR `development` to `production` (squash merge). After it lands, release-please opens its release PR on `production`. Merging that release PR creates the tag and GitHub Release.
 - Hotfix flow: branch from `production`, open a PR into `production`. After merge, open a back-merge PR `production` to `development`.
-- Use squash merges only. Auto-delete head branches is on. Never delete `production` or `development`.
+- Use squash merges only. Auto-delete head branches is off. Never delete `production` or `development`. Delete feature and hotfix branches manually after merge.
 - Template sync uses branches named `feature/template-sync...`. Cards pull requests use `feature/cards-update`.
 - Bot branch exception (confirmed): release-please (`release-please--...`) and Dependabot (`dependabot/...`) branches are allowed as short-lived, pull-request-only bot branches and deleted after merge. The protected-branch checks and Vion's merge still apply. Never create these names yourself.
 - Bootstrap (done for `prelude` on 2026-12-21): the public repository exists with `production` as default and `development` created from it. GitHub generated the initial signed README commit; no agent commit was made on `production`. Start work from `development` with `feature/*` branches. Never commit directly to `production` or `development`, and never create `main`.
@@ -160,11 +160,14 @@ git config --local gpg.format openpgp
 
 ## 11. Remaining open items: stop and ask Vion
 
-1. Open PR review and merge: Vion reviews and merges each feature PR into `development`. The agent never merges.
-2. Release flow with squash merges: verify the `development` to `production` release PR flow, release-please branch behavior, and the back-merge PR with a real test in Phase 7. Adjust if the release PR diff or checks misbehave.
-3. Cloudflare details: Cloudflare Pages and the Web Analytics token are set up at B5 / Phase 9.
+1. Open PR review and merge: Vion reviews and merges each feature PR into `development`. The agent never merges. Current PR pending Vion OK: `feature/ci-trigger-fixes` (Welcome trigger rewrite, remove `dependabot-auto-merge.yml`, auto-merge off, npm overrides for `css-what` and `katex`, docs and checklist updates).
+2. Release flow with squash merges: after the CI fix PR merges, open a release PR `development` -> `production` with a user-facing Conventional title such as `feat:` or `fix:`. Vion merges it, then release-please should open the `0.1.0` release PR on `production`; Vion merges that to create tag `v0.1.0` and the GitHub Release.
+3. Project v2 still needs a fresh `gh auth refresh -h github.com -s project` device approval, then create the project and manual views/workflows. Social preview upload is still manual.
+4. After `v0.1.0`: run the Phase 10 throwaway template test, verify docs deploy and post-deploy, verify Dependabot Updates no longer fails, then start Nocturne B0.
 
-Resolved on 2026-12-21: the `prelude` repo exists with `production` as default and `development` created; release-please and Dependabot branches are allowed as short-lived bot exceptions; Dependabot auto-merge stays for patch/minor PRs into `development`; the GPG secret key was imported and verified (primary key signs, subkey encrypts only); the noreply UID was added to the key and the updated public key uploaded to GitHub; commit `90cc273` is Verified; repo-local Git identity and signing config are set in the clone; the Vault `Secure` folder was reorganised; reading public pages is fine; em dashes were swept from `plan.md`; and the Vion voice profile was confirmed (section 8).
+Resolved on 2026-12-21: the `prelude` repo exists with `production` as default and `development` created; release-please and Dependabot branches are allowed as short-lived bot exceptions; the GPG secret key was imported and verified (primary key signs, subkey encrypts only); the noreply UID was added to the key and the updated public key uploaded to GitHub; commit `90cc273` is Verified; repo-local Git identity and signing config are set in the clone; the Vault `Secure` folder was reorganised; reading public pages is fine; em dashes were swept from `plan.md`; and the Vion voice profile was confirmed (section 8).
+
+Resolved on 2026-12-22: auto-delete head branches is off so release pull requests cannot delete `development`; Dependabot update PRs are merged manually and there is no auto-merge workflow; `pull_request_target` is not used because GitHub blocks it by default in public repositories; npm overrides update `css-what` and `katex` in the lockfile.
 
 ## 12. When rules change
 

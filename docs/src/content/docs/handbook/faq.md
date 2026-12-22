@@ -13,9 +13,9 @@ Pull requests opened with the default `GITHUB_TOKEN` do not trigger other workfl
 
 Both branch rulesets ship with 0 required approvals while one maintainer runs the project, so the maintainer can merge their own reviewed pull requests after checks pass. When a second maintainer joins, raise required approvals to 1 on `protect-production` and `protect-development`, enable Code Owners review, verify the entries in `.github/CODEOWNERS`, and confirm that stale approval dismissal is on. Admin bypass is for emergencies only.
 
-## Does Dependabot still auto-merge?
+## Does Dependabot auto-merge?
 
-Dependabot patch and minor updates that target `development` auto-merge once required checks pass while approvals are 0. After approvals are raised to 1, either add the Dependabot app as a bypass actor for the approval rule only in the ruleset settings or approve its pull requests manually. Major updates always stay manual. The repository setting **Allow auto-merge** must be on. Read the [GitHub settings guide](github-settings/) for the full ruleset list.
+No. Dependabot opens update pull requests against `development`, and a maintainer reviews and merges them manually after required checks pass. The template ships no auto-merge workflow, so no workflow needs the `pull_request_target` trigger. Major updates stay manual as well. The repository setting **Allow auto-merge** is off. Read the [GitHub settings guide](github-settings/) for the full ruleset list.
 
 ## How do I set up signed commits?
 

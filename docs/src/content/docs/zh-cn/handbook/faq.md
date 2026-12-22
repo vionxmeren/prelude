@@ -13,9 +13,9 @@ description: 发布 PR 检查、批准数、Dependabot、签名提交、徽章�
 
 在只有一位维护者管理项目时，两个分支规则集都从必需批准数 0 开始，这样维护者可以在检查通过后合并自己已评审的拉取请求。第二位维护者加入后，把 `protect-production` 和 `protect-development` 的必需批准数提高到 1，启用 Code Owners 评审，核对 `.github/CODEOWNERS` 中的条目，并确认开启过期批准失效。管理员绕过只用于紧急情况。
 
-## Dependabot 还会自动合并吗？
+## Dependabot 会自动合并吗？
 
-在批准数为 0 时，以 `development` 为目标的 Dependabot 补丁和次版本更新会在必需检查通过后自动合并。批准数提高到 1 后，要么在规则集设置中把 Dependabot 应用添加为仅针对批准规则的绕过主体，要么手动批准它的拉取请求。主版本更新始终需要手动处理。仓库设置 **Allow auto-merge** 必须开启。完整规则集列表请阅读 [GitHub 设置指南](github-settings/)。
+不会。Dependabot 向 `development` 打开更新拉取请求，维护者在必需检查通过后手动评审并合并。模板不附带自动合并工作流，因此没有工作流需要使用 `pull_request_target` 触发器。主版本更新也需要手动处理。仓库设置 **Allow auto-merge** 为关闭。完整规则集列表请阅读 [GitHub 设置指南](github-settings/)。
 
 ## 如何设置签名提交？
 
