@@ -1,4 +1,4 @@
-**English** · [日本語](TEMPLATE_CHECKLIST.ja.md) · [简体中文](TEMPLATE_CHECKLIST.zh-CN.md)
+[English](TEMPLATE_CHECKLIST.md) · **日本語** · [简体中文](TEMPLATE_CHECKLIST.zh-CN.md)
 
 # テンプレートチェックリスト
 
