@@ -16,7 +16,7 @@ This guide walks through the GitHub repository settings that `npm run setup:gith
 ## Merging and branches
 
 - Make `production` the default branch and keep `development` as the permanent integration branch. Never create `main`.
-- Allow squash merging only, turn on auto-delete of head branches, allow auto-merge and enable branch update suggestions.
+- Allow squash merging only, turn off auto-delete of head branches (so the `development` to `production` release pull request cannot delete `development`), allow auto-merge and enable branch update suggestions.
 - Set the default squash commit title to the pull request title.
 - Protect both permanent branches so changes arrive only through pull requests. Read the [contributing guide](../contributing/) for the branch flow.
 

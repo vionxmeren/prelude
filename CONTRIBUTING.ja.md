@@ -131,7 +131,7 @@ AI 支援によるコントリビューションは、次のルールに従う�
 ## リリースプロセス
 
 - リリースはセマンティックバージョニングに従います。
-- `development` がリリース可能になったら、メンテナーが `production` へのリリースプルリクエストを作成します。
+- `development` がリリース可能になったら、メンテナーが `production` へのリリースプルリクエストを作成します。スクワッシュマージ後に release-please が取り込めるよう、`feat:` や `fix:` などのユーザー向け Conventional Commits タイトルを付けてください。
 - リリースプルリクエストがマージされると、release-please がバージョン更新と変更履歴を含むリリースプルリクエストを `production` に作成します。
 - release-please のプルリクエストをマージすると、バージョンタグと GitHub Release が作成されます。
 - 生成されたプロジェクトは、変更履歴とリリースノートに英語で記載されます。[バージョニングの標準](https://{{OWNER}}.github.io/{{PROJECT_NAME}}/standards/versioning/)を参照してください。

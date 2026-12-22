@@ -131,7 +131,7 @@ npm run docs:dev
 ## 发布流程
 
 - 发布遵循语义化版本控制。
-- 当 `development` 准备好后，维护者向 `production` 创建发布拉取请求。
+- 当 `development` 准备好后，维护者向 `production` 创建发布拉取请求。请使用 `feat:` 或 `fix:` 等面向用户的 Conventional Commits 标题，以便压缩合并后 release-please 能将其纳入发布。
 - 发布拉取请求合并后，release-please 会在 `production` 上创建包含版本提升和变更日志的发布拉取请求。
 - 合并 release-please 拉取请求会创建版本标签和 GitHub Release。
 - 生成的项目在变更日志和发布说明中以英语显示。请参阅[版本管理标准](https://{{OWNER}}.github.io/{{PROJECT_NAME}}/standards/versioning/)。

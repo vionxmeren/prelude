@@ -131,7 +131,7 @@ The docs site lives in `docs/` and uses Astro Starlight.
 ## Release process
 
 - Releases follow Semantic Versioning.
-- When `development` is ready, a maintainer opens a release pull request to `production`.
+- When `development` is ready, a maintainer opens a release pull request to `production`. Give it a user-facing Conventional Commit title such as `feat:` or `fix:` so release-please includes it after the squash merge.
 - After the release pull request lands, release-please opens a release pull request on `production` with the version bump and changelog.
 - Merging the release-please pull request creates the version tag and GitHub Release.
 - Generated projects appear in the changelog and release notes in English. See the [versioning standard](https://{{OWNER}}.github.io/{{PROJECT_NAME}}/standards/versioning/).

@@ -115,6 +115,20 @@ See {{TEMPLATE_REPO}}.
     'CHANGELOG.md': '# Changelog\n\n## [0.1.0] (2026-12-01)\n\n- Old entry.\n',
     'version.txt': '0.1.0\n',
     '.release-please-manifest.json': '{\n  ".": "0.1.0"\n}\n',
+    'release-please-config.json': `${JSON.stringify(
+      {
+        'include-component-in-tag': false,
+        packages: {
+          '.': {
+            'release-type': 'simple',
+            'package-name': 'prelude',
+            'include-v-in-tag': true,
+          },
+        },
+      },
+      null,
+      2,
+    )}\n`,
     'AGENTS.md': '# AGENTS\n\nPersonal {{OWNER}} handle and GPG rules.\n',
     'package-lock.json': '{"name":"prelude","lockfileVersion":3}\n',
     'docs/package.json': `${JSON.stringify(
@@ -411,6 +425,9 @@ test('full init personalizes files, resets release state, and writes metadata', 
     assert.equal(await read(root, 'CHANGELOG.md'), CHANGELOG_HEADER);
     assert.deepEqual(JSON.parse(await read(root, '.release-please-manifest.json')), { '.': '0.0.0' });
     assert.equal((await read(root, 'version.txt')).trim(), '0.0.0');
+    const releaseConfig = JSON.parse(await read(root, 'release-please-config.json'));
+    assert.equal(releaseConfig.packages['.']['package-name'], 'acme-widget');
+    assert.equal(releaseConfig['include-component-in-tag'], false);
 
     assert.equal(await exists(root, 'AGENTS.md'), false);
     assert.equal(await exists(root, 'package-lock.json'), false);
