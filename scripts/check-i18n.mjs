@@ -41,7 +41,7 @@
  *      locale and do not point at another locale by accident. The first-line
  *      language switcher links and README-style language rows (lines with
  *      **English:**, **日本語:** or **简体中文:**) may link across locales.
- *   5. placeholders: the multiset of {{PLACEHOLDER}} tokens and the sequence of
+ *   5. placeholders: the multiset of placeholder tokens and the sequence of
  *      fenced code block languages match English.
  *   6. switcher: every root file starts with the language switcher line, with
  *      the current locale in bold and links to the other two locales.

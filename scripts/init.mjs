@@ -54,6 +54,8 @@ export const CHANGELOG_HEADER =
 
 const KNOWN_TOKEN_RE = /(?<!\$)\{\{(PROJECT_NAME|PROJECT_TITLE|OWNER|DESCRIPTION|EMAIL|YEAR|TEMPLATE_REPO)\}\}/g;
 const LEFTOVER_TOKEN_RE = /(?<!\$)\{\{[A-Z_]+\}\}/g;
+// Documentation uses {{UPPER_SNAKE}} as a naming example, not a real token.
+const IGNORED_LEFTOVER_TOKENS = new Set(['{{UPPER_SNAKE}}']);
 
 const HELP_TEXT = `Usage: npm run init -- [options]
 
@@ -591,7 +593,7 @@ function isHandbookSidebarElement(elementText) {
 }
 
 export function removeHandbookSidebar(configText) {
-  const sidebarRe = /\bsidebar\s*:\s*\[/g;
+  const sidebarRe = /(?:\bsidebar\s*:\s*\[|\b(?:const|let|var)\s+sidebar\s*=\s*\[)/g;
   const matches = [];
   let match;
   while ((match = sidebarRe.exec(configText)) !== null) {
@@ -669,6 +671,7 @@ async function findLeftovers(finalTexts) {
       LEFTOVER_TOKEN_RE.lastIndex = 0;
       let match;
       while ((match = LEFTOVER_TOKEN_RE.exec(lines[index])) !== null) {
+        if (IGNORED_LEFTOVER_TOKENS.has(match[0])) continue;
         leftovers.push({
           file: relativePath,
           line: index + 1,

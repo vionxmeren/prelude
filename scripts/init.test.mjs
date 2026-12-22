@@ -64,6 +64,21 @@ const NO_SIDEBAR_CONFIG = `export default defineConfig({
 });
 `;
 
+const VARIABLE_SIDEBAR_CONFIG = `const sidebar = [
+  { label: 'Start here', items: ['index', 'getting-started'] },
+  {
+    label: 'Template handbook',
+    translations: { ja: 'テンプレートハンドブック', 'zh-CN': '模板手册' },
+    items: [{ slug: 'handbook/overview' }],
+  },
+  { label: 'Standards', items: ['standards/commits'] },
+];
+
+export default defineConfig({
+  integrations: [starlight({ sidebar })],
+});
+`;
+
 function fixtureFiles(extra = {}) {
   return {
     'package.json': `${JSON.stringify(
@@ -546,6 +561,20 @@ test('leftover placeholders are reported and fail init unless --force is passed'
   }
 });
 
+test('documentation examples using {{UPPER_SNAKE}} do not fail the leftover check', async () => {
+  const root = await makeFixture({
+    'docs/example.md': '# Example\n\nUse `{{UPPER_SNAKE}}` tokens as a naming pattern.\n',
+  });
+  try {
+    const result = await runInit({ ...BASE_OPTIONS, root });
+    assert.equal(result.exitCode, 0, result.error ?? JSON.stringify(result.leftovers));
+    assert.equal(result.ok, true);
+    assert.equal(result.leftovers.length, 0);
+  } finally {
+    await removeFixture(root);
+  }
+});
+
 test('invalid input fails before changing files', async () => {
   const root = await makeFixture();
   try {
@@ -676,6 +705,18 @@ test('removeHandbookSidebar removes only the handbook group and keeps valid synt
     "sidebar: [{ label: 'Start here', items: ['index'] }, { label: 'Guides', items: ['guides/a'] }]",
   );
   assert.equal(otherOnly.changed, false);
+});
+
+test('removeHandbookSidebar handles a sidebar declared as a const variable', () => {
+  const result = removeHandbookSidebar(VARIABLE_SIDEBAR_CONFIG);
+  assert.equal(result.changed, true);
+  assert.equal(result.removedCount, 1);
+  assert.doesNotMatch(result.content, /Template handbook/);
+  assert.doesNotMatch(result.content, /handbook\/overview/);
+  assert.match(result.content, /label: 'Start here'/);
+  assert.match(result.content, /label: 'Standards'/);
+  assert.match(result.content, /starlight\(\{ sidebar \}\)/);
+  assert.match(result.content, /const sidebar = \[/);
 });
 
 test('--setup-github invokes the setup callback with args based on --yes and --dry-run', async () => {
