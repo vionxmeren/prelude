@@ -612,12 +612,13 @@ function buildDryRunSteps(context) {
           payload: variable,
           description: `Set repository variable ${variable.name}`,
         })),
-        {
-          argv: ['secret', 'set', 'RELEASE_PLEASE_TOKEN', '--repo', fullRepo],
-          description: 'Prompt with hidden input and set RELEASE_PLEASE_TOKEN (no value is printed)',
-        },
         ...(isGenerated
           ? [
+              {
+                argv: ['secret', 'set', 'RELEASE_PLEASE_TOKEN', '--repo', fullRepo],
+                description:
+                  'Prompt with hidden input and set RELEASE_PLEASE_TOKEN (no value is printed)',
+              },
               {
                 argv: ['secret', 'set', 'TEMPLATE_SYNC_TOKEN', '--repo', fullRepo],
                 description:
@@ -1632,9 +1633,7 @@ export async function runSetupGithub(options = {}) {
     );
     notes.push('PUBLIC_CF_ANALYTICS_TOKEN is left for the checklist and optional Cloudflare setup.');
 
-    const secretNames = isGenerated
-      ? ['RELEASE_PLEASE_TOKEN', 'TEMPLATE_SYNC_TOKEN']
-      : ['RELEASE_PLEASE_TOKEN'];
+    const secretNames = isGenerated ? ['RELEASE_PLEASE_TOKEN', 'TEMPLATE_SYNC_TOKEN'] : [];
     for (const secretName of secretNames) {
       const answer = await promptHiddenSecret(
         `Enter fine-grained PAT for ${secretName} (leave empty to skip): `,
