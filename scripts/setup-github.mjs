@@ -87,8 +87,8 @@ export const DESIRED_DISCUSSION_CATEGORIES = [
 
 export const MANUAL_GAPS = [
   'Upload the social preview image from assets/brand/export/social-preview.png (Settings -> General -> Social preview).',
-  'Connect Cloudflare Pages Git integration (root /, build command npm run docs:build, output docs/dist, Node 24) and set PUBLIC_CF_ANALYTICS_TOKEN as a build variable only if analytics is wanted.',
-  'Create fine-grained PATs RELEASE_PLEASE_TOKEN (contents and pull requests: write) and TEMPLATE_SYNC_TOKEN (contents and pull requests: write for the template and this repository), then set them with gh secret set.',
+  'Optional: connect Cloudflare Pages Git integration (root /, build command npm run docs:build, output docs/dist, Node 24) or set PUBLIC_CF_ANALYTICS_TOKEN only if preview builds or analytics are wanted.',
+  'Create fine-grained PATs: RELEASE_PLEASE_TOKEN (contents and pull requests: write). Generated projects also need TEMPLATE_SYNC_TOKEN (contents and pull requests: write for the template and the generated repo). Set them with gh secret set.',
   'Finish Project views and built-in workflows in the GitHub UI; Project v2 views and workflows may be UI-only.',
   'Optional: add a custom domain and docs/public/CNAME.',
   'Optional later: enable CodeQL default setup once real code exists.',
@@ -616,16 +616,21 @@ function buildDryRunSteps(context) {
           argv: ['secret', 'set', 'RELEASE_PLEASE_TOKEN', '--repo', fullRepo],
           description: 'Prompt with hidden input and set RELEASE_PLEASE_TOKEN (no value is printed)',
         },
-        {
-          argv: ['secret', 'set', 'TEMPLATE_SYNC_TOKEN', '--repo', fullRepo],
-          description: 'Prompt with hidden input and set TEMPLATE_SYNC_TOKEN (no value is printed)',
-        },
+        ...(isGenerated
+          ? [
+              {
+                argv: ['secret', 'set', 'TEMPLATE_SYNC_TOKEN', '--repo', fullRepo],
+                description:
+                  'Prompt with hidden input and set TEMPLATE_SYNC_TOKEN (no value is printed)',
+              },
+            ]
+          : []),
       ],
       notes: [
         isGenerated
           ? 'TEMPLATE_REPO is set for generated projects.'
           : 'TEMPLATE_REPO is skipped because this repository is the template itself.',
-        'PUBLIC_CF_ANALYTICS_TOKEN is left for the checklist and Cloudflare setup.',
+        'PUBLIC_CF_ANALYTICS_TOKEN is left for the checklist and optional Cloudflare setup.',
       ],
       manualFallback: [],
     },
@@ -1391,7 +1396,7 @@ export async function runSetupGithub(options = {}) {
     const query = `query($owner:String!,$name:String!){
       repository(owner:$owner,name:$name){
         id
-        discussionCategories(first:25){ nodes { id name slug format } }
+        discussionCategories(first:25){ nodes { id name slug } }
       }
     }`;
     const res = await graphql(query, { owner, name: repo });
@@ -1625,9 +1630,12 @@ export async function runSetupGithub(options = {}) {
         ? 'TEMPLATE_REPO is set for generated projects.'
         : 'TEMPLATE_REPO was skipped because this repository is the template itself.',
     );
-    notes.push('PUBLIC_CF_ANALYTICS_TOKEN is left for the checklist and Cloudflare setup.');
+    notes.push('PUBLIC_CF_ANALYTICS_TOKEN is left for the checklist and optional Cloudflare setup.');
 
-    for (const secretName of ['RELEASE_PLEASE_TOKEN', 'TEMPLATE_SYNC_TOKEN']) {
+    const secretNames = isGenerated
+      ? ['RELEASE_PLEASE_TOKEN', 'TEMPLATE_SYNC_TOKEN']
+      : ['RELEASE_PLEASE_TOKEN'];
+    for (const secretName of secretNames) {
       const answer = await promptHiddenSecret(
         `Enter fine-grained PAT for ${secretName} (leave empty to skip): `,
       );
