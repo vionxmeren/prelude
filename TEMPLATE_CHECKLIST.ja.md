@@ -51,7 +51,7 @@ npm run setup:github -- --yes
 
 - [ ] Squash merging を許可し、merge commits と rebase merging は許可しません。
 - [ ] ヘッドブランチの自動削除がオフです（`development` から `production` へのリリースプルリクエストで `development` が削除されないようにするため）。マージ後、feature と hotfix のブランチは手動で削除します。
-- [ ] 自動マージがオンです。
+- [ ] 自動マージがオフです（メンテナーが手動でマージし、テンプレートには自動マージのワークフローがありません）。
 - [ ] プルリクエストのブランチ更新を常に提案する設定がオンです。
 - [ ] Squash コミットの既定のタイトルがプルリクエストのタイトルになっています。
 
@@ -130,7 +130,7 @@ gh secret set TEMPLATE_SYNC_TOKEN --repo {{OWNER}}/{{PROJECT_NAME}}
 - [ ] `feature/initial-setup` から `development` へプルリクエストを作成します。マージするのはメンテナーで、エージェントはマージしません。
 - [ ] メンテナーがリリース PR `development` から `production` を作成してマージします。その後 release-please が `production` に対してリリース PR を作成し、それをマージするとタグと GitHub Release が作成されます。
 - [ ] ボットブランチ（`release-please--...` と `dependabot/...`）がマージ後に削除される短命の PR 専用例外であり、人の作業は `feature/*` または `hotfix/*` ブランチで行うことを確認します。ホットフィックスは `production` にマージした後、`development` へのバックマージ PR を作成します。
-- [ ] `development` 向けのパッチおよびマイナー更新の Dependabot 自動マージと、Prelude の最初のリリースタグ後のテンプレート同期を確認します。
+- [ ] Dependabot の更新プルリクエストを手動でレビューして `development` にマージすることと、Prelude の最初のリリースタグ後にテンプレート同期が動くことを確認します。
 
 ## 14. Prelude 本体
 

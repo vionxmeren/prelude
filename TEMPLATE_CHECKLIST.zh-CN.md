@@ -51,7 +51,7 @@ npm run setup:github -- --yes
 
 - [ ] 允许 squash merging；关闭 merge commits；关闭 rebase merging。
 - [ ] 自动删除头分支已关闭（避免 `development` 到 `production` 的发布拉取请求删除 `development`）。合并后手动删除 feature 和 hotfix 分支。
-- [ ] 允许自动合并已开启。
+- [ ] 允许自动合并已关闭（由维护者手动合并，模板不附带自动合并工作流）。
 - [ ] 始终建议更新拉取请求分支已开启。
 - [ ] 默认 squash 提交标题设为拉取请求标题。
 
@@ -130,7 +130,7 @@ gh secret set TEMPLATE_SYNC_TOKEN --repo {{OWNER}}/{{PROJECT_NAME}}
 - [ ] 从 `feature/initial-setup` 向 `development` 打开拉取请求。由维护者合并，绝不直接合并。
 - [ ] 维护者打开并合并从 `development` 到 `production` 的发布 PR。随后 release-please 在 `production` 上打开自己的发布 PR；合并它会创建标签和 GitHub Release。
 - [ ] 确认机器人分支（`release-please--...` 和 `dependabot/...`）是合并后删除的短期、仅用于 PR 的例外，人工工作保持在 `feature/*` 或 `hotfix/*` 分支。热修复合并到 `production` 后，再向 `development` 创建回合并 PR。
-- [ ] 确认面向 `development` 的补丁和次要版本 Dependabot 自动合并，以及 Prelude 首个发布标签后的模板同步。
+- [ ] 确认 Dependabot 更新拉取请求由人工评审并合并到 `development`，以及 Prelude 首个发布标签后的模板同步正常工作。
 
 ## 14. Prelude 本身
 
