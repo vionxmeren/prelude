@@ -84,7 +84,7 @@ CI では、YAML とワークフローの検証、スペルチェック、リン
 
 ## リリースの概要
 
-リリースは [セマンティックバージョニング](https://semver.org/) に従います。`development` の準備ができたら、メンテナーが `production` へのリリースプルリクエストを開きます。マージされると、release-please が `production` にバージョン更新と変更履歴を含むリリースプルリクエストを開きます。そのプルリクエストをマージすると、タグと GitHub Release が作成されます。リリースノートは英語のみです。詳しくは [バージョニング標準](standards/versioning/) と [リリースページ](releases/) を読んでください。
+リリースは [セマンティックバージョニング](https://semver.org/) に従います。`development` の準備ができたら、メンテナーが `production` へのリリースプルリクエストを開きます。マージされると、release-please が `production` にバージョン更新と変更履歴を含むリリースプルリクエストを開きます。そのプルリクエストをマージすると、タグと GitHub Release が作成されます。リリースノートは英語のみです。スクワッシュマージ後に release-please が取り込めるよう、リリースプルリクエストには `feat:` や `fix:` などのユーザー向け Conventional Commits タイトルを付けてください。詳しくは [バージョニング標準](standards/versioning/) と [リリースページ](releases/) を読んでください。
 
 ## コミュニティ文書
 

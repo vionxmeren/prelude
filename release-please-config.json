@@ -1,9 +1,10 @@
 {
   "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+  "include-component-in-tag": false,
   "packages": {
     ".": {
       "release-type": "simple",
-      "package-name": "{{PROJECT_NAME}}",
+      "package-name": "prelude",
       "include-v-in-tag": true,
       "changelog-sections": [
         { "type": "feat", "section": "Features" },

@@ -84,7 +84,7 @@ CI also runs YAML and workflow validation, spelling checks, link checking, pull 
 
 ## Release overview
 
-Releases follow [Semantic Versioning](https://semver.org/). When `development` is ready, a maintainer opens a release pull request into `production`. After it lands, release-please opens a release pull request on `production` with the version bump and changelog. Merging that pull request creates the tag and GitHub Release. Release notes are English only. Read the [versioning standard](standards/versioning/) and the [releases page](releases/) for details.
+Releases follow [Semantic Versioning](https://semver.org/). When `development` is ready, a maintainer opens a release pull request into `production`. After it lands, release-please opens a release pull request on `production` with the version bump and changelog. Merging that pull request creates the tag and GitHub Release. Release notes are English only. Give the release pull request a user-facing Conventional Commit title such as `feat:` or `fix:` so release-please includes it after the squash merge. Read the [versioning standard](standards/versioning/) and the [releases page](releases/) for details.
 
 ## Community documents
 

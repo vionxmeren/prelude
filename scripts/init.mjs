@@ -960,6 +960,34 @@ export async function runInit(rawOptions = {}) {
       finalTexts.set('docs/package.json', newDocsPkgContent);
     }
 
+    // Release-please package name rewrite. The template config carries the concrete
+    // name "prelude" so the template itself can release; generated projects use their own name.
+    const releaseConfigOriginal = await readIfExists(path.join(root, 'release-please-config.json'));
+    if (releaseConfigOriginal !== null) {
+      const releaseConfigCandidate = candidateContents.get('release-please-config.json');
+      const releaseConfigContent = releaseConfigCandidate
+        ? releaseConfigCandidate.content
+        : releaseConfigOriginal;
+      const releaseConfig = parseJson(releaseConfigContent, 'release-please-config.json');
+      const rootReleasePackage = releaseConfig.packages?.['.'];
+      if (rootReleasePackage && typeof rootReleasePackage === 'object') {
+        rootReleasePackage['package-name'] = values.name;
+        const newReleaseConfigContent = `${JSON.stringify(releaseConfig, null, 2)}\n`;
+        if (releaseConfigCandidate) {
+          releaseConfigCandidate.content = newReleaseConfigContent;
+          if (
+            newReleaseConfigContent !== releaseConfigCandidate.original &&
+            !releaseConfigCandidate.actions.includes('rename-release-package')
+          ) {
+            releaseConfigCandidate.actions.push('rename-release-package');
+          }
+        } else {
+          writes.set('release-please-config.json', newReleaseConfigContent);
+        }
+        finalTexts.set('release-please-config.json', newReleaseConfigContent);
+      }
+    }
+
     // Reset release state files.
     const changelogPath = path.join(root, 'CHANGELOG.md');
     const existingChangelog = await readIfExists(changelogPath);
