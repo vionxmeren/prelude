@@ -1,0 +1,15 @@
+[files]
+extend-exclude = [
+  "CHANGELOG.md",
+  "package-lock.json",
+  "docs/dist",
+  "docs/.astro",
+  "assets",
+]
+
+[default.extend-words]
+lychee = "lychee"
+pnp = "pnpm"
+starlight = "starlight"
+typos = "typos"
+zizmor = "zizmor"

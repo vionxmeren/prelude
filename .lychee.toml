@@ -1,0 +1,17 @@
+exclude = [
+  "\\{\\{",
+  "%7B%7B",
+  "%7b%7b",
+  # Docs use extensionless Starlight routes; the docs build and i18n checker validate them.
+  "docs/src/content/docs/",
+  "localhost",
+  "127\\.0\\.0\\.1",
+  "example\\.com",
+]
+exclude_path = [
+  "node_modules",
+  "docs/dist",
+  "docs/.astro",
+]
+max_retries = 2
+retry_wait_time = 2
