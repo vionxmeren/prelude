@@ -1,0 +1,140 @@
+**English** · [日本語](TEMPLATE_CHECKLIST.ja.md) · [简体中文](TEMPLATE_CHECKLIST.zh-CN.md)
+
+# 模板检查清单
+
+在 `npm run init` 完成 {{PROJECT_TITLE}}（`{{OWNER}}/{{PROJECT_NAME}}`）的个性化配置后，请使用本检查清单。它列出 `npm run setup:github` 仍无法自动完成的手动检查。设置完成后，请删除 `TEMPLATE_CHECKLIST*.md` 和 `plan.md`。
+
+## 1. 运行 init 和分支
+
+- [ ] 确认 `production` 是默认分支。绝不创建 `main`。
+- [ ] 确认 `development` 存在。如果缺失，从 `production` 创建。
+- [ ] 从 `development` 创建 `feature/initial-setup` 并在其上工作。不要直接向 `production` 或 `development` 提交。
+- [ ] 运行 `npm install`（包名变化后生成新的锁文件），如果尚未运行则执行 `npm run init`，然后再次运行 `npm install`。
+- [ ] 运行 `npm run check` 和 `npm run docs:build`。
+- [ ] 确认本地提交已签名（GPG 或 SSH），并且公钥已上传到 GitHub。两个受保护分支都要求签名提交。
+
+```sh
+git switch production
+git switch -c development
+git push -u origin development
+git switch development
+git switch -c feature/initial-setup
+npm install
+npm run init
+npm install
+npm run check
+npm run docs:build
+```
+
+## 2. 自动设置
+
+- [ ] 运行 `npm run setup:github -- --dry-run`，阅读每条计划中的 API 调用和手动缺口。
+- [ ] 运行 `npm run setup:github -- --yes`，确认密钥值从未被打印。
+- [ ] 用 `gh auth login` 或 `gh auth refresh -s project` 修复缺失的认证或权限范围，然后重新运行。
+- [ ] 如果首次 CI 后必需的状态检查名称尚未报告，请重新运行设置。
+
+```sh
+npm run setup:github -- --dry-run
+npm run setup:github -- --yes
+```
+
+## 3. 仓库基础设置（手动缺口）
+
+- [ ] 描述为项目专属描述或默认模板描述。
+- [ ] 网站 URL 指向 GitHub Pages（`https://{{OWNER}}.github.io/{{PROJECT_NAME}}/`）。
+- [ ] 已设置主题标签：`github-template`、`repository-template`、`community-health`、`issue-forms`、`github-actions`、`release-please`、`astro-starlight`、`documentation`、`i18n`、`conventional-commits`、`prelude`。
+- [ ] 已从 `assets/brand/export/social-preview.png` 上传社交预览图（Settings、General、Social preview）。
+- [ ] 功能设置：Issues 开启、Discussions 开启、Projects 开启、Wiki 关闭。
+- [ ] 生成的项目关闭 Template repository（仅 Prelude 本身开启）。
+
+## 4. 合并设置
+
+- [ ] 允许 squash merging；关闭 merge commits；关闭 rebase merging。
+- [ ] 自动删除头分支已开启。
+- [ ] 允许自动合并已开启。
+- [ ] 始终建议更新拉取请求分支已开启。
+- [ ] 默认 squash 提交标题设为拉取请求标题。
+
+## 5. Discussions
+
+- [ ] Discussions 功能已开启。
+- [ ] 分类按以下顺序存在：Announcements（Announcement）、General（Open-ended）、Ideas（Open-ended）、Q&A（Question and answer）、Show and tell（Open-ended）、Polls（Poll）。
+- [ ] 如果设置脚本无法创建分类，请手动创建缺失的分类。
+- [ ] 分类 slug 与 `.github/DISCUSSION_TEMPLATE` 中的表单一致：`general`、`ideas`、`q-a`、`show-and-tell`。
+
+## 6. 标签
+
+- [ ] 仓库中存在 `.github/labels.yml` 里的全部 23 个标签。
+- [ ] 首次推送后 `label-sync` 工作流已运行，或标签已由设置脚本创建。
+- [ ] 如有需要，用 `gh workflow run label-sync.yml --repo {{OWNER}}/{{PROJECT_NAME}}` 手动触发 `label-sync`。
+
+## 7. 规则集
+
+- [ ] `protect-production` 针对 `production`：已启用、单人维护期间需要 0 个批准、签名提交、分支必须最新、撤销过时批准、解决对话、线性历史、禁止删除、禁止强推、必需状态检查、管理员和 Dependabot 绕过。
+- [ ] `protect-development` 针对 `development`：已启用、单人维护期间需要 0 个批准、签名提交、分支必须最新、撤销过时批准、解决对话、线性历史、禁止删除、禁止强推、必需状态检查、管理员和 Dependabot 绕过。
+- [ ] `protect-tags` 针对 `v*` 标签：已启用、限制删除、阻止强推、管理员绕过。
+- [ ] 默认分支是 `production`，`development` 存在，且不存在 `main` 分支。
+- [ ] 移交给第二位维护者时，将必需批准数提高到 1 并启用 Code Owners 审查。
+
+## 8. 安全
+
+- [ ] 私有漏洞报告已开启。
+- [ ] Dependabot 警报已开启。
+- [ ] Dependabot 安全更新已开启。
+- [ ] 依赖关系图已开启。
+- [ ] 密钥扫描已开启，推送保护已开启。
+- [ ] 等出现真实代码后，再启用 CodeQL。
+
+## 9. Actions 和 Pages
+
+- [ ] 默认 `GITHUB_TOKEN` 权限为只读。
+- [ ] 首次贡献者的 fork 拉取请求工作流需要批准。
+- [ ] GitHub Pages 来源为 GitHub Actions。
+- [ ] 首次部署后 `github-pages` 环境存在。
+- [ ] 从 `production` 进行的首次文档部署成功。
+
+## 10. 令牌和变量
+
+- [ ] 仓库变量 `PROJECT_TITLE` 和 `PROJECT_DESCRIPTION` 已设置。
+- [ ] 仓库变量 `TEMPLATE_REPO` 仅为生成的项目设置（Prelude 本身跳过）。
+- [ ] 已创建细粒度 PAT：`RELEASE_PLEASE_TOKEN`（contents 和 pull requests: write）以及 `TEMPLATE_SYNC_TOKEN`（对模板和本仓库拥有 contents 和 pull requests: write）。
+- [ ] 密钥使用隐藏输入设置，其值从未被打印或写入磁盘。
+
+```sh
+gh variable set PROJECT_TITLE --repo {{OWNER}}/{{PROJECT_NAME}} --body "{{PROJECT_TITLE}}"
+gh variable set PROJECT_DESCRIPTION --repo {{OWNER}}/{{PROJECT_NAME}} --body "{{DESCRIPTION}}"
+gh variable set TEMPLATE_REPO --repo {{OWNER}}/{{PROJECT_NAME}} --body "{{TEMPLATE_REPO}}"
+gh secret set RELEASE_PLEASE_TOKEN --repo {{OWNER}}/{{PROJECT_NAME}}
+gh secret set TEMPLATE_SYNC_TOKEN --repo {{OWNER}}/{{PROJECT_NAME}}
+```
+
+## 11. 文档附加项
+
+- [ ] 已连接 Cloudflare Pages Git 集成（根目录 `/`、构建命令 `npm run docs:build`、输出目录 `docs/dist`、Node 24）。
+- [ ] 仅在想启用分析时，将 `PUBLIC_CF_ANALYTICS_TOKEN` 设置为构建变量。
+- [ ] 部署后，`/sitemap-index.xml`、`/robots.txt`、`/llms.txt` 和 `/releases/` 均可访问。
+- [ ] Lighthouse CI 在严格预算下通过。
+
+## 12. 项目看板
+
+- [ ] 已创建公开项目 `{{PROJECT_TITLE}} Roadmap` 并链接到仓库；如果 GraphQL 失败，则手动创建。
+- [ ] 字段存在：Status、Priority（P1 - High、P2 - Medium、P3 - Low）、Size（S、M、L）。
+- [ ] 已添加其余视图：Board、Triage、Roadmap、Table、My items。
+- [ ] 已启用内置工作流：自动添加条目、关闭时设为 Done、合并时设为 Done、两周后自动归档。
+
+## 13. 完成
+
+- [ ] 删除 `TEMPLATE_CHECKLIST*.md` 和 `plan.md`（如果存在）。
+- [ ] `npm run check` 通过。
+- [ ] 使用 Conventional Commits 在 `feature/initial-setup` 上提交（例如 `feat: initial project setup`）。
+- [ ] 从 `feature/initial-setup` 向 `development` 打开拉取请求。由维护者合并，绝不直接合并。
+- [ ] 维护者打开并合并从 `development` 到 `production` 的发布 PR。随后 release-please 在 `production` 上打开自己的发布 PR；合并它会创建标签和 GitHub Release。
+- [ ] 确认机器人分支（`release-please--...` 和 `dependabot/...`）是合并后删除的短期、仅用于 PR 的例外，人工工作保持在 `feature/*` 或 `hotfix/*` 分支。热修复合并到 `production` 后，再向 `development` 创建回合并 PR。
+- [ ] 确认面向 `development` 的补丁和次要版本 Dependabot 自动合并，以及 Prelude 首个发布标签后的模板同步。
+
+## 14. Prelude 本身
+
+- [ ] 仅模板仓库：开启 Template repository。
+- [ ] 将真实展示链接和徽章保留在 `prelude:template-only` 块内。普通模板文件只保留占位符。
+- [ ] `AGENTS.md` 只保留在 Prelude 中。生成的项目不会继承它，`.templatesyncignore` 也会排除它。
+- [ ] 可选：使用相同的规则集和安全设置保护 Prelude 自己的仓库。
