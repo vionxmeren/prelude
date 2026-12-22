@@ -19,16 +19,22 @@
     "lint:actions": "zizmor .github/workflows",
     "lint:spell": "typos",
     "lint:links": "lychee --config .lychee.toml \"**/*.md\"",
+    "lint:i18n": "node scripts/check-i18n.mjs",
     "lighthouse": "lhci autorun",
     "hooks:install": "node scripts/install-hooks.mjs",
     "brand:export": "node scripts/render-brand.mjs",
-    "check": "npm run lint:md && npm run docs:build"
+    "init": "node scripts/init.mjs",
+    "setup:github": "node scripts/setup-github.mjs",
+    "test": "node --test scripts/",
+    "check": "npm run lint:md && npm run lint:i18n && npm test && npm run docs:build"
   },
   "devDependencies": {
     "@lhci/cli": "^0.18.0",
     "lefthook": "^2.3.3",
     "markdownlint-cli2": "^0.25.0",
+    "mdast-util-from-markdown": "^2.0.2",
     "opentype.js": "^2.0.2",
-    "sharp": "^0.35.6"
+    "sharp": "^0.35.6",
+    "unist-util-visit": "^5.0.0"
   }
 }

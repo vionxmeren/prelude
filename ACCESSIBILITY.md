@@ -15,7 +15,7 @@
 
 ## Known barriers
 
-This project is maintained by volunteers. Known gaps are tracked in issues labelled `a11y`. Current items to improve include:
+This project is maintained by volunteers. Known gaps are tracked in documentation issues with the **Accessibility barrier** kind. Current items to improve include:
 
 - Automated Lighthouse checks do not catch every barrier. Manual keyboard and screen reader spot checks are still needed.
 - Some third-party pages linked from the docs may not meet the same standards.

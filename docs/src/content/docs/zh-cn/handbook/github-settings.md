@@ -1,0 +1,75 @@
+---
+title: GitHub 设置
+description: 仓库设置、规则集、Pages 部署、Cloudflare 预览、分析和安全功能。
+---
+
+本指南介绍 `npm run setup:github` 尝试应用的 GitHub 仓库设置，以及在仪表板中仍需手动完成的步骤。
+
+## 仓库基本设置
+
+- 把描述和网站 URL 设置为 `https://{{OWNER}}.github.io/{{PROJECT_NAME}}/`。
+- 添加 `github-template`、`repository-template`、`community-health`、`issue-forms`、`github-actions`、`release-please`、`astro-starlight`、`documentation`、`i18n`、`conventional-commits` 和 `prelude` 等主题标签。
+- 开启 Issues、Discussions 和 Projects，关闭 Wiki。
+- **Template repository** 只在 Prelude 自身上开启。生成的仓库保持关闭。
+- 把 `assets/brand/export/social-preview.png`（1280 x 640，小于 1 MB）上传为社交预览图片。
+
+## 合并与分支
+
+- 把 `production` 设为默认分支，并把 `development` 保留为长期集成分支。不要创建 `main`。
+- 只允许压缩合并，开启自动删除头分支、允许自动合并，并启用分支更新建议。
+- 把默认压缩提交标题设置为拉取请求标题。
+- 保护两个长期分支，让修改只能通过拉取请求进入。分支流程请阅读[贡献指南](../contributing/)。
+
+## 规则集
+
+| 规则集 | 目标 | 主要规则 |
+| --- | --- | --- |
+| `protect-production` | `production` | 限制删除、阻止强制推送、要求线性历史、签名提交、最新分支、带讨论解决的拉取请求以及必需状态检查 |
+| `protect-development` | `development` | 与 `protect-production` 相同的规则，应用于 `development` |
+| `protect-tags` | 匹配 `v*` 的标签 | 限制删除并阻止强制推送 |
+
+在只有一位维护者时，两个分支规则集都从 **必需批准数 0** 开始。第二位维护者加入后，把必需批准数提高到 1，启用 Code Owners 评审，并确认 Dependabot 批准绕过。保持过期批准失效开启。管理员绕过只作为紧急情况下的备用手段。
+
+第一次 CI 运行创建检查后，可能还需要再运行一次设置来补全必需检查名称。
+
+## 安全功能
+
+- 开启非公开漏洞报告、Dependabot 警报、Dependabot 安全更新、依赖关系图、密钥扫描和推送保护。
+- 把 Actions 默认令牌权限设置为只读，并要求首次贡献者获得批准。
+- 依赖审查在拉取请求上阻止高严重度和严重漏洞，中低严重度的发现只报告不失败。
+- OpenSSF Scorecard 每周运行并把结果上传到代码扫描。CodeQL 保留在 `.github/workflows-optional/` 中，直到项目加入真正的代码。
+- 在 CI 中运行 zizmor 审计工作流，并修复或说明每个发现。
+
+## Pages 与文档部署
+
+GitHub Pages 通过 `deploy-docs` 工作流构建，并通过 `github-pages` 环境发布 `docs/dist`。把 **Pages → Source** 设置为 **GitHub Actions**。站点通过以下 URL 提供：
+
+- 英语：`https://{{OWNER}}.github.io/{{PROJECT_NAME}}/`
+- 日语：`https://{{OWNER}}.github.io/{{PROJECT_NAME}}/ja/`
+- 简体中文：`https://{{OWNER}}.github.io/{{PROJECT_NAME}}/zh-cn/`
+
+在 Actions 中，站点和基础路径来自 `GITHUB_REPOSITORY`；在本地未初始化的构建中来自占位符。自定义域名是可选的：添加 `docs/public/CNAME`，在 `docs/astro.config.mjs` 中把 `site` 设置为域名，并移除 `base`。
+
+## Cloudflare Pages 预览
+
+通过 Git 集成把仓库连接到 Cloudflare Pages，为每个拉取请求构建预览。使用根目录 `/`、构建命令 `npm run docs:build`、输出目录 `docs/dist` 和 Node 24。`astro.config.mjs` 会检测 `CF_PAGES_URL`，并从根路径提供预览。GitHub Pages 仍然是正式站点，移除该集成不会影响仓库文件。
+
+## Cloudflare Web Analytics
+
+Cloudflare Web Analytics 是可选的、无 Cookie 且注重隐私的分析服务。创建一个 Web Analytics 站点，并把公开站点令牌设置为构建变量 `PUBLIC_CF_ANALYTICS_TOKEN`。该令牌是公开站点令牌，不是密钥。
+
+设置该变量后，文档构建会使用以下确切的脚本 URL 和结构，把信标添加到 Starlight 的 `head` 中：
+
+```html
+<script
+  type="module"
+  src="https://static.cloudflareinsights.com/beacon.min.js"
+  data-cf-beacon='{"token": "YOUR_SITE_TOKEN"}'
+></script>
+```
+
+未设置该变量时，不会输出信标脚本，因此本地开发、分支仓库以及没有该变量的拉取请求构建不会发送任何数据。如果希望这些构建也启用分析，请在 GitHub Actions 变量或 Cloudflare Pages 环境变量中设置同一个变量。
+
+## 自动设置
+
+`npm run setup:github` 会尝试设置仓库描述、功能、合并设置、安全功能、Pages 来源、规则集、Discussions 分类、标签、变量、密钥提示，并尽力创建 Projects v2 看板。请查看其 dry-run 输出和打印出的手动缺口。常见问题请阅读[自定义指南](customize/)和 [FAQ](faq/)。
