@@ -33,7 +33,7 @@ jobs:
       - name: Install dependencies
         run: npm ci
       - name: Run script tests
-        run: node --test scripts/
+        run: npm test
 
   markdown:
     if: github.event_name != 'schedule'

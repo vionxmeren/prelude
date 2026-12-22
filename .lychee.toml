@@ -1,5 +1,7 @@
 exclude = [
   "\\{\\{",
+  "%7B%7B",
+  "%7b%7b",
   "localhost",
   "127\\.0\\.0\\.1",
   "example\\.com",

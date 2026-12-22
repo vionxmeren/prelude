@@ -25,11 +25,12 @@
     "brand:export": "node scripts/render-brand.mjs",
     "init": "node scripts/init.mjs",
     "setup:github": "node scripts/setup-github.mjs",
-    "test": "node --test scripts/",
+    "test": "node --test scripts/check-i18n.test.mjs scripts/init.test.mjs scripts/setup-github.test.mjs",
     "check": "npm run lint:md && npm run lint:i18n && npm test && npm run docs:build"
   },
   "devDependencies": {
     "@lhci/cli": "^0.18.0",
+    "cookie": "^2.0.2",
     "lefthook": "^2.3.3",
     "markdownlint-cli2": "^0.25.0",
     "mdast-util-from-markdown": "^2.0.2",
