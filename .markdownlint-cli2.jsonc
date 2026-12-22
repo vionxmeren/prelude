@@ -6,6 +6,9 @@
     "MD033": {
       "allowed_elements": [
         "br",
+        "Card",
+        "CardGrid",
+        "Changelog",
         "details",
         "img",
         "kbd",
