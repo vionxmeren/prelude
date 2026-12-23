@@ -26,7 +26,7 @@ Prelude は生成されたプロジェクトにも既定でハンドブックを
 3. `npm install` を実行し、次に `npm run init` を実行してプレースホルダーを置き換え、リリース状態をリセットします。
 4. ロックファイルに新しいパッケージ名を反映するため、もう一度 `npm install` を実行します。
 5. `npm run setup:github -- --dry-run` の内容を確認し、`npm run setup:github -- --yes` で適用します。
-6. `TEMPLATE_CHECKLIST.md` を進め、設定が完了したら削除します。
+6. `TEMPLATE_CHECKLIST.md` を進め、セットアップの参考として残します。
 
 ```sh
 npm install

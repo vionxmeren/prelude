@@ -26,7 +26,7 @@ Prelude 默认会在生成的仓库中保留手册。运行 `npm run init --stri
 3. 运行 `npm install`，再运行 `npm run init` 替换占位符并重置发布状态。
 4. 再次运行 `npm install`，让锁文件使用新的包名。
 5. 查看 `npm run setup:github -- --dry-run`，然后用 `npm run setup:github -- --yes` 应用设置。
-6. 按 `TEMPLATE_CHECKLIST.md` 完成设置，完成后删除该清单。
+6. 按 `TEMPLATE_CHECKLIST.md` 完成设置，并将其保留作为设置参考。
 
 ```sh
 npm install

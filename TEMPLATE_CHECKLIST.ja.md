@@ -2,7 +2,7 @@
 
 # テンプレートチェックリスト
 
-このチェックリストは、`npm run init` で {{PROJECT_TITLE}}（`{{OWNER}}/{{PROJECT_NAME}}`）を個人向けに設定した後に使います。`npm run setup:github` でも自動化できない手動確認をまとめています。設定が完了したら `TEMPLATE_CHECKLIST*.md` と `plan.md` を削除してください。
+このチェックリストは、`npm run init` で {{PROJECT_TITLE}}（`{{OWNER}}/{{PROJECT_NAME}}`）を個人向けに設定した後に使います。`npm run setup:github` でも自動化できない手動確認をまとめています。`TEMPLATE_CHECKLIST*.md` はセットアップの参考として残し、`plan.md` は設定が完了したら削除してください。
 
 ## 1. init の実行とブランチ
 
@@ -124,7 +124,7 @@ gh secret set TEMPLATE_SYNC_TOKEN --repo {{OWNER}}/{{PROJECT_NAME}}
 
 ## 13. 完了
 
-- [ ] `TEMPLATE_CHECKLIST*.md` と `plan.md`（存在する場合）を削除します。
+- [ ] `TEMPLATE_CHECKLIST*.md` はセットアップの参考として残します。`plan.md` が存在する場合は削除します。
 - [ ] `npm run check` が成功します。
 - [ ] Conventional Commits を使って `feature/initial-setup` にコミットします（例: `feat: initial project setup`）。
 - [ ] `feature/initial-setup` から `development` へプルリクエストを作成します。マージするのはメンテナーで、エージェントはマージしません。

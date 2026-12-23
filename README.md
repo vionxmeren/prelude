@@ -57,7 +57,7 @@ prelude:generated-only:end -->
 4. Run `npm run init` and answer the prompts. For scripted setup, pass flags such as `--name`, `--title`, `--owner`, `--description`, `--email` and `--year`.
 5. Run `npm install` again so the lockfile picks up the new package names.
 6. Run `npm run setup:github -- --dry-run` to review planned settings, then `npm run setup:github -- --yes` to apply them.
-7. Work through [`TEMPLATE_CHECKLIST.md`](TEMPLATE_CHECKLIST.md). Delete the checklist when setup is complete.
+7. Work through [`TEMPLATE_CHECKLIST.md`](TEMPLATE_CHECKLIST.md). Keep it as a setup reference.
 
 ### Work on the docs site
 

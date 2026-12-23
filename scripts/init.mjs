@@ -734,7 +734,7 @@ function buildSummary(values, options) {
 
 export function nextStepsText(values) {
   return `Next steps:
-1. Run \`npm install\` to create a fresh package-lock.json for the new package names.
+1. Run \`npm install\` to refresh the existing package-lock.json for the new package names. Keeping the existing lockfile preserves optional platform bindings.
 2. Confirm the default branch is \`production\` (never \`main\`) and \`development\` exists. If \`development\` is missing:
    git switch production
    git switch -c development
@@ -746,8 +746,8 @@ export function nextStepsText(values) {
 5. Run \`npm run setup:github -- --dry-run\`, review the plan, then run \`npm run setup:github -- --yes\`.
 6. Create the fine-grained PATs when prompted: \`RELEASE_PLEASE_TOKEN\` (contents and pull requests: write) and \`TEMPLATE_SYNC_TOKEN\` (contents and pull requests: write for the template and ${values.owner}/${values.name}).
 7. Connect Cloudflare Pages (root \`/\`, build command \`npm run docs:build\`, output \`docs/dist\`, Node 24) and set \`PUBLIC_CF_ANALYTICS_TOKEN\` only if analytics is wanted.
-8. Work through \`TEMPLATE_CHECKLIST.md\`.
-9. Delete \`TEMPLATE_CHECKLIST*.md\` and \`plan.md\` (if present), commit on \`feature/initial-setup\`, open a pull request to \`development\`, and follow the release flow (\`development\` to \`production\`).`;
+8. Work through \`TEMPLATE_CHECKLIST.md\` and keep \`TEMPLATE_CHECKLIST*.md\` as a setup reference.
+9. Delete \`plan.md\` (if present), commit on \`feature/initial-setup\`, open a pull request to \`development\`, and follow the release flow (\`development\` to \`production\`).`;
 }
 
 export async function runInit(rawOptions = {}) {
@@ -960,6 +960,27 @@ export async function runInit(rawOptions = {}) {
       finalTexts.set('docs/package.json', newDocsPkgContent);
     }
 
+    // Generated projects link to their Pages site before the first deploy.
+    const lycheeOriginal = await readIfExists(path.join(root, '.lychee.toml'));
+    if (lycheeOriginal !== null) {
+      const lycheeCandidate = candidateContents.get('.lychee.toml');
+      const lycheeContent = lycheeCandidate ? lycheeCandidate.content : lycheeOriginal;
+      const pagesMarker = '  # Generated GitHub Pages URL exclusion is inserted by init.';
+      const pagesExclude = `  "https://${values.owner}\\\\.github\\\\.io/${values.name}/",`;
+      if (lycheeContent.includes(pagesMarker)) {
+        const newLycheeContent = lycheeContent.replace(pagesMarker, pagesExclude);
+        if (lycheeCandidate) {
+          lycheeCandidate.content = newLycheeContent;
+          if (!lycheeCandidate.actions.includes('add-pages-link-exclude')) {
+            lycheeCandidate.actions.push('add-pages-link-exclude');
+          }
+        } else {
+          writes.set('.lychee.toml', newLycheeContent);
+        }
+        finalTexts.set('.lychee.toml', newLycheeContent);
+      }
+    }
+
     // Release-please package name rewrite. The template config carries the concrete
     // name "prelude" so the template itself can release; generated projects use their own name.
     const releaseConfigOriginal = await readIfExists(path.join(root, 'release-please-config.json'));
@@ -1013,14 +1034,37 @@ export async function runInit(rawOptions = {}) {
     }
     finalTexts.set('version.txt', versionContent);
 
-    // Delete owner-only and stale lock files.
-    for (const deletable of ['AGENTS.md', 'package-lock.json']) {
-      if (await pathExists(path.join(root, deletable))) {
-        deleted.push(deletable);
+    // Keep package-lock.json so cross-platform optional bindings stay intact.
+    // Rewrite the root and docs workspace names; npm install refreshes the rest.
+    const lockOriginal = await readIfExists(path.join(root, 'package-lock.json'));
+    if (lockOriginal !== null) {
+      const lock = parseJson(lockOriginal, 'package-lock.json');
+      let lockChanged = false;
+      if (lock.name !== values.name) {
+        lock.name = values.name;
+        lockChanged = true;
+      }
+      if (lock.packages && typeof lock.packages === 'object') {
+        if (lock.packages[''] && lock.packages[''].name !== values.name) {
+          lock.packages[''].name = values.name;
+          lockChanged = true;
+        }
+        const docsName = `${values.name}-docs`;
+        if (lock.packages.docs && lock.packages.docs.name !== docsName) {
+          lock.packages.docs.name = docsName;
+          lockChanged = true;
+        }
+      }
+      if (lockChanged) {
+        writes.set('package-lock.json', `${JSON.stringify(lock, null, 4)}\n`);
       }
     }
+
+    // Delete owner-only files.
+    if (await pathExists(path.join(root, 'AGENTS.md'))) {
+      deleted.push('AGENTS.md');
+    }
     finalTexts.delete('AGENTS.md');
-    finalTexts.delete('package-lock.json');
 
     // Optional handbook removal.
     if (stripHandbook) {
@@ -1109,7 +1153,7 @@ export async function runInit(rawOptions = {}) {
       }
       for (const relativePath of deleted) {
         const absolutePath = path.join(root, ...relativePath.split('/'));
-        if (relativePath === 'package-lock.json' || relativePath === 'AGENTS.md') {
+        if (relativePath === 'AGENTS.md') {
           await fs.rm(absolutePath, { force: true });
         }
       }

@@ -2,7 +2,7 @@
 
 # 模板检查清单
 
-在 `npm run init` 完成 {{PROJECT_TITLE}}（`{{OWNER}}/{{PROJECT_NAME}}`）的个性化配置后，请使用本检查清单。它列出 `npm run setup:github` 仍无法自动完成的手动检查。设置完成后，请删除 `TEMPLATE_CHECKLIST*.md` 和 `plan.md`。
+在 `npm run init` 完成 {{PROJECT_TITLE}}（`{{OWNER}}/{{PROJECT_NAME}}`）的个性化配置后，请使用本检查清单。它列出 `npm run setup:github` 仍无法自动完成的手动检查。请将 `TEMPLATE_CHECKLIST*.md` 保留作为设置参考；设置完成后删除 `plan.md`。
 
 ## 1. 运行 init 和分支
 
@@ -124,7 +124,7 @@ gh secret set TEMPLATE_SYNC_TOKEN --repo {{OWNER}}/{{PROJECT_NAME}}
 
 ## 13. 完成
 
-- [ ] 删除 `TEMPLATE_CHECKLIST*.md` 和 `plan.md`（如果存在）。
+- [ ] 将 `TEMPLATE_CHECKLIST*.md` 保留作为设置参考。如果存在 `plan.md`，请删除它。
 - [ ] `npm run check` 通过。
 - [ ] 使用 Conventional Commits 在 `feature/initial-setup` 上提交（例如 `feat: initial project setup`）。
 - [ ] 从 `feature/initial-setup` 向 `development` 打开拉取请求。由维护者合并，绝不直接合并。

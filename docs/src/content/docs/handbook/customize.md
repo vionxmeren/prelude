@@ -60,4 +60,4 @@ npm run setup:github -- --yes
 
 ## Template checklist
 
-[TEMPLATE_CHECKLIST.md](https://github.com/{{OWNER}}/{{PROJECT_NAME}}/blob/production/TEMPLATE_CHECKLIST.md) lists the remaining manual steps: branches, repository basics, Discussions, labels, rulesets, security, Actions and Pages, tokens, docs extras, the project board and cleanup. Read the [GitHub settings guide](github-settings/) and the [template sync guide](template-sync/) alongside it, and delete the checklist when setup is done.
+[TEMPLATE_CHECKLIST.md](https://github.com/{{OWNER}}/{{PROJECT_NAME}}/blob/production/TEMPLATE_CHECKLIST.md) lists the remaining manual steps: branches, repository basics, Discussions, labels, rulesets, security, Actions and Pages, tokens, docs extras, the project board and cleanup. Read the [GitHub settings guide](github-settings/) and the [template sync guide](template-sync/) alongside it. Keep the checklist as a setup reference. Delete `plan.md` when setup is done.

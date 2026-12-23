@@ -57,7 +57,7 @@ prelude:generated-only:end -->
 4. 运行 `npm run init` 并回答提示。如需脚本化设置，请传入 `--name`、`--title`、`--owner`、`--description`、`--email` 和 `--year` 等参数。
 5. 再次运行 `npm install`，让锁文件获取新的包名。
 6. 运行 `npm run setup:github -- --dry-run` 查看计划设置，然后运行 `npm run setup:github -- --yes` 应用设置。
-7. 按 [`TEMPLATE_CHECKLIST.zh-CN.md`](TEMPLATE_CHECKLIST.zh-CN.md) 的步骤操作。设置完成后删除检查清单。
+7. 按 [`TEMPLATE_CHECKLIST.zh-CN.md`](TEMPLATE_CHECKLIST.zh-CN.md) 的步骤操作。请将检查清单保留作为设置参考。
 
 ### 开发文档站点
 
