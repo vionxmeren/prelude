@@ -3,15 +3,13 @@ name: Deploy docs
 on:
   push:
     branches: [production]
-  pull_request:
-    types: [opened, synchronize, reopened, edited]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: pages-${{ github.event.pull_request.number || github.ref }}
+  group: pages-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -37,7 +35,6 @@ jobs:
           cache-dir: docs/node_modules/.astro
 
   deploy:
-    if: (github.event_name == 'push' && github.ref == 'refs/heads/production') || github.event_name == 'workflow_dispatch'
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -60,7 +57,6 @@ jobs:
         run: echo "base_url=${PAGE_URL%/}" >> "$GITHUB_OUTPUT"
 
   post-deploy:
-    if: (github.event_name == 'push' && github.ref == 'refs/heads/production') || github.event_name == 'workflow_dispatch'
     needs: deploy
     runs-on: ubuntu-latest
     timeout-minutes: 15
