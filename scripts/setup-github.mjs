@@ -205,8 +205,8 @@ export function buildRepoDesiredFields({ description, homepage, isTemplate }) {
     allow_squash_merge: true,
     allow_merge_commit: false,
     allow_rebase_merge: false,
-    delete_branch_on_merge: true,
-    allow_auto_merge: true,
+    delete_branch_on_merge: false,
+    allow_auto_merge: false,
     allow_update_branch: true,
     squash_merge_commit_title: 'PR_TITLE',
   };

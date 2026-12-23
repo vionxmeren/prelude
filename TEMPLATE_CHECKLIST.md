@@ -50,8 +50,8 @@ npm run setup:github -- --yes
 ## 4. Merge settings
 
 - [ ] Allow squash merging ON; allow merge commits OFF; allow rebase merging OFF.
-- [ ] Automatically delete head branches ON.
-- [ ] Allow auto-merge ON.
+- [ ] Automatically delete head branches OFF (so the `development` to `production` release pull request never deletes `development`). Delete feature and hotfix branches manually after merge.
+- [ ] Allow auto-merge OFF (maintainers merge pull requests manually; the template has no auto-merge workflow).
 - [ ] Always suggest updating pull request branches ON.
 - [ ] Default squash commit title is set to pull request title.
 
@@ -130,7 +130,7 @@ gh secret set TEMPLATE_SYNC_TOKEN --repo {{OWNER}}/{{PROJECT_NAME}}
 - [ ] Open a pull request from `feature/initial-setup` into `development`. The maintainer merges it; never merge directly.
 - [ ] The maintainer opens and merges the release PR `development` to `production`. Release-please then opens its release PR on `production`; merging it creates the tag and GitHub Release.
 - [ ] Confirm bot branches (`release-please--...` and `dependabot/...`) are short-lived, PR-only exceptions deleted after merge, and human work stays on `feature/*` or `hotfix/*` branches. Hotfixes merge to `production` followed by a back-merge PR to `development`.
-- [ ] Confirm Dependabot auto-merge for patch and minor PRs into `development`, and template sync after Prelude's first release tag.
+- [ ] Confirm Dependabot update pull requests are reviewed and merged manually into `development`, and template sync works after Prelude's first release tag.
 
 ## 14. Prelude itself
 
