@@ -122,6 +122,7 @@ See {{TEMPLATE_REPO}}.
           '.': {
             'release-type': 'simple',
             'package-name': 'prelude',
+            'initial-version': '0.1.0',
             'include-v-in-tag': true,
           },
         },
@@ -427,6 +428,7 @@ test('full init personalizes files, resets release state, and writes metadata', 
     assert.equal((await read(root, 'version.txt')).trim(), '0.0.0');
     const releaseConfig = JSON.parse(await read(root, 'release-please-config.json'));
     assert.equal(releaseConfig.packages['.']['package-name'], 'acme-widget');
+    assert.equal(releaseConfig.packages['.']['initial-version'], '0.1.0');
     assert.equal(releaseConfig['include-component-in-tag'], false);
 
     assert.equal(await exists(root, 'AGENTS.md'), false);
