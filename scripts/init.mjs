@@ -960,6 +960,27 @@ export async function runInit(rawOptions = {}) {
       finalTexts.set('docs/package.json', newDocsPkgContent);
     }
 
+    // Generated projects link to their Pages site before the first deploy.
+    const lycheeOriginal = await readIfExists(path.join(root, '.lychee.toml'));
+    if (lycheeOriginal !== null) {
+      const lycheeCandidate = candidateContents.get('.lychee.toml');
+      const lycheeContent = lycheeCandidate ? lycheeCandidate.content : lycheeOriginal;
+      const pagesMarker = '  # Generated GitHub Pages URL exclusion is inserted by init.';
+      const pagesExclude = `  "https://${values.owner}\\\\.github\\\\.io/${values.name}/",`;
+      if (lycheeContent.includes(pagesMarker)) {
+        const newLycheeContent = lycheeContent.replace(pagesMarker, pagesExclude);
+        if (lycheeCandidate) {
+          lycheeCandidate.content = newLycheeContent;
+          if (!lycheeCandidate.actions.includes('add-pages-link-exclude')) {
+            lycheeCandidate.actions.push('add-pages-link-exclude');
+          }
+        } else {
+          writes.set('.lychee.toml', newLycheeContent);
+        }
+        finalTexts.set('.lychee.toml', newLycheeContent);
+      }
+    }
+
     // Release-please package name rewrite. The template config carries the concrete
     // name "prelude" so the template itself can release; generated projects use their own name.
     const releaseConfigOriginal = await readIfExists(path.join(root, 'release-please-config.json'));

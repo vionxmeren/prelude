@@ -131,6 +131,7 @@ See {{TEMPLATE_REPO}}.
       2,
     )}\n`,
     'AGENTS.md': '# AGENTS\n\nPersonal {{OWNER}} handle and GPG rules.\n',
+    '.lychee.toml': 'exclude = [\n  "localhost",\n  # Generated GitHub Pages URL exclusion is inserted by init.\n]\n',
     'package-lock.json': `${JSON.stringify(
       {
         name: 'prelude',
@@ -442,6 +443,8 @@ test('full init personalizes files, resets release state, and writes metadata', 
     assert.equal(releaseConfig.packages['.']['package-name'], 'acme-widget');
     assert.equal(releaseConfig.packages['.']['initial-version'], '0.1.0');
     assert.equal(releaseConfig['include-component-in-tag'], false);
+    const lycheeConfig = await read(root, '.lychee.toml');
+    assert.ok(lycheeConfig.includes('  "https://octocat\\\\.github\\\\.io/acme-widget/",'));
 
     const lock = JSON.parse(await read(root, 'package-lock.json'));
     assert.equal(lock.name, 'acme-widget');
