@@ -8,6 +8,8 @@ exclude = [
   "localhost",
   "127\\.0\\.0\\.1",
   "example\\.com",
+  # Release PRs contain compare links to tags that do not exist until the release PR merges.
+  "https://github\\.com/[^/]+/[^/]+/compare/",
 ]
 exclude_path = [
   "node_modules",
