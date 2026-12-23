@@ -57,7 +57,7 @@ prelude:generated-only:end -->
 4. `npm run init` を実行してプロンプトに答えます。スクリプトで設定する場合は、`--name`、`--title`、`--owner`、`--description`、`--email`、`--year` などのフラグを渡します。
 5. ロックファイルに新しいパッケージ名が反映されるよう、もう一度 `npm install` を実行します。
 6. `npm run setup:github -- --dry-run` で予定されている設定を確認し、`npm run setup:github -- --yes` で適用します。
-7. [`TEMPLATE_CHECKLIST.ja.md`](TEMPLATE_CHECKLIST.ja.md) の手順を進めます。セットアップが完了したらチェックリストを削除してください。
+7. [`TEMPLATE_CHECKLIST.ja.md`](TEMPLATE_CHECKLIST.ja.md) の手順を進めます。チェックリストはセットアップの参考として残してください。
 
 ### ドキュメントサイトを編集する
 

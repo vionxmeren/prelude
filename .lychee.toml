@@ -2,6 +2,8 @@ exclude = [
   "\\{\\{",
   "%7B%7B",
   "%7b%7b",
+  # Generated projects check the Pages site after deploy; skip pre-deploy links in markdown.
+  "https://{{OWNER}}\\.github\\.io/{{PROJECT_NAME}}/",
   # Docs use extensionless Starlight routes; the docs build and i18n checker validate them.
   "docs/src/content/docs/",
   "localhost",
