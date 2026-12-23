@@ -2,7 +2,7 @@
 
 # Template checklist
 
-Use this checklist after `npm run init` personalizes {{PROJECT_TITLE}} (`{{OWNER}}/{{PROJECT_NAME}}`). It covers the manual checks that remain after `npm run setup:github`. Delete `TEMPLATE_CHECKLIST*.md` and `plan.md` when setup is complete.
+Use this checklist after `npm run init` personalizes {{PROJECT_TITLE}} (`{{OWNER}}/{{PROJECT_NAME}}`). It covers the manual checks that remain after `npm run setup:github`. Keep `TEMPLATE_CHECKLIST*.md` as a setup reference; delete `plan.md` when setup is complete.
 
 ## 1. Run init and branches
 
@@ -124,7 +124,7 @@ gh secret set TEMPLATE_SYNC_TOKEN --repo {{OWNER}}/{{PROJECT_NAME}}
 
 ## 13. Finish
 
-- [ ] Delete `TEMPLATE_CHECKLIST*.md` and `plan.md` (if present).
+- [ ] Keep `TEMPLATE_CHECKLIST*.md` as a setup reference. Delete `plan.md` if present.
 - [ ] `npm run check` passes.
 - [ ] Commit on `feature/initial-setup` using Conventional Commits (for example `feat: initial project setup`).
 - [ ] Open a pull request from `feature/initial-setup` into `development`. The maintainer merges it; never merge directly.

@@ -60,4 +60,4 @@ npm run setup:github -- --yes
 
 ## 模板检查清单
 
-[TEMPLATE_CHECKLIST.md](https://github.com/{{OWNER}}/{{PROJECT_NAME}}/blob/production/TEMPLATE_CHECKLIST.md) 列出了剩余的手动步骤：分支、仓库基本设置、Discussions、标签、规则集、安全、Actions 与 Pages、令牌、文档附加项、项目看板和收尾清理。请结合 [GitHub 设置指南](github-settings/)和[模板同步指南](template-sync/)一起阅读，设置完成后删除该清单。
+[TEMPLATE_CHECKLIST.md](https://github.com/{{OWNER}}/{{PROJECT_NAME}}/blob/production/TEMPLATE_CHECKLIST.md) 列出了剩余的手动步骤：分支、仓库基本设置、Discussions、标签、规则集、安全、Actions 与 Pages、令牌、文档附加项、项目看板和收尾清理。请结合 [GitHub 设置指南](github-settings/)和[模板同步指南](template-sync/)一起阅读，并将检查清单保留作为设置参考。设置完成后删除 `plan.md`。

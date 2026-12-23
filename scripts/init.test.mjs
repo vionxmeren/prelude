@@ -131,7 +131,20 @@ See {{TEMPLATE_REPO}}.
       2,
     )}\n`,
     'AGENTS.md': '# AGENTS\n\nPersonal {{OWNER}} handle and GPG rules.\n',
-    'package-lock.json': '{"name":"prelude","lockfileVersion":3}\n',
+    '.lychee.toml': 'exclude = [\n  "localhost",\n  # Generated GitHub Pages URL exclusion is inserted by init.\n]\n',
+    'package-lock.json': `${JSON.stringify(
+      {
+        name: 'prelude',
+        lockfileVersion: 3,
+        packages: {
+          '': { name: 'prelude', version: '0.0.0' },
+          docs: { name: 'prelude-docs', version: '0.0.0' },
+          'node_modules/@rolldown/binding-linux-x64-gnu': { version: '1.0.0', optional: true },
+        },
+      },
+      null,
+      4,
+    )}\n`,
     'docs/package.json': `${JSON.stringify(
       { name: 'prelude-docs', version: '0.0.0', private: true, type: 'module' },
       null,
@@ -430,9 +443,17 @@ test('full init personalizes files, resets release state, and writes metadata', 
     assert.equal(releaseConfig.packages['.']['package-name'], 'acme-widget');
     assert.equal(releaseConfig.packages['.']['initial-version'], '0.1.0');
     assert.equal(releaseConfig['include-component-in-tag'], false);
+    const lycheeConfig = await read(root, '.lychee.toml');
+    assert.ok(lycheeConfig.includes('  "https://octocat\\\\.github\\\\.io/acme-widget/",'));
+
+    const lock = JSON.parse(await read(root, 'package-lock.json'));
+    assert.equal(lock.name, 'acme-widget');
+    assert.equal(lock.packages[''].name, 'acme-widget');
+    assert.equal(lock.packages.docs.name, 'acme-widget-docs');
+    assert.equal(lock.packages['node_modules/@rolldown/binding-linux-x64-gnu'].version, '1.0.0');
 
     assert.equal(await exists(root, 'AGENTS.md'), false);
-    assert.equal(await exists(root, 'package-lock.json'), false);
+    assert.equal(await exists(root, 'package-lock.json'), true);
 
     const metadata = JSON.parse(await read(root, '.prelude.json'));
     assert.deepEqual(metadata, {
@@ -522,7 +543,7 @@ test('dry-run leaves every file untouched', async () => {
     assert.equal(await exists(root, 'package-lock.json'), true);
     assert.ok(result.changed.length > 0);
     assert.ok(result.deleted.includes('AGENTS.md'));
-    assert.ok(result.deleted.includes('package-lock.json'));
+    assert.equal(result.deleted.includes('package-lock.json'), false);
     const after = await snapshotTree(root);
     assert.deepEqual(after, before);
   } finally {

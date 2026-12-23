@@ -60,4 +60,4 @@ npm run setup:github -- --yes
 
 ## テンプレートチェックリスト
 
-[TEMPLATE_CHECKLIST.md](https://github.com/{{OWNER}}/{{PROJECT_NAME}}/blob/production/TEMPLATE_CHECKLIST.md) には、残りの手動手順が並んでいます。ブランチ、リポジトリの基本設定、Discussions、ラベル、ルールセット、セキュリティ、Actions と Pages、トークン、ドキュメントの追加設定、プロジェクトボード、後片付けです。あわせて [GitHub 設定ガイド](github-settings/) と [テンプレート同期ガイド](template-sync/) を読み、設定が完了したらチェックリストを削除してください。
+[TEMPLATE_CHECKLIST.md](https://github.com/{{OWNER}}/{{PROJECT_NAME}}/blob/production/TEMPLATE_CHECKLIST.md) には、残りの手動手順が並んでいます。ブランチ、リポジトリの基本設定、Discussions、ラベル、ルールセット、セキュリティ、Actions と Pages、トークン、ドキュメントの追加設定、プロジェクトボード、後片付けです。あわせて [GitHub 設定ガイド](github-settings/) と [テンプレート同期ガイド](template-sync/) を読み、チェックリストはセットアップの参考として残してください。設定が完了したら `plan.md` を削除してください。

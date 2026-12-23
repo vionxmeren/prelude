@@ -26,7 +26,7 @@ Prelude keeps the handbook in generated projects by default. `npm run init --str
 3. Run `npm install` and then `npm run init` to replace placeholders and reset release state.
 4. Run `npm install` again so the lockfile picks up the new package names.
 5. Review `npm run setup:github -- --dry-run`, then apply with `npm run setup:github -- --yes`.
-6. Work through `TEMPLATE_CHECKLIST.md` and delete it when setup is complete.
+6. Work through `TEMPLATE_CHECKLIST.md` and keep it as a setup reference.
 
 ```sh
 npm install
