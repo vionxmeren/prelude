@@ -9,7 +9,7 @@ Use this checklist after `npm run init` personalizes {{PROJECT_TITLE}} (`{{OWNER
 - [ ] Confirm `production` is the default branch. Never create `main`.
 - [ ] Confirm `development` exists. If it is missing, create it from `production`.
 - [ ] Work on `feature/initial-setup` from `development`. Never commit directly to `production` or `development`.
-- [ ] Run `npm install` (fresh lockfile after package name changes), `npm run init` if it has not run yet, and `npm install` again.
+- [ ] Run `npm install` (init rewrites package names in the kept lockfile), `npm run init` if it has not run yet, and `npm install` again.
 - [ ] Run `npm run check` and `npm run docs:build`.
 - [ ] Confirm local commits are signed (GPG or SSH) and the public key is uploaded to GitHub. Both protected branches require signed commits.
 
@@ -45,6 +45,7 @@ npm run setup:github -- --yes
 - [ ] Topics are set: `github-template`, `repository-template`, `community-health`, `issue-forms`, `github-actions`, `release-please`, `astro-starlight`, `documentation`, `i18n`, `conventional-commits`, `prelude`.
 - [ ] Social preview is uploaded from `assets/brand/export/social-preview.png` (Settings, General, Social preview).
 - [ ] Features: Issues ON, Discussions ON, Projects ON, Wiki OFF.
+- [ ] Pull request creation policy is collaborators only (`pull_request_creation_policy: collaborators_only`). People without access request it with the collaborator access issue form; grant the lowest permission needed.
 - [ ] Release immutability is ON (Settings, General, Releases): published release tags and assets cannot be modified or deleted; use draft releases first when attaching assets.
 - [ ] Commits: require contributors to sign off on web-based commits ON; allow comments on individual commits OFF.
 - [ ] Archives: include Git LFS objects in archives OFF.
@@ -102,6 +103,7 @@ npm run setup:github -- --yes
 
 - [ ] Default `GITHUB_TOKEN` permissions are read-only.
 - [ ] Approval is required for fork pull request workflows from first-time contributors.
+- [ ] Allow GitHub Actions to create and approve pull requests is ON (`can_approve_pull_request_reviews`), so token-based workflows can open pull requests. Default token permissions stay read-only.
 - [ ] Actions permissions use Allow owner, and select non-owner actions and reusable workflows: allow GitHub-authored actions, verified creators and the pinned third-party actions used by the workflows. Require actions to be pinned to a full-length commit SHA is ON.
 - [ ] Copilot code review: Adaptive review effort, Balanced maximum review effort, MCP tools ON, public repository search ON, Show all comments, custom instructions ON; Secret Protection AI Scan, License compliance and Dependency vulnerabilities ON; Allow Copilot to approve pull requests ON with the file path limit blank.
 - [ ] Copilot cloud agent: Sandbox size Small (S), Require approval for workflow runs ON; Allow automations ON, Allow shared automations OFF, Require write access to trigger automations ON, Only allow automations to update the resource that triggered them OFF, Require approval for workflows on automation pull requests ON; CodeQL code scanning, Copilot code review, Secret scanning and Dependency vulnerability checks ON.
@@ -135,7 +137,7 @@ gh secret set TEMPLATE_SYNC_TOKEN --repo {{OWNER}}/{{PROJECT_NAME}}
 ## 12. Project board
 
 - [ ] Public project `{{PROJECT_TITLE}} Roadmap` is created and linked to the repository, or created manually if GraphQL failed.
-- [ ] Fields exist: Status, Priority (P1 - High, P2 - Medium, P3 - Low), Size (S, M, L).
+- [ ] Fields exist: Status, Priority (P1 - High, P2 - Medium, P3 - Low), Size (S, M, L), Iteration (two-week cadence, 6 iterations).
 - [ ] Remaining views are added: Board, Triage, Roadmap, Table, My items.
 - [ ] Built-in workflows are enabled: auto-add items, closed to Done, merged to Done, auto-archive after two weeks.
 

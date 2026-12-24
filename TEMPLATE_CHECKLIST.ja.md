@@ -9,7 +9,7 @@
 - [ ] `production` がデフォルトブランチであることを確認します。`main` は絶対に作成しません。
 - [ ] `development` が存在することを確認します。なければ `production` から作成します。
 - [ ] `development` から `feature/initial-setup` を作成して作業します。`production` や `development` に直接コミットしません。
-- [ ] `npm install`（パッケージ名変更後の新しいロックファイル）、まだなら `npm run init`、もう一度 `npm install` を実行します。
+- [ ] `npm install`（init が保持したロックファイルのパッケージ名を書き換えます）、まだなら `npm run init`、もう一度 `npm install` を実行します。
 - [ ] `npm run check` と `npm run docs:build` を実行します。
 - [ ] ローカルのコミットが署名済み（GPG または SSH）で、公開鍵が GitHub に登録されていることを確認します。保護する両方のブランチで署名済みコミットが必要です。
 
@@ -45,6 +45,7 @@ npm run setup:github -- --yes
 - [ ] トピックが設定されています: `github-template`、`repository-template`、`community-health`、`issue-forms`、`github-actions`、`release-please`、`astro-starlight`、`documentation`、`i18n`、`conventional-commits`、`prelude`。
 - [ ] `assets/brand/export/social-preview.png` からソーシャルプレビューをアップロードしています（Settings、General、Social preview）。
 - [ ] 機能は Issues がオン、Discussions がオン、Projects がオン、Wiki がオフです。
+- [ ] プルリクエストの作成ポリシーはコラボレーターのみです（`pull_request_creation_policy: collaborators_only`）。アクセスがない人はコラボレーターアクセス申請フォームで申請します。必要な最低限の権限を付与します。
 - [ ] リリースの変更不可がオンです（Settings、General、Releases）: 公開したリリースのタグとアセットは変更も削除もできません。アセットを添付する場合は先に下書きリリースを使います。
 - [ ] Commits: Web ベースのコミットでコントリビューターにサインオフを必須にするがオン、個々のコミットへのコメントを許可するがオフです。
 - [ ] Archives: アーカイブに Git LFS オブジェクトを含めるがオフです。
@@ -102,6 +103,7 @@ npm run setup:github -- --yes
 
 - [ ] 既定の `GITHUB_TOKEN` 権限は読み取り専用です。
 - [ ] 初めて貢献する人のフォーク元プルリクエストワークフローには承認が必要です。
+- [ ] GitHub Actions がプルリクエストを作成・承認できるようにするがオンです（`can_approve_pull_request_reviews`）。トークンベースのワークフローがプルリクエストを作成できるようになります。既定のトークン権限は読み取り専用のままです。
 - [ ] Actions の権限で所有者と非所有者のアクションと再利用可能なワークフローを許可し、GitHub 作成のアクション、検証済み作成者、ワークフローが使う固定済みサードパーティアクションを許可します。アクションをフルレングスのコミット SHA に固定することを必須にするがオンです。
 - [ ] Copilot コードレビュー: レビューの労力レベル Adaptive、最大レビュー労力 Balanced、MCP ツール オン、公開リポジトリの検索 オン、すべてのコメントを表示、カスタム指示 オン。Secret Protection AI スキャン、ライセンスコンプライアンス、依存関係の脆弱性 オン。Copilot によるプルリクエスト承認 オン、ファイルパス制限は空欄。
 - [ ] Copilot クラウドエージェント: サンドボックスのサイズ Small（S）、ワークフロー実行の承認を必須にする オン。自動化を許可する オン、共有自動化を許可する オフ、自動化をトリガーするには書き込み権限を必須にする オン、自動化が変更できるリソースをトリガー元だけに制限する オフ、自動化のプルリクエストのワークフローに承認を必須にする オン。CodeQL コードスキャン、Copilot コードレビュー、シークレットスキャン、依存関係の脆弱性チェック オン。
@@ -135,7 +137,7 @@ gh secret set TEMPLATE_SYNC_TOKEN --repo {{OWNER}}/{{PROJECT_NAME}}
 ## 12. プロジェクトボード
 
 - [ ] 公開プロジェクト `{{PROJECT_TITLE}} Roadmap` が作成されてリポジトリにリンクされています。GraphQL が失敗した場合は手動で作成します。
-- [ ] フィールドが存在します: Status、Priority（P1 - High、P2 - Medium、P3 - Low）、Size（S、M、L）。
+- [ ] フィールドが存在します: Status、Priority（P1 - High、P2 - Medium、P3 - Low）、Size（S、M、L）、Iteration（2 週間の周期、6 イテレーション）。
 - [ ] 残りのビューを追加します: Board、Triage、Roadmap、Table、My items。
 - [ ] 組み込みワークフローを有効にします: アイテムの自動追加、クローズ時に Done、マージ時に Done、2 週間後の自動アーカイブ。
 

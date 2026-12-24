@@ -22,7 +22,7 @@ Read the GitHub documentation on [planning and tracking with projects](https://d
 | Status | Built-in single select | `Backlog`, `Ready`, `In Progress`, `In Review`, `Done` |
 | Priority | Custom single select | `P1 - High`, `P2 - Medium`, `P3 - Low` |
 | Size | Custom single select | `S`, `M`, `L` |
-| Iteration | Custom iteration, optional | Two-week cadence, enable when useful |
+| Iteration | Custom iteration | Two-week cadence, 6 iterations |
 
 ## Views
 

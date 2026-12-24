@@ -43,11 +43,11 @@ The script refuses to overwrite an initialized project without `--force`.
 - Removes `prelude:template-only` blocks and unwraps `prelude:generated-only` comment blocks.
 - Resets `CHANGELOG.md`, `.release-please-manifest.json` and `version.txt` to a clean `0.0.0` state.
 - Rewrites the root package name to the project name and the docs package name to `<name>-docs`.
-- Deletes `AGENTS.md`, `package-lock.json` and, when requested, the handbook.
+- Deletes `AGENTS.md` and, when requested, the handbook. It keeps `package-lock.json` and rewrites the root and docs package names in it, so optional platform bindings survive on every operating system.
 - Writes `.prelude.json` with the template source, template version, initialization date and project values.
 - Scans for leftover placeholders and exits with an error if it finds any.
 
-Run `npm install` after init so a fresh lockfile matches the new package names.
+Run `npm install` after init to refresh the kept lockfile for the new package names.
 
 ## GitHub setup
 

@@ -319,6 +319,7 @@ test('repository payload builders are stable and produce minimal patches', () =>
   assert.equal(desired.squash_merge_commit_title, 'PR_TITLE');
   assert.equal(desired.squash_merge_commit_message, 'COMMIT_MESSAGES');
   assert.equal(desired.web_commit_signoff_required, true);
+  assert.equal(desired.pull_request_creation_policy, 'collaborators_only');
   assert.deepEqual(diffRepoPatch(desired, desired), {});
   const patch = diffRepoPatch(
     { ...desired, has_wiki: true, allow_squash_merge: false, description: 'Old' },
@@ -352,7 +353,7 @@ test('security and actions payload builders match the plan', () => {
   });
   assert.deepEqual(buildActionsWorkflowPermissionsPayload(), {
     default_workflow_permissions: 'read',
-    can_approve_pull_request_reviews: false,
+    can_approve_pull_request_reviews: true,
   });
   assert.deepEqual(buildForkApprovalPayload(), { approval_policy: 'first_time_contributors' });
 });

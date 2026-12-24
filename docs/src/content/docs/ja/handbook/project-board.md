@@ -22,7 +22,7 @@ description: Projects v2 のフィールド、ビュー、組み込みワーク�
 | Status | 組み込みの単一選択 | `Backlog`、`Ready`、`In Progress`、`In Review`、`Done` |
 | Priority | カスタムの単一選択 | `P1 - High`、`P2 - Medium`、`P3 - Low` |
 | Size | カスタムの単一選択 | `S`、`M`、`L` |
-| Iteration | カスタムのイテレーション、任意 | 2 週間の周期。必要になったら有効にする |
+| Iteration | カスタムのイテレーション | 2 週間の周期、6 イテレーション |
 
 ## ビュー
 

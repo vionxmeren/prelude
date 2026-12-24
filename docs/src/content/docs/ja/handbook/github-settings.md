@@ -11,6 +11,7 @@ description: リポジトリ設定、ルールセット、Pages のデプロイ�
 - `github-template`、`repository-template`、`community-health`、`issue-forms`、`github-actions`、`release-please`、`astro-starlight`、`documentation`、`i18n`、`conventional-commits`、`prelude` などのトピックを追加します。
 - Issues、Discussions、Projects を有効にします。Wiki は無効にします。
 - **Template repository** は Prelude 自体でのみ有効にします。生成したプロジェクトでは無効のままにします。
+- プルリクエストの作成ポリシーを **collaborators only** に設定します（`pull_request_creation_policy: collaborators_only`）。プルリクエストを作成できるのはコラボレーターだけです。アクセスがない人は[コラボレーターアクセス申請フォーム](https://github.com/{{OWNER}}/{{PROJECT_NAME}}/issues/new?template=collaborator_access.yml)でアクセスを申請してください。メンテナーは必要な最低限の権限を付与します。
 - `assets/brand/export/social-preview.png`（1280 x 640、1 MB 未満）をソーシャルプレビューとしてアップロードします。
 
 ## マージとブランチ
@@ -22,7 +23,7 @@ description: リポジトリ設定、ルールセット、Pages のデプロイ�
 
 ## プルリクエストの制限
 
-公開リポジトリでは、質の低いプルリクエストが繰り返し作成されることがあります。**Settings → Moderation options → Interaction limits → Pull request limits** で次のように設定します。
+公開リポジトリでは、質の低いプルリクエストが繰り返し作成されることがあります。プルリクエストを作成できるのはコラボレーターだけのため、この上限は書き込み権限がなくてもプルリクエストを作成できるコラボレーターに適用されます。**Settings → Moderation options → Interaction limits → Pull request limits** で次のように設定します。
 
 | 設定 | 値 |
 | --- | --- |
@@ -160,6 +161,7 @@ Full automation はすべての変更を自動的に適用し、不確実と判�
 
 - 非公開の脆弱性報告、Dependabot アラート、Dependabot のセキュリティ更新、依存関係グラフ、シークレットスキャン、プッシュ保護を有効にします。
 - Actions の既定のトークン権限を読み取り専用にし、初めてコントリビュートする人の承認を必須にします。
+- GitHub Actions がプルリクエストを作成・承認できるようにする（`can_approve_pull_request_reviews`）をオンにします。release-please やテンプレート同期のようなトークンベースのワークフローがプルリクエストを作成できるようになります。既定のトークン権限は読み取り専用のまま、ワークフロー側でジョブごとに明示的な権限を宣言します。
 - 依存関係レビューは、プルリクエストで高深刻度と重大の脆弱性をブロックします。中程度と低深刻度の検出結果は失敗にせず報告します。
 - OpenSSF Scorecard は毎週実行され、結果をコードスキャンにアップロードします。CodeQL はプロジェクトに実際のコードが加わるまで `.github/workflows-optional/` に置きます。
 - CI で zizmor を実行してワークフローを監査し、すべての検出結果を修正するか理由を文書化します。

@@ -33,11 +33,13 @@ release-please PR on production -> tag vX.Y.Z + GitHub Release
 hotfix/* -> production -> back-merge PR -> development
 ```
 
-Delete short-lived branches after merge. Never create long-lived `release/*` or `chore/*` branches.
+Merged short-lived branches are deleted automatically. Never create long-lived `release/*` or `chore/*` branches.
 
 ## Commits and pull requests
 
 Commits and pull request titles use [Conventional Commits](https://www.conventionalcommits.org/) in the form `type(scope): summary`. Squash merge makes the pull request title the commit subject, so CI lints the pull request title.
+
+Only collaborators can open pull requests. Without access, open a collaborator access request issue first; maintainers grant the lowest permission needed for the work.
 
 ```text
 feat(docs): add project board handbook page

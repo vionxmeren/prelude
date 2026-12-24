@@ -11,6 +11,7 @@ By participating in this project, you agree to follow the [Code of Conduct](CODE
 - Report bugs with the bug report issue form.
 - Request features with the feature request form.
 - Improve documentation and translations with the documentation issue form.
+- Request collaborator access with the collaborator access issue form if you cannot open pull requests yet.
 - Triage issues, review pull requests or help answer questions in Discussions.
 - Pick an issue labelled `good first issue` if you are new to the project.
 
@@ -60,7 +61,7 @@ This repository uses four branch types and never uses `main`:
 
 - Create a feature branch from the latest `development` or a hotfix branch from `production`.
 - Use `type/short-kebab-summary` branch names where `type` is `feature` or `hotfix`. For example: `feature/link-checker`.
-- Delete the branch after merge. Do not create long-lived branches.
+- Merged branches are deleted automatically. Do not create long-lived branches.
 - When `development` is ready for release, a maintainer opens a release pull request from `development` to `production`.
 - After a hotfix merges into `production`, a maintainer opens a back-merge pull request from `production` to `development`.
 - Only maintainers merge pull requests. Use squash merge.
@@ -85,6 +86,8 @@ Examples:
 - `chore(deps): bump actions/checkout`
 
 ## Pull requests
+
+Only collaborators can open pull requests in this repository. If you do not have collaborator access yet, open a collaborator access request issue first and say what you plan to contribute. A maintainer grants the lowest permission needed for the work.
 
 1. Keep each pull request focused on one coherent change.
 2. Use the pull request template and fill in every relevant section.
