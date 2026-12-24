@@ -56,7 +56,7 @@ npm run setup:github -- --yes
 ## 4. 合并设置
 
 - [ ] 允许 squash merging；关闭 merge commits；关闭 rebase merging。
-- [ ] 自动删除头分支已开启（受保护的 `production` 和 `development` 不会被删除；已合并的 feature 和 hotfix 分支会自动删除）。
+- [ ] 自动删除头分支已开启（已合并的 feature 和 hotfix 分支会自动删除。发布拉取请求合并时 `development` 会被删除，因此每次发布后请从 `production` 重新创建 `development`）。
 - [ ] 允许自动合并已开启（维护者可以在单个拉取请求上启用自动合并；模板不附带自动合并工作流）。
 - [ ] 始终建议更新拉取请求分支已开启。
 - [ ] 默认 squash 提交信息设为 Pull request title and commit details。

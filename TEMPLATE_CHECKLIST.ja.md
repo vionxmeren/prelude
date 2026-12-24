@@ -56,7 +56,7 @@ npm run setup:github -- --yes
 ## 4. マージ設定
 
 - [ ] Squash merging を許可し、merge commits と rebase merging は許可しません。
-- [ ] ヘッドブランチの自動削除がオンです（保護された `production` と `development` は削除されず、マージ済みの feature と hotfix ブランチは自動で削除されます）。
+- [ ] ヘッドブランチの自動削除がオンです（マージ済みの feature と hotfix ブランチは自動で削除されます。リリースプルリクエストがマージされると `development` は削除されるため、リリースのたびに `production` から `development` を再作成してください）。
 - [ ] 自動マージがオンです（メンテナーが個別のプルリクエストで自動マージを有効にできます。テンプレートには自動マージのワークフローがありません）。
 - [ ] プルリクエストのブランチ更新を常に提案する設定がオンです。
 - [ ] Squash コミットの既定のコミットメッセージが Pull request title and commit details になっています。

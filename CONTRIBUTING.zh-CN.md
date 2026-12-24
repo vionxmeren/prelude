@@ -137,6 +137,7 @@ npm run docs:dev
 - 当 `development` 准备好后，维护者向 `production` 创建发布拉取请求。请使用 `feat:` 或 `fix:` 等面向用户的 Conventional Commits 标题，以便压缩合并后 release-please 能将其纳入发布。
 - 发布拉取请求合并后，release-please 会在 `production` 上创建包含版本提升和变更日志的发布拉取请求。
 - 合并 release-please 拉取请求会创建版本标签和 GitHub Release。
+- 发布拉取请求合并时 `development` 会自动删除（自动删除头分支已开启）。开始新功能工作前，请先从 `production` 重新创建 `development`：获取后执行 `git push origin production:development`，再在本地切换。
 - 生成的项目在变更日志和发布说明中以英语显示。请参阅[版本管理标准](https://{{OWNER}}.github.io/{{PROJECT_NAME}}/standards/versioning/)。
 
 ## 报告安全问题

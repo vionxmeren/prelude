@@ -86,7 +86,7 @@ CI 还会运行 YAML 和工作流校验、拼写检查、链接检查、拉取�
 
 ## 发布概览
 
-发布遵循[语义化版本](https://semver.org/)。当 `development` 准备就绪时，维护者向 `production` 打开发布拉取请求。合并后，release-please 在 `production` 上打开包含版本更新和更新日志的发布拉取请求。合并该拉取请求会创建标签和 GitHub Release。发布说明仅使用英语。请为发布拉取请求使用 `feat:` 或 `fix:` 等面向用户的 Conventional Commits 标题，以便压缩合并后 release-please 能将其纳入发布。详情请阅读[版本管理标准](standards/versioning/)和[发布记录页面](releases/)。
+发布遵循[语义化版本](https://semver.org/)。当 `development` 准备就绪时，维护者向 `production` 打开发布拉取请求。合并后，release-please 在 `production` 上打开包含版本更新和更新日志的发布拉取请求。合并该拉取请求会创建标签和 GitHub Release。发布说明仅使用英语。请为发布拉取请求使用 `feat:` 或 `fix:` 等面向用户的 Conventional Commits 标题，以便压缩合并后 release-please 能将其纳入发布。发布拉取请求合并时 `development` 也会自动删除。开始新功能工作前，请在每次发布后从 `production` 重新创建 `development`。详情请阅读[版本管理标准](standards/versioning/)和[发布记录页面](releases/)。
 
 ## 社区文档
 
