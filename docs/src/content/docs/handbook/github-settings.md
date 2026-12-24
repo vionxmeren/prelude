@@ -37,7 +37,7 @@ The limit applies only to users without write access. Maintainers and collaborat
 
 This is separate from temporary interaction limits, which restrict comments, issues and pull requests for a limited time.
 
-These limits are not part of `npm run setup:github` yet, so set them in the repository settings UI. The creation cap can also be changed through the REST API (`GET` and `PATCH /repos/{owner}/{repo}/interaction-limits/pulls/creation-cap`), while the account-age and merged pull request exemption rules are UI-only.
+`npm run setup:github` applies the creation cap through the REST API (`GET` and `PATCH /repos/{owner}/{repo}/interaction-limits/pulls/creation-cap`). The account-age and merged pull request exemption rules and the bypass list are UI-only.
 
 ## Releases
 
@@ -47,7 +47,7 @@ Once a release is published, its Git tag and release assets cannot be modified o
 
 Immutable releases also generate a release attestation that records the tag, commit SHA and assets. Create a release as a draft first when you need to attach assets, then publish it.
 
-Release immutability can also be enabled with `PUT /repos/{owner}/{repo}/immutable-releases`. `npm run setup:github` does not enable it yet.
+Release immutability can also be enabled with `PUT /repos/{owner}/{repo}/immutable-releases`, and `npm run setup:github` enables it.
 
 ## Commits, archives, pushes and issues
 
@@ -80,7 +80,7 @@ The owner-only option blocks all actions from other owners, including GitHub-aut
 
 Full-length SHA pinning applies to every action, including owner and GitHub-authored actions. Reusable workflows can still be referenced by tag.
 
-These settings are not part of `npm run setup:github` yet; set them in the repository settings UI or with `PUT /repos/{owner}/{repo}/actions/permissions`.
+`npm run setup:github` applies these settings through `PUT /repos/{owner}/{repo}/actions/permissions` and `PUT /repos/{owner}/{repo}/actions/permissions/selected-actions`.
 
 ## GitHub Copilot
 
@@ -225,4 +225,4 @@ When the variable is unset, no beacon script is emitted, so local development, f
 
 ## Automated setup
 
-`npm run setup:github` attempts the repository description, features, merge settings, security features, Pages source, rulesets, Discussions categories, labels, variables, secrets prompts and a best-effort Projects v2 board. Review its dry-run output and printed manual gaps. Read the [customize guide](customize/) and the [FAQ](faq/) for common follow-up questions.
+`npm run setup:github` attempts the repository description, features, merge settings, security features, pull request creation cap, Actions permissions, release immutability, Pages source, rulesets, Discussions categories, labels, variables, secrets prompts and a best-effort Projects v2 board. Review its dry-run output and printed manual gaps. Read the [customize guide](customize/) and the [FAQ](faq/) for common follow-up questions.

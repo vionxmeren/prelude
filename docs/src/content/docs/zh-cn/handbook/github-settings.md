@@ -37,7 +37,7 @@ description: 仓库设置、规则集、Pages 部署、Cloudflare 预览、分�
 
 这与临时交互限制不同，后者会在一段时间内限制评论、Issue 和拉取请求。
 
-`npm run setup:github` 目前还不会设置此限制，请在仓库设置界面中配置。创建上限也可以通过 REST API（`GET` 和 `PATCH /repos/{owner}/{repo}/interaction-limits/pulls/creation-cap`）修改，但基于账户年龄和已合并拉取请求的豁免规则只能在界面中配置。
+`npm run setup:github` 会通过 REST API（`GET` 和 `PATCH /repos/{owner}/{repo}/interaction-limits/pulls/creation-cap`）应用创建上限。基于账户年龄和已合并拉取请求的豁免规则及绕过列表只能在界面中配置。
 
 ## 发布
 
@@ -47,7 +47,7 @@ description: 仓库设置、规则集、Pages 部署、Cloudflare 预览、分�
 
 不可变发布还会生成发布证明，记录标签、提交 SHA 和资源。需要附加资源时，请先把发布保存为草稿，然后再发布。
 
-也可以通过 `PUT /repos/{owner}/{repo}/immutable-releases` 开启发布不可变性。`npm run setup:github` 目前不会开启它。
+也可以通过 `PUT /repos/{owner}/{repo}/immutable-releases` 开启发布不可变性，`npm run setup:github` 会开启它。
 
 ## 提交、归档、推送和 Issue
 
@@ -80,7 +80,7 @@ description: 仓库设置、规则集、Pages 部署、Cloudflare 预览、分�
 
 完整长度 SHA 固定适用于所有 Action，包括所有者和 GitHub 编写的 Action。可重用工作流仍然可以通过标签引用。
 
-`npm run setup:github` 目前还未设置这些选项；请在仓库设置界面中设置，或使用 `PUT /repos/{owner}/{repo}/actions/permissions`。
+`npm run setup:github` 会通过 `PUT /repos/{owner}/{repo}/actions/permissions` 和 `PUT /repos/{owner}/{repo}/actions/permissions/selected-actions` 应用这些设置。
 
 ## GitHub Copilot
 
@@ -225,4 +225,4 @@ Cloudflare Web Analytics 是可选的、无 Cookie 且注重隐私的分析服�
 
 ## 自动设置
 
-`npm run setup:github` 会尝试设置仓库描述、功能、合并设置、安全功能、Pages 来源、规则集、Discussions 分类、标签、变量、密钥提示，并尽力创建 Projects v2 看板。请查看其 dry-run 输出和打印出的手动缺口。常见问题请阅读[自定义指南](customize/)和 [FAQ](faq/)。
+`npm run setup:github` 会尝试设置仓库描述、功能、合并设置、安全功能、拉取请求创建上限、Actions 权限、发布不可变性、Pages 来源、规则集、Discussions 分类、标签、变量、密钥提示，并尽力创建 Projects v2 看板。请查看其 dry-run 输出和打印出的手动缺口。常见问题请阅读[自定义指南](customize/)和 [FAQ](faq/)。
