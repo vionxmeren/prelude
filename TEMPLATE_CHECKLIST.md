@@ -89,7 +89,9 @@ npm run setup:github -- --yes
 
 ## 8. Security
 
-- [ ] Private vulnerability reporting is ON.
+- [ ] Private vulnerability reporting is ON, Require a CWE assignment is ON, and the Daily advisory limit is 10.
+- [ ] Trusted reporters are added only for people with a useful reporting track record (Settings, Security and quality, Advanced Security, Private vulnerability reporting, Trusted reporters). Their reports to this repository do not count toward the daily limit or their global limit.
+- [ ] Agent suggestions for issues uses Full automation (Settings, Planning, Agent suggestions for issues).
 - [ ] Dependabot alerts are ON.
 - [ ] Dependabot security updates are ON.
 - [ ] Dependency graph is ON.
