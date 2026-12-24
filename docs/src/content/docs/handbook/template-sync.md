@@ -38,8 +38,10 @@ Files copied from the template include:
 Files excluded by `.templatesyncignore` include:
 
 - `README*.md`, `LICENSE`, `CITATION.cff` and `.github/FUNDING.yml`.
-- `CHANGELOG.md`, `version.txt`, `.release-please-manifest.json`, `package.json` and `package-lock.json`.
-- `docs/src/content/docs/**`, `TEMPLATE_CHECKLIST*`, `.prelude.json` and `.github/CODEOWNERS`.
+- `CHANGELOG.md`, `version.txt`, `.release-please-manifest.json`, `release-please-config.json`, `package.json` and `package-lock.json`.
+- `CONTRIBUTING*.md`, `CODE_OF_CONDUCT*.md`, `SECURITY*.md`, `SUPPORT*.md`, `ACCESSIBILITY*.md` and `GOVERNANCE*.md`.
+- `docs/src/content/docs/**`, `docs/public/**`, `docs/src/styles/**`, `docs/astro.config.mjs` and `docs/package.json`.
+- `TEMPLATE_CHECKLIST*`, `.prelude.json` and `.github/CODEOWNERS`.
 - `assets/brand/**` and `AGENTS.md`, which is removed by init and never inherited.
 
 ## Conflicts and manual overrides

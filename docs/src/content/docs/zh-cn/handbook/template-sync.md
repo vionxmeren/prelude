@@ -38,8 +38,10 @@ gh variable set TEMPLATE_REPO --body "{{TEMPLATE_REPO}}"
 被 `.templatesyncignore` 排除的文件包括：
 
 - `README*.md`、`LICENSE`、`CITATION.cff` 和 `.github/FUNDING.yml`。
-- `CHANGELOG.md`、`version.txt`、`.release-please-manifest.json`、`package.json` 和 `package-lock.json`。
-- `docs/src/content/docs/**`、`TEMPLATE_CHECKLIST*`、`.prelude.json` 和 `.github/CODEOWNERS`。
+- `CHANGELOG.md`、`version.txt`、`.release-please-manifest.json`、`release-please-config.json`、`package.json` 和 `package-lock.json`。
+- `CONTRIBUTING*.md`、`CODE_OF_CONDUCT*.md`、`SECURITY*.md`、`SUPPORT*.md`、`ACCESSIBILITY*.md` 和 `GOVERNANCE*.md`。
+- `docs/src/content/docs/**`、`docs/public/**`、`docs/src/styles/**`、`docs/astro.config.mjs` 和 `docs/package.json`。
+- `TEMPLATE_CHECKLIST*`、`.prelude.json` 和 `.github/CODEOWNERS`。
 - `assets/brand/**`，以及会被 init 删除且不会继承的 `AGENTS.md`。
 
 ## 冲突与手动覆盖

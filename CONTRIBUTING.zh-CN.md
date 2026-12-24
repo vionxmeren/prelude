@@ -11,6 +11,7 @@
 - 使用错误报告表单报告错误。
 - 使用功能请求表单提出功能建议。
 - 使用文档与翻译 Issue 表单改进文档和翻译。
+- 如果还不能创建拉取请求，使用协作者访问申请表单申请协作者访问权限。
 - 协助分类 Issue、审查拉取请求，或在 Discussion 中回答问题。
 - 如果你是项目新成员，可以选择带有 `good first issue` 标签的 Issue。
 
@@ -60,7 +61,7 @@ npm run docs:dev
 
 - 从最新的 `development` 创建功能分支，或从 `production` 创建热修复分支。
 - 使用 `type/short-kebab-summary` 形式的分支名称，其中 `type` 为 `feature` 或 `hotfix`。例如：`feature/link-checker`。
-- 合并后删除分支。不要创建长期存活的分支。
+- 已合并的分支会自动删除。不要创建长期存活的分支。
 - 当 `development` 可以发布时，维护者会创建从 `development` 到 `production` 的发布拉取请求。
 - 热修复合并到 `production` 后，维护者会创建从 `production` 到 `development` 的合并回传拉取请求。
 - 只有维护者可以合并拉取请求。请使用压缩合并（squash merge）。
@@ -85,6 +86,8 @@ npm run docs:dev
 - `chore(deps): bump actions/checkout`
 
 ## 拉取请求
+
+只有协作者可以在此仓库创建拉取请求。如果尚未有协作者访问权限，请先提交协作者访问申请 Issue，并说明计划贡献的内容。维护者会授予工作所需的最低权限。
 
 1. 每个拉取请求聚焦于一项完整的变更。
 2. 使用拉取请求模板，并填写所有相关部分。

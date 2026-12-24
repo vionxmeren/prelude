@@ -11,6 +11,7 @@ description: 仓库设置、规则集、Pages 部署、Cloudflare 预览、分�
 - 添加 `github-template`、`repository-template`、`community-health`、`issue-forms`、`github-actions`、`release-please`、`astro-starlight`、`documentation`、`i18n`、`conventional-commits` 和 `prelude` 等主题标签。
 - 开启 Issues、Discussions 和 Projects，关闭 Wiki。
 - **Template repository** 只在 Prelude 自身上开启。生成的仓库保持关闭。
+- 把拉取请求创建策略设置为 **collaborators only**（`pull_request_creation_policy: collaborators_only`）。只有协作者可以创建拉取请求。没有访问权限的用户可使用[协作者访问申请表单](https://github.com/{{OWNER}}/{{PROJECT_NAME}}/issues/new?template=collaborator_access.yml)申请访问；维护者会授予所需的最低权限。
 - 把 `assets/brand/export/social-preview.png`（1280 x 640，小于 1 MB）上传为社交预览图片。
 
 ## 合并与分支
@@ -22,7 +23,7 @@ description: 仓库设置、规则集、Pages 部署、Cloudflare 预览、分�
 
 ## 拉取请求限制
 
-公开仓库可能会收到反复出现的低质量拉取请求。请在 **Settings → Moderation options → Interaction limits → Pull request limits** 中设置：
+公开仓库可能会收到反复出现的低质量拉取请求。只有协作者可以创建拉取请求，因此此限制适用于能创建拉取请求但没有写权限的协作者。请在 **Settings → Moderation options → Interaction limits → Pull request limits** 中设置：
 
 | 设置 | 值 |
 | --- | --- |
@@ -160,6 +161,7 @@ Full automation 会自动应用所有更改，仅在被标记为不确定的更�
 
 - 开启非公开漏洞报告、Dependabot 警报、Dependabot 安全更新、依赖关系图、密钥扫描和推送保护。
 - 把 Actions 默认令牌权限设置为只读，并要求首次贡献者获得批准。
+- 开启允许 GitHub Actions 创建和批准拉取请求（`can_approve_pull_request_reviews`），让基于令牌的工作流（如 release-please 和模板同步）可以打开拉取请求。默认令牌权限仍为只读，工作流按作业显式声明权限。
 - 依赖审查在拉取请求上阻止高严重度和严重漏洞，中低严重度的发现只报告不失败。
 - OpenSSF Scorecard 每周运行并把结果上传到代码扫描。CodeQL 保留在 `.github/workflows-optional/` 中，直到项目加入真正的代码。
 - 在 CI 中运行 zizmor 审计工作流，并修复或说明每个发现。

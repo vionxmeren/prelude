@@ -9,7 +9,7 @@
 - [ ] 确认 `production` 是默认分支。绝不创建 `main`。
 - [ ] 确认 `development` 存在。如果缺失，从 `production` 创建。
 - [ ] 从 `development` 创建 `feature/initial-setup` 并在其上工作。不要直接向 `production` 或 `development` 提交。
-- [ ] 运行 `npm install`（包名变化后生成新的锁文件），如果尚未运行则执行 `npm run init`，然后再次运行 `npm install`。
+- [ ] 运行 `npm install`（init 会改写保留的锁文件中的包名），如果尚未运行则执行 `npm run init`，然后再次运行 `npm install`。
 - [ ] 运行 `npm run check` 和 `npm run docs:build`。
 - [ ] 确认本地提交已签名（GPG 或 SSH），并且公钥已上传到 GitHub。两个受保护分支都要求签名提交。
 
@@ -45,6 +45,7 @@ npm run setup:github -- --yes
 - [ ] 已设置主题标签：`github-template`、`repository-template`、`community-health`、`issue-forms`、`github-actions`、`release-please`、`astro-starlight`、`documentation`、`i18n`、`conventional-commits`、`prelude`。
 - [ ] 已从 `assets/brand/export/social-preview.png` 上传社交预览图（Settings、General、Social preview）。
 - [ ] 功能设置：Issues 开启、Discussions 开启、Projects 开启、Wiki 关闭。
+- [ ] 拉取请求创建策略为仅协作者（`pull_request_creation_policy: collaborators_only`）。没有访问权限的用户通过协作者访问申请表单申请。授予所需的最低权限。
 - [ ] 发布不可变性已开启（Settings、General、Releases）：已发布发布的标签和资源无法修改或删除；需要附加资源时先使用草稿发布。
 - [ ] Commits：要求贡献者在基于网页的提交上签署开启；允许对单个提交发表评论关闭。
 - [ ] Archives：在归档中包含 Git LFS 对象关闭。
@@ -102,6 +103,7 @@ npm run setup:github -- --yes
 
 - [ ] 默认 `GITHUB_TOKEN` 权限为只读。
 - [ ] 首次贡献者的 fork 拉取请求工作流需要批准。
+- [ ] 允许 GitHub Actions 创建和批准拉取请求已开启（`can_approve_pull_request_reviews`），让基于令牌的工作流可以打开拉取请求。默认令牌权限仍为只读。
 - [ ] Actions 权限使用允许所有者及所选非所有者 Actions 和可重用工作流：允许 GitHub 编写的 Action、已验证创建者以及工作流使用的固定第三方 Action。要求 Actions 固定到完整长度的提交 SHA 开启。
 - [ ] Copilot 代码审查：审查工作量级别 Adaptive、最大审查工作量 Balanced、MCP 工具 开启、搜索公开仓库 开启、显示所有评论、自定义指令 开启；Secret Protection AI 扫描、许可证合规、依赖项漏洞 开启；允许 Copilot 批准拉取请求 开启，文件路径限制留空。
 - [ ] Copilot 云代理：沙盒大小 Small（S）、要求工作流运行获得批准 开启；允许自动化 开启、允许共享自动化 关闭、触发自动化需要写权限 开启、仅允许自动化更新触发它的资源 关闭、自动化拉取请求上的工作流需要批准 开启；CodeQL 代码扫描、Copilot 代码审查、密钥扫描、依赖项漏洞检查 开启。
@@ -135,7 +137,7 @@ gh secret set TEMPLATE_SYNC_TOKEN --repo {{OWNER}}/{{PROJECT_NAME}}
 ## 12. 项目看板
 
 - [ ] 已创建公开项目 `{{PROJECT_TITLE}} Roadmap` 并链接到仓库；如果 GraphQL 失败，则手动创建。
-- [ ] 字段存在：Status、Priority（P1 - High、P2 - Medium、P3 - Low）、Size（S、M、L）。
+- [ ] 字段存在：Status、Priority（P1 - High、P2 - Medium、P3 - Low）、Size（S、M、L）、Iteration（两周周期，共 6 次迭代）。
 - [ ] 已添加其余视图：Board、Triage、Roadmap、Table、My items。
 - [ ] 已启用内置工作流：自动添加条目、关闭时设为 Done、合并时设为 Done、两周后自动归档。
 

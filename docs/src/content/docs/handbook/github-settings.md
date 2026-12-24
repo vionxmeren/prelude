@@ -11,6 +11,7 @@ This guide walks through the GitHub repository settings that `npm run setup:gith
 - Add topics such as `github-template`, `repository-template`, `community-health`, `issue-forms`, `github-actions`, `release-please`, `astro-starlight`, `documentation`, `i18n`, `conventional-commits` and `prelude`.
 - Turn on Issues, Discussions and Projects. Turn off the Wiki.
 - Turn on **Template repository** only for Prelude itself. Generated projects leave it off.
+- Set the pull request creation policy to **collaborators only** (`pull_request_creation_policy: collaborators_only`). Only collaborators can open pull requests. People without access use the [collaborator access issue form](https://github.com/{{OWNER}}/{{PROJECT_NAME}}/issues/new?template=collaborator_access.yml) to request access; maintainers grant the lowest permission needed.
 - Upload `assets/brand/export/social-preview.png` (1280 by 640, under 1 MB) as the social preview.
 
 ## Merging and branches
@@ -22,7 +23,7 @@ This guide walks through the GitHub repository settings that `npm run setup:gith
 
 ## Pull request limits
 
-Open public repositories can attract repeated low-quality pull requests. Under **Settings → Moderation options → Interaction limits → Pull request limits**, set:
+Open public repositories can attract repeated low-quality pull requests. Only collaborators can create pull requests, so the limit applies to collaborators who can create pull requests without write access. Under **Settings → Moderation options → Interaction limits → Pull request limits**, set:
 
 | Setting | Value |
 | --- | --- |
@@ -160,6 +161,7 @@ This setting is not part of `npm run setup:github` yet.
 
 - Turn on private vulnerability reporting, Dependabot alerts, Dependabot security updates, the dependency graph, secret scanning and push protection.
 - Set the default Actions token permissions to read-only and require approval for first-time contributors.
+- Allow GitHub Actions to create and approve pull requests (`can_approve_pull_request_reviews`) is on, so token-based workflows such as release-please and template sync can open pull requests. Default token permissions stay read-only, and workflows declare explicit permissions per job.
 - Dependency review blocks high and critical vulnerabilities on pull requests. Moderate and low findings are reported without failing.
 - OpenSSF Scorecard runs weekly and uploads results to code scanning. CodeQL stays in `.github/workflows-optional/` until the project adds real code.
 - Run zizmor in CI to audit workflows, and fix or document every finding.
