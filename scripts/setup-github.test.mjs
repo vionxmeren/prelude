@@ -10,13 +10,17 @@ import {
   DEPENDABOT_APP_ID,
   DESIRED_DISCUSSION_CATEGORIES,
   REQUIRED_CHECKS,
+  SELECTED_ACTION_PATTERNS,
+  buildActionsPermissionsPayload,
   buildActionsWorkflowPermissionsPayload,
   buildBranchRuleset,
   buildDefaultHomepage,
   buildForkApprovalPayload,
+  buildPullRequestCreationCapPayload,
   buildRepoDesiredFields,
   buildRulesetPayloads,
   buildSecurityPayload,
+  buildSelectedActionsPayload,
   buildTagRuleset,
   buildTopicsPayload,
   diffRepoPatch,
@@ -220,6 +224,33 @@ function makeApplyMock(overrides = {}) {
     ) {
       return { status: 0, stdout: JSON.stringify(state.forkApproval ?? buildForkApprovalPayload()) };
     }
+    if (method === 'GET' && endpoint === '/repos/octocat/acme-widget/immutable-releases') {
+      return { status: 0, stdout: JSON.stringify({ enabled: state.immutableReleasesEnabled ?? true }) };
+    }
+    if (
+      method === 'GET' &&
+      endpoint === '/repos/octocat/acme-widget/interaction-limits/pulls/creation-cap'
+    ) {
+      return {
+        status: 0,
+        stdout: JSON.stringify(state.creationCap ?? buildPullRequestCreationCapPayload()),
+      };
+    }
+    if (method === 'GET' && endpoint === '/repos/octocat/acme-widget/actions/permissions') {
+      return {
+        status: 0,
+        stdout: JSON.stringify(state.actionsPermissions ?? buildActionsPermissionsPayload()),
+      };
+    }
+    if (
+      method === 'GET' &&
+      endpoint === '/repos/octocat/acme-widget/actions/permissions/selected-actions'
+    ) {
+      return {
+        status: 0,
+        stdout: JSON.stringify(state.selectedActions ?? buildSelectedActionsPayload()),
+      };
+    }
     if (method === 'GET' && endpoint === '/repos/octocat/acme-widget/pages') {
       return state.pagesMissing
         ? { status: 1, stderr: 'gh: Not Found (HTTP 404)' }
@@ -356,6 +387,23 @@ test('security and actions payload builders match the plan', () => {
     can_approve_pull_request_reviews: true,
   });
   assert.deepEqual(buildForkApprovalPayload(), { approval_policy: 'first_time_contributors' });
+  assert.deepEqual(buildPullRequestCreationCapPayload(), {
+    enabled: true,
+    max_open_pull_requests: 5,
+    include_drafts: true,
+  });
+  assert.deepEqual(buildActionsPermissionsPayload(), {
+    enabled: true,
+    allowed_actions: 'selected',
+    sha_pinning_required: true,
+  });
+  assert.deepEqual(buildSelectedActionsPayload(), {
+    github_owned_allowed: true,
+    verified_allowed: true,
+    patterns_allowed: [...SELECTED_ACTION_PATTERNS],
+  });
+  assert.equal(SELECTED_ACTION_PATTERNS.length, 12);
+  assert.equal(SELECTED_ACTION_PATTERNS.includes('pnpm/action-setup@*'), true);
 });
 
 test('ruleset payloads cover production, development, and tags', () => {
