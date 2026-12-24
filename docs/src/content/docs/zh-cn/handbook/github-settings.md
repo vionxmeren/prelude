@@ -17,7 +17,7 @@ description: 仓库设置、规则集、Pages 部署、Cloudflare 预览、分�
 ## 合并与分支
 
 - 把 `production` 设为默认分支，并把 `development` 保留为长期集成分支。不要创建 `main`。
-- 只允许压缩合并，关闭合并提交和变基合并，开启自动删除头分支（`protect-production` 和 `protect-development` 规则集限制删除），开启自动合并（维护者可以在单个拉取请求上启用；模板不附带自动合并工作流），并启用分支更新建议。
+- 只允许压缩合并，关闭合并提交和变基合并，开启自动删除头分支（已合并的 feature 和 hotfix 分支会自动删除。发布拉取请求合并时 `development` 会被删除，因此每次发布后请从 `production` 重新创建 `development`），开启自动合并（维护者可以在单个拉取请求上启用；模板不附带自动合并工作流），并启用分支更新建议。
 - 把默认压缩提交信息设置为 **Pull request title and commit details**（`squash_merge_commit_title: PR_TITLE` 和 `squash_merge_commit_message: COMMIT_MESSAGES`）。
 - 保护两个长期分支，让修改只能通过拉取请求进入。分支流程请阅读[贡献指南](../contributing/)。
 

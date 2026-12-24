@@ -56,7 +56,7 @@ npm run setup:github -- --yes
 ## 4. Merge settings
 
 - [ ] Allow squash merging ON; allow merge commits OFF; allow rebase merging OFF.
-- [ ] Automatically delete head branches ON (the protected `production` and `development` branches are not deleted; merged feature and hotfix branches are removed automatically).
+- [ ] Automatically delete head branches ON (merged feature and hotfix branches are removed automatically. `development` is deleted when the release pull request merges; recreate `development` from `production` after every release.)
 - [ ] Allow auto-merge ON (maintainers can enable auto-merge on individual pull requests; the template has no auto-merge workflow).
 - [ ] Always suggest updating pull request branches ON.
 - [ ] Default squash commit message is set to Pull request title and commit details.
