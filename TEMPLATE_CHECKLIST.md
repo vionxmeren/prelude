@@ -100,6 +100,10 @@ npm run setup:github -- --yes
 
 - [ ] Default `GITHUB_TOKEN` permissions are read-only.
 - [ ] Approval is required for fork pull request workflows from first-time contributors.
+- [ ] Actions permissions use Allow owner, and select non-owner actions and reusable workflows: allow GitHub-authored actions, verified creators and the pinned third-party actions used by the workflows. Require actions to be pinned to a full-length commit SHA is ON.
+- [ ] Copilot code review: Adaptive review effort, Balanced maximum review effort, MCP tools ON, public repository search ON, Show all comments, custom instructions ON; Secret Protection AI Scan, License compliance and Dependency vulnerabilities ON; Allow Copilot to approve pull requests ON with the file path limit blank.
+- [ ] Copilot cloud agent: Sandbox size Small (S), Require approval for workflow runs ON; Allow automations ON, Allow shared automations OFF, Require write access to trigger automations ON, Only allow automations to update the resource that triggered them OFF, Require approval for workflows on automation pull requests ON; CodeQL code scanning, Copilot code review, Secret scanning and Dependency vulnerability checks ON.
+- [ ] Copilot Dreaming is ON on Copilot Pro, Pro+ or Max plans and OFF on Copilot Free or a budget plan.
 - [ ] GitHub Pages source is GitHub Actions.
 - [ ] The `github-pages` environment exists after the first deployment.
 - [ ] The first docs deploy from `production` is green.

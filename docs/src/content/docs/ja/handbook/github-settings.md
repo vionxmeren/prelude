@@ -64,6 +64,72 @@ Web ベースのコミットのサインオフでは、GitHub の Web インタ�
 
 `npm run setup:github` は `web_commit_signoff_required` を REST API で設定します。この表のその他のオプションはリポジトリ設定の画面で設定します。
 
+## Actions の権限
+
+**Settings → Actions → General → Actions permissions** で、実行できるアクションと再利用可能なワークフローを選びます。
+
+| 設定 | 値 |
+| --- | --- |
+| Actions の権限 | `{{OWNER}}` と非 `{{OWNER}}` のアクションと再利用可能なワークフローを許可する |
+| アクションをフルレングスのコミット SHA に固定することを必須にする | オン |
+
+**Allow actions created by GitHub** を有効にし、必要に応じて検証済み作成者を許可し、ワークフローが使う固定済みサードパーティアクションを一覧に追加します: `amannn/action-semantic-pull-request@*`、`AndreasAugustin/actions-template-sync@*`、`crate-ci/typos@*`、`crazy-max/ghaction-github-labeler@*`、`googleapis/release-please-action@*`、`ibiqlik/action-yamllint@*`、`lycheeverse/lychee-action@*`、`ossf/scorecard-action@*`、`pnpm/action-setup@*`、`raven-actions/actionlint@*`、`withastro/action@*`、`zizmorcore/zizmor-action@*`。`pnpm/action-setup` は `withastro/action` が内部で使います。
+
+所有者だけのオプションは、`actions/checkout` など GitHub が作成したアクションを含め、他の所有者のアクションをすべてブロックします。Prelude のワークフローは固定済みの外部アクションを呼び出すため、チェックを実行するにはそれらを選択許可リストに追加する必要があります。
+
+フルレングスの SHA への固定は、所有者と GitHub が作成したアクションを含むすべてのアクションに適用されます。再利用可能なワークフローはタグで参照できます。
+
+これらの設定はまだ `npm run setup:github` では適用されません。リポジトリ設定の画面、または `PUT /repos/{owner}/{repo}/actions/permissions` で設定します。
+
+## GitHub Copilot
+
+**Settings → Copilot** で、Copilot のコードレビュー、クラウドエージェント、セキュリティチェック、Dreaming を設定します。
+
+### コードレビュー
+
+| 設定 | 値 |
+| --- | --- |
+| レビューの労力レベル | Adaptive |
+| 最大レビュー労力 | Balanced |
+| プルリクエストのレビューで Copilot が MCP ツールを使うことを許可する | オン |
+| 公開リポジトリを検索する（プレビュー） | オン |
+| 重大度でコメントを絞り込む | すべてのコメントを表示 |
+| カスタム指示を使用する | オン |
+
+### セキュリティと承認
+
+| 設定 | 値 |
+| --- | --- |
+| Secret Protection AI スキャン | オン |
+| ライセンスコンプライアンス | オン |
+| 依存関係の脆弱性 | オン |
+| Copilot がプルリクエストを承認することを許可する | オン |
+| 承認を特定のファイルパスに制限する | 空欄（すべてのファイル） |
+
+承認のパス一覧を空欄にすると、Copilot は任意のファイルを変更するプルリクエストを承認できます。承認を一致するパスに制限するには、1 行に 1 つ、最大 15 個のファイル glob を入力します。Secret Protection AI スキャンとライセンスコンプライアンスのスキャンは AI クレジットを消費します。
+
+### サンドボックス、ポリシー、自動化、検証
+
+| 設定 | 値 |
+| --- | --- |
+| サンドボックスのサイズ | Small（S） |
+| ワークフロー実行の承認を必須にする | オン |
+| 自動化を許可する | オン |
+| 共有自動化を許可する | オフ |
+| 自動化をトリガーするには書き込み権限を必須にする | オン |
+| 自動化が変更できるリソースをトリガー元だけに制限する | オフ |
+| 自動化のプルリクエストのワークフローに承認を必須にする | オン |
+| CodeQL コードスキャン | オン |
+| Copilot コードレビュー | オン |
+| シークレットスキャン | オン |
+| 依存関係の脆弱性チェック | オン |
+
+### Dreaming
+
+Dreaming は、予算重視のプランでない限りオンにすることを推奨します。Copilot Pro、Pro+、または Max プランが必要なため、Copilot Free や予算重視のプランではオフのままにします。
+
+Dreaming はバックグラウンドで動作し、今後のコーディングセッションとコードレビューで Copilot が使うメモリとガイダンスを改善します。メモリは完全に管理され、Dreaming はプルリクエストや手動承認なしでメモリ変更を自動的に適用します。リポジトリのスキルとカスタム指示はプルリクエスト経由で管理され、Dreaming が確認用にファイル変更を提案します。Dreaming は、リポジトリの Memory とその他の必要なポリシーや機能が有効な場合にだけ動作します。セッションベースの Dreams にはセッションのアップロードも必要です。
+
 ## ルールセット
 
 | ルールセット | 対象 | 主なルール |

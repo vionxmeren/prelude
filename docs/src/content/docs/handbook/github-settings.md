@@ -64,6 +64,72 @@ Web-based commit sign-off requires contributors to affirm the Developer Certific
 
 `npm run setup:github` sets `web_commit_signoff_required` through the REST API. The other options in this table are set in the repository settings UI.
 
+## Actions permissions
+
+Under **Settings → Actions → General → Actions permissions**, choose which actions and reusable workflows can run:
+
+| Setting | Value |
+| --- | --- |
+| Actions permissions | Allow `{{OWNER}}`, and select non-`{{OWNER}}`, actions and reusable workflows |
+| Require actions to be pinned to a full-length commit SHA | On |
+
+Enable **Allow actions created by GitHub**, optionally allow verified creators, and list the pinned third-party actions used by the workflows: `amannn/action-semantic-pull-request@*`, `AndreasAugustin/actions-template-sync@*`, `crate-ci/typos@*`, `crazy-max/ghaction-github-labeler@*`, `googleapis/release-please-action@*`, `ibiqlik/action-yamllint@*`, `lycheeverse/lychee-action@*`, `ossf/scorecard-action@*`, `pnpm/action-setup@*`, `raven-actions/actionlint@*`, `withastro/action@*` and `zizmorcore/zizmor-action@*`. `pnpm/action-setup` is used internally by `withastro/action`.
+
+The owner-only option blocks all actions from other owners, including GitHub-authored actions such as `actions/checkout`. Prelude's workflows call pinned external actions, so adding them to the selected allowlist is required for checks to run.
+
+Full-length SHA pinning applies to every action, including owner and GitHub-authored actions. Reusable workflows can still be referenced by tag.
+
+These settings are not part of `npm run setup:github` yet; set them in the repository settings UI or with `PUT /repos/{owner}/{repo}/actions/permissions`.
+
+## GitHub Copilot
+
+Under **Settings → Copilot**, configure Copilot code review, cloud agent, security checks and Dreaming.
+
+### Code review
+
+| Setting | Value |
+| --- | --- |
+| Review effort level | Adaptive |
+| Maximum review effort | Balanced |
+| Allow Copilot to use MCP tools when reviewing pull requests | On |
+| Search public repositories (Preview) | On |
+| Filter comments by severity | Show all comments |
+| Use custom instructions | On |
+
+### Security and approvals
+
+| Setting | Value |
+| --- | --- |
+| Secret Protection AI Scan | On |
+| License compliance | On |
+| Dependency vulnerabilities | On |
+| Allow Copilot to approve pull requests | On |
+| Limit approvals to certain file paths | Blank (any file) |
+
+Leave the approval path list blank to let Copilot approve pull requests that modify any file, or enter up to 15 file globs, one per line, to limit approvals to matching paths. Secret Protection AI Scan and license compliance scans consume AI credits.
+
+### Sandbox, policies, automations and validation
+
+| Setting | Value |
+| --- | --- |
+| Sandbox size | Small (S) |
+| Require approval for workflow runs | On |
+| Allow automations | On |
+| Allow shared automations | Off |
+| Require write access to trigger automations | On |
+| Only allow automations to update the resource that triggered them | Off |
+| Require approval for workflows on automation pull requests | On |
+| CodeQL code scanning | On |
+| Copilot code review | On |
+| Secret scanning | On |
+| Dependency vulnerability checks | On |
+
+### Dreaming
+
+Dreaming is recommended ON unless the repository is on a budget plan. It requires a Copilot Pro, Pro+ or Max plan, so on Copilot Free or a budget plan leave it Off.
+
+Dreaming works in the background to improve the memories and guidance Copilot uses in future coding sessions and code reviews. Memories are fully managed: Dreaming applies memory changes automatically without a pull request or manual approval. Repository skills and custom instructions are managed through pull requests, where Dreaming proposes file changes for review. Dreaming runs only where repository Memory and other required policies and features are enabled; session-based Dreams also require session upload.
+
 ## Rulesets
 
 | Ruleset | Target | Main rules |

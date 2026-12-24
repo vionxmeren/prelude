@@ -64,6 +64,72 @@ description: 仓库设置、规则集、Pages 部署、Cloudflare 预览、分�
 
 `npm run setup:github` 会通过 REST API 设置 `web_commit_signoff_required`。此表中的其他选项在仓库设置界面中配置。
 
+## Actions 权限
+
+在 **Settings → Actions → General → Actions permissions** 中选择可以运行的 Action 和可重用工作流：
+
+| 设置 | 值 |
+| --- | --- |
+| Actions 权限 | 允许 `{{OWNER}}` 和非 `{{OWNER}}` 的 Actions 和可重用工作流 |
+| 要求 Actions 固定到完整长度的提交 SHA | 开启 |
+
+启用 **Allow actions created by GitHub**，可选允许已验证创建者，并把工作流使用的固定第三方 Action 加入列表：`amannn/action-semantic-pull-request@*`、`AndreasAugustin/actions-template-sync@*`、`crate-ci/typos@*`、`crazy-max/ghaction-github-labeler@*`、`googleapis/release-please-action@*`、`ibiqlik/action-yamllint@*`、`lycheeverse/lychee-action@*`、`ossf/scorecard-action@*`、`pnpm/action-setup@*`、`raven-actions/actionlint@*`、`withastro/action@*` 和 `zizmorcore/zizmor-action@*`。`pnpm/action-setup` 由 `withastro/action` 在内部使用。
+
+仅所有者选项会阻止其他所有者的所有 Action，包括 `actions/checkout` 等 GitHub 编写的 Action。Prelude 的工作流会调用固定的外部 Action，因此必须把它们加入所选允许列表，检查才能运行。
+
+完整长度 SHA 固定适用于所有 Action，包括所有者和 GitHub 编写的 Action。可重用工作流仍然可以通过标签引用。
+
+`npm run setup:github` 目前还未设置这些选项；请在仓库设置界面中设置，或使用 `PUT /repos/{owner}/{repo}/actions/permissions`。
+
+## GitHub Copilot
+
+在 **Settings → Copilot** 中配置 Copilot 代码审查、云代理、安全检查、自动化和 Dreaming。
+
+### 代码审查
+
+| 设置 | 值 |
+| --- | --- |
+| 审查工作量级别 | Adaptive |
+| 最大审查工作量 | Balanced |
+| 允许 Copilot 在审查拉取请求时使用 MCP 工具 | 开启 |
+| 搜索公开仓库（预览） | 开启 |
+| 按严重程度筛选评论 | 显示所有评论 |
+| 使用自定义指令 | 开启 |
+
+### 安全与批准
+
+| 设置 | 值 |
+| --- | --- |
+| Secret Protection AI 扫描 | 开启 |
+| 许可证合规 | 开启 |
+| 依赖项漏洞 | 开启 |
+| 允许 Copilot 批准拉取请求 | 开启 |
+| 将批准限制到特定文件路径 | 留空（任意文件） |
+
+将批准路径列表留空会让 Copilot 可以批准修改任意文件的拉取请求。若要限制批准范围，请每行输入一个文件 glob，最多 15 个。Secret Protection AI 扫描和许可证合规扫描会消耗 AI 积分。
+
+### 沙盒、策略、自动化和验证
+
+| 设置 | 值 |
+| --- | --- |
+| 沙盒大小 | Small（S） |
+| 要求工作流运行获得批准 | 开启 |
+| 允许自动化 | 开启 |
+| 允许共享自动化 | 关闭 |
+| 触发自动化需要写权限 | 开启 |
+| 仅允许自动化更新触发它的资源 | 关闭 |
+| 自动化拉取请求上的工作流需要批准 | 开启 |
+| CodeQL 代码扫描 | 开启 |
+| Copilot 代码审查 | 开启 |
+| 密钥扫描 | 开启 |
+| 依赖项漏洞检查 | 开启 |
+
+### Dreaming
+
+除非使用预算受限的套餐，否则建议开启 Dreaming。它需要 Copilot Pro、Pro+ 或 Max 套餐，因此在 Copilot Free 或预算套餐上请保持关闭。
+
+Dreaming 在后台运行，用于改进 Copilot 在后续编码会话和代码审查中使用的记忆和指导。记忆完全由系统管理，Dreaming 会自动应用记忆更改，无需拉取请求或手动批准。仓库技能和自定义指令通过拉取请求管理，Dreaming 会提出文件更改供审查。Dreaming 仅在仓库 Memory 及其他所需策略和功能已启用时运行；基于会话的 Dreams 还需要上传会话。
+
 ## 规则集
 
 | 规则集 | 目标 | 主要规则 |
