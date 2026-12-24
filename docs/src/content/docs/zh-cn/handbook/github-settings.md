@@ -142,6 +142,20 @@ Dreaming 在后台运行，用于改进 Copilot 在后续编码会话和代码�
 
 第一次 CI 运行创建检查后，可能还需要再运行一次设置来补全必需检查名称。
 
+## Issue 的智能体建议
+
+在 **Settings → Planning → Agent suggestions for issues** 中，智能体会分析收到的 Issue，并推荐标签、优先级、负责人和其他元数据。自动化级别决定智能体应用更改的控制程度：
+
+| 自动化级别 | 值 |
+| --- | --- |
+| Full automation | 开启 |
+
+Full automation 会自动应用所有更改，仅在被标记为不确定的更改时才暂缓。Full control 会把所有建议保留供审查，Cautious 只会自动应用高置信度的更改（默认值），Balanced 会自动应用常规、明确的更改，并把任何有歧义的更改保留供审查。
+
+被保留的建议会出现在 Issue 的审批面板中，可逐个或全部接受或拒绝。使用 `has:suggestions` 搜索可找到待处理建议的 Issue。
+
+`npm run setup:github` 目前尚未设置此项。
+
 ## 安全功能
 
 - 开启非公开漏洞报告、Dependabot 警报、Dependabot 安全更新、依赖关系图、密钥扫描和推送保护。
@@ -149,6 +163,33 @@ Dreaming 在后台运行，用于改进 Copilot 在后续编码会话和代码�
 - 依赖审查在拉取请求上阻止高严重度和严重漏洞，中低严重度的发现只报告不失败。
 - OpenSSF Scorecard 每周运行并把结果上传到代码扫描。CodeQL 保留在 `.github/workflows-optional/` 中，直到项目加入真正的代码。
 - 在 CI 中运行 zizmor 审计工作流，并修复或说明每个发现。
+
+### 非公开漏洞报告
+
+在 **Settings → Security and quality → Advanced Security → Private vulnerability reporting** 中启用非公开漏洞报告，并设置提交要求：
+
+| 设置 | 值 |
+| --- | --- |
+| 要求分配 CWE | 开启 |
+| 每日咨询上限 | 10 |
+
+要求分配 CWE 意味着报告者必须为每份新报告关联至少一个 Common Weakness Enumeration（CWE）。此要求适用于通过网页界面和 REST API 提交的报告，但不适用于维护者创建咨询或编辑现有报告。
+
+每日咨询上限限制仓库每天接受的非公开漏洞报告数量。默认值为每 24 小时 10 份。为保护维护者免受垃圾信息和滥用，GitHub 还限制每位报告者在非受信任报告者的仓库中每 24 小时最多提交 25 份，单个仓库每 24 小时最多提交 5 份。
+
+### 受信任报告者
+
+添加受信任报告者后，他们向本仓库提交的报告将豁免于报告限制。受信任报告者提交的报告不会计入仓库限制，也不会计入其全局报告限制；他们向其他仓库提交的报告仍受那些仓库限制的约束。
+
+添加受信任报告者的方法：
+
+1. 打开 **Settings → Security and quality → Advanced Security → Private vulnerability reporting**。
+2. 在 **Trusted reporters** 下的 **Find a trusted reporter** 中按用户名搜索研究者。
+3. 选择结果并点击 **Add trusted reporter**。
+
+仅添加您信任且有有用报告记录的人员。受信任报告者状态仅对本仓库有效，不会授予写权限或任何其他仓库权限。
+
+`npm run setup:github` 会启用非公开漏洞报告，但不会设置 CWE 要求、每日咨询上限或受信任报告者。请在仓库设置界面中配置这些选项。
 
 ## Pages 与文档部署
 

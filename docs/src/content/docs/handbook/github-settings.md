@@ -142,6 +142,20 @@ Both branch rulesets start with **0 required approvals** while there is one main
 
 Required check names may need a second setup run after the first CI run creates the checks.
 
+## Agent suggestions for issues
+
+Under **Settings → Planning → Agent suggestions for issues**, an agent analyzes incoming issues and recommends labels, priority, assignees and other metadata. The automation level sets how much control the agent has to apply changes:
+
+| Automation level | Value |
+| --- | --- |
+| Full automation | On |
+
+Full automation applies every change automatically and holds a change back only if it is flagged as uncertain. Full control holds every suggestion for review, Cautious applies only high-confidence changes automatically (the default), and Balanced applies routine clear-cut changes automatically while holding anything ambiguous for review.
+
+Held suggestions wait in the approvals panel on the issue, where they can be accepted or declined, one at a time or all at once. Search with `has:suggestions` to find issues with pending suggestions.
+
+This setting is not part of `npm run setup:github` yet.
+
 ## Security features
 
 - Turn on private vulnerability reporting, Dependabot alerts, Dependabot security updates, the dependency graph, secret scanning and push protection.
@@ -149,6 +163,33 @@ Required check names may need a second setup run after the first CI run creates 
 - Dependency review blocks high and critical vulnerabilities on pull requests. Moderate and low findings are reported without failing.
 - OpenSSF Scorecard runs weekly and uploads results to code scanning. CodeQL stays in `.github/workflows-optional/` until the project adds real code.
 - Run zizmor in CI to audit workflows, and fix or document every finding.
+
+### Private vulnerability reporting
+
+Under **Settings → Security and quality → Advanced Security → Private vulnerability reporting**, enable private vulnerability reporting and set submission requirements:
+
+| Setting | Value |
+| --- | --- |
+| Require a CWE assignment | On |
+| Daily advisory limit | 10 |
+
+Requiring a CWE assignment means reporters must associate at least one Common Weakness Enumeration (CWE) with each new report. It applies to reports submitted in the web interface and with the REST API, but not to maintainers creating advisories or to edits of existing reports.
+
+The daily advisory limit caps how many private vulnerability reports the repository accepts per day. The default is 10 reports per 24 hours. To protect maintainers from spam and abuse, GitHub also limits each reporter to 25 reports per 24 hours across repositories where they are not a trusted reporter, and 5 reports to a single repository per 24 hours.
+
+### Trusted reporters
+
+Add trusted reporters to exempt their reports to this repository from the reporting limits. Reports from trusted reporters do not count toward the repository limit or their global report limit; reports they submit to other repositories remain subject to those repositories' limits.
+
+To add a trusted reporter:
+
+1. Go to **Settings → Security and quality → Advanced Security → Private vulnerability reporting**.
+2. Under **Trusted reporters**, search for the researcher by username in **Find a trusted reporter**.
+3. Select the result and click **Add trusted reporter**.
+
+Only add people you trust and who have a track record of useful reports. Trusted reporter status is per repository and does not grant write access or any other repository permission.
+
+`npm run setup:github` enables private vulnerability reporting, but it does not set the CWE requirement, the daily advisory limit or trusted reporters. Set those in the repository settings UI.
 
 ## Pages and docs deploy
 

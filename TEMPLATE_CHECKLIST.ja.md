@@ -89,7 +89,9 @@ npm run setup:github -- --yes
 
 ## 8. セキュリティ
 
-- [ ] プライベート脆弱性報告がオンです。
+- [ ] プライベート脆弱性報告がオンで、CWE の割り当てを必須にするがオン、1 日のアドバイザリ上限が 10 です。
+- [ ] 信頼済みレポート者は、有用なレポート実績がある人にだけ追加します（Settings、Security and quality、Advanced Security、Private vulnerability reporting、Trusted reporters）。このリポジトリへのレポートは 1 日の上限にもグローバル上限にも数えられません。
+- [ ] Issue へのエージェント提案は Full automation です（Settings、Planning、Agent suggestions for issues）。
 - [ ] Dependabot アラートがオンです。
 - [ ] Dependabot セキュリティ更新がオンです。
 - [ ] 依存関係グラフがオンです。

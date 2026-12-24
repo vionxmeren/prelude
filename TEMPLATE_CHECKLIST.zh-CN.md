@@ -89,7 +89,9 @@ npm run setup:github -- --yes
 
 ## 8. 安全
 
-- [ ] 私有漏洞报告已开启。
+- [ ] 私有漏洞报告已开启，要求分配 CWE 已开启，每日咨询上限为 10。
+- [ ] 受信任报告者仅添加有有用报告记录的人员（Settings、Security and quality、Advanced Security、Private vulnerability reporting、Trusted reporters）。他们向本仓库提交的报告不计入每日限制或其全局限制。
+- [ ] Issue 的智能体建议使用 Full automation（Settings、Planning、Agent suggestions for issues）。
 - [ ] Dependabot 警报已开启。
 - [ ] Dependabot 安全更新已开启。
 - [ ] 依赖关系图已开启。
