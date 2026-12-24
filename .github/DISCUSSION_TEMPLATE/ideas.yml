@@ -31,3 +31,14 @@ body:
       description: Who would benefit, and what would change for them?
     validations:
       required: true
+  - type: dropdown
+    id: response_language
+    attributes:
+      label: Preferred response language
+      description: Posts in English, 日本語 and 简体中文 are welcome. Which language do you prefer for replies?
+      options:
+        - English
+        - 日本語
+        - 简体中文
+    validations:
+      required: false
