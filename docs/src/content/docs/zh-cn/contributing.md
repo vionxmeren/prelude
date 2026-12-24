@@ -33,11 +33,13 @@ release-please PR on production -> tag vX.Y.Z + GitHub Release
 hotfix/* -> production -> back-merge PR -> development
 ```
 
-合并后删除短期分支。不要创建长期存在的 `release/*` 或 `chore/*` 分支。
+已合并的短期分支会自动删除。不要创建长期存在的 `release/*` 或 `chore/*` 分支。
 
 ## 提交与拉取请求
 
 提交和拉取请求标题使用 [Conventional Commits](https://www.conventionalcommits.org/) 的 `type(scope): summary` 格式。压缩合并会让拉取请求标题成为提交主题，因此 CI 会检查拉取请求标题。
+
+只有协作者可以创建拉取请求。没有访问权限时，请先提交协作者访问申请 Issue。维护者会授予工作所需的最低权限。
 
 ```text
 feat(docs): add project board handbook page

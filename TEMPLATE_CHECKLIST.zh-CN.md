@@ -9,7 +9,7 @@
 - [ ] 确认 `production` 是默认分支。绝不创建 `main`。
 - [ ] 确认 `development` 存在。如果缺失，从 `production` 创建。
 - [ ] 从 `development` 创建 `feature/initial-setup` 并在其上工作。不要直接向 `production` 或 `development` 提交。
-- [ ] 运行 `npm install`（包名变化后生成新的锁文件），如果尚未运行则执行 `npm run init`，然后再次运行 `npm install`。
+- [ ] 运行 `npm install`（init 会改写保留的锁文件中的包名），如果尚未运行则执行 `npm run init`，然后再次运行 `npm install`。
 - [ ] 运行 `npm run check` 和 `npm run docs:build`。
 - [ ] 确认本地提交已签名（GPG 或 SSH），并且公钥已上传到 GitHub。两个受保护分支都要求签名提交。
 
@@ -45,15 +45,27 @@ npm run setup:github -- --yes
 - [ ] 已设置主题标签：`github-template`、`repository-template`、`community-health`、`issue-forms`、`github-actions`、`release-please`、`astro-starlight`、`documentation`、`i18n`、`conventional-commits`、`prelude`。
 - [ ] 已从 `assets/brand/export/social-preview.png` 上传社交预览图（Settings、General、Social preview）。
 - [ ] 功能设置：Issues 开启、Discussions 开启、Projects 开启、Wiki 关闭。
+- [ ] 拉取请求创建策略为仅协作者（`pull_request_creation_policy: collaborators_only`）。没有访问权限的用户通过协作者访问申请表单申请。授予所需的最低权限。
+- [ ] 发布不可变性已开启（Settings、General、Releases）：已发布发布的标签和资源无法修改或删除；需要附加资源时先使用草稿发布。
+- [ ] Commits：要求贡献者在基于网页的提交上签署开启；允许对单个提交发表评论关闭。
+- [ ] Archives：在归档中包含 Git LFS 对象关闭。
+- [ ] Pushes：限制单次推送中可以更新的分支和标签数量关闭（公开预览）。
+- [ ] Issues：合并已链接的拉取请求时自动关闭 Issue 开启。
 - [ ] 生成的项目关闭 Template repository（仅 Prelude 本身开启）。
 
 ## 4. 合并设置
 
 - [ ] 允许 squash merging；关闭 merge commits；关闭 rebase merging。
-- [ ] 自动删除头分支已关闭（避免 `development` 到 `production` 的发布拉取请求删除 `development`）。合并后手动删除 feature 和 hotfix 分支。
-- [ ] 允许自动合并已关闭（由维护者手动合并，模板不附带自动合并工作流）。
+- [ ] 自动删除头分支已开启（受保护的 `production` 和 `development` 不会被删除；已合并的 feature 和 hotfix 分支会自动删除）。
+- [ ] 允许自动合并已开启（维护者可以在单个拉取请求上启用自动合并；模板不附带自动合并工作流）。
 - [ ] 始终建议更新拉取请求分支已开启。
-- [ ] 默认 squash 提交标题设为拉取请求标题。
+- [ ] 默认 squash 提交信息设为 Pull request title and commit details。
+
+### 拉取请求限制
+
+- [ ] 在 Settings、Moderation options、Interaction limits 中开启拉取请求限制，每位用户的开放拉取请求上限为 5，并将草稿拉取请求计入上限。
+- [ ] 豁免规则：账户年龄豁免关闭（最少 30 天），已合并拉取请求豁免开启（此仓库中至少 10 个已合并拉取请求）。
+- [ ] 默认保持豁免列表为空。将值得信赖的贡献者加入豁免列表，而不是授予写权限。
 
 ## 5. Discussions
 
@@ -78,7 +90,9 @@ npm run setup:github -- --yes
 
 ## 8. 安全
 
-- [ ] 私有漏洞报告已开启。
+- [ ] 私有漏洞报告已开启，要求分配 CWE 已开启，每日咨询上限为 10。
+- [ ] 受信任报告者仅添加有有用报告记录的人员（Settings、Security and quality、Advanced Security、Private vulnerability reporting、Trusted reporters）。他们向本仓库提交的报告不计入每日限制或其全局限制。
+- [ ] Issue 的智能体建议使用 Full automation（Settings、Planning、Agent suggestions for issues）。
 - [ ] Dependabot 警报已开启。
 - [ ] Dependabot 安全更新已开启。
 - [ ] 依赖关系图已开启。
@@ -89,6 +103,11 @@ npm run setup:github -- --yes
 
 - [ ] 默认 `GITHUB_TOKEN` 权限为只读。
 - [ ] 首次贡献者的 fork 拉取请求工作流需要批准。
+- [ ] 允许 GitHub Actions 创建和批准拉取请求已开启（`can_approve_pull_request_reviews`），让基于令牌的工作流可以打开拉取请求。默认令牌权限仍为只读。
+- [ ] Actions 权限使用允许所有者及所选非所有者 Actions 和可重用工作流：允许 GitHub 编写的 Action、已验证创建者以及工作流使用的固定第三方 Action。要求 Actions 固定到完整长度的提交 SHA 开启。
+- [ ] Copilot 代码审查：审查工作量级别 Adaptive、最大审查工作量 Balanced、MCP 工具 开启、搜索公开仓库 开启、显示所有评论、自定义指令 开启；Secret Protection AI 扫描、许可证合规、依赖项漏洞 开启；允许 Copilot 批准拉取请求 开启，文件路径限制留空。
+- [ ] Copilot 云代理：沙盒大小 Small（S）、要求工作流运行获得批准 开启；允许自动化 开启、允许共享自动化 关闭、触发自动化需要写权限 开启、仅允许自动化更新触发它的资源 关闭、自动化拉取请求上的工作流需要批准 开启；CodeQL 代码扫描、Copilot 代码审查、密钥扫描、依赖项漏洞检查 开启。
+- [ ] Copilot Dreaming 在 Copilot Pro、Pro+ 或 Max 套餐上开启，在 Copilot Free 或预算套餐上关闭。
 - [ ] GitHub Pages 来源为 GitHub Actions。
 - [ ] 首次部署后 `github-pages` 环境存在。
 - [ ] 从 `production` 进行的首次文档部署成功。
@@ -118,7 +137,7 @@ gh secret set TEMPLATE_SYNC_TOKEN --repo {{OWNER}}/{{PROJECT_NAME}}
 ## 12. 项目看板
 
 - [ ] 已创建公开项目 `{{PROJECT_TITLE}} Roadmap` 并链接到仓库；如果 GraphQL 失败，则手动创建。
-- [ ] 字段存在：Status、Priority（P1 - High、P2 - Medium、P3 - Low）、Size（S、M、L）。
+- [ ] 字段存在：Status、Priority（P1 - High、P2 - Medium、P3 - Low）、Size（S、M、L）、Iteration（两周周期，共 6 次迭代）。
 - [ ] 已添加其余视图：Board、Triage、Roadmap、Table、My items。
 - [ ] 已启用内置工作流：自动添加条目、关闭时设为 Done、合并时设为 Done、两周后自动归档。
 

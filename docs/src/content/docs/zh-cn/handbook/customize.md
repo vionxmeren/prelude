@@ -43,11 +43,11 @@ npm run init -- --name acme-widget --title "Acme Widget" --owner octocat --descr
 - 删除 `prelude:template-only` 块，并解开 `prelude:generated-only` 注释块。
 - 把 `CHANGELOG.md`、`.release-please-manifest.json` 和 `version.txt` 重置为干净的 `0.0.0` 状态。
 - 把根包名改写为项目名，把文档包名改写为 `<name>-docs`。
-- 删除 `AGENTS.md`、`package-lock.json`，并在要求时删除手册。
+- 删除 `AGENTS.md`，并在要求时删除手册。保留 `package-lock.json`，并改写其中的根包名和文档包名，使可选的平台绑定在所有操作系统上得以保留。
 - 把模板来源、模板版本、初始化日期和项目值写入 `.prelude.json`。
 - 扫描残留的占位符，发现任何残留就以错误退出。
 
-运行 init 后请执行 `npm install`，让新的锁文件匹配新的包名。
+运行 init 后请执行 `npm install`，更新保留的锁文件以匹配新的包名。
 
 ## GitHub 设置
 

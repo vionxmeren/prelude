@@ -38,8 +38,10 @@ gh variable set TEMPLATE_REPO --body "{{TEMPLATE_REPO}}"
 `.templatesyncignore` で除外されるファイルには次があります。
 
 - `README*.md`、`LICENSE`、`CITATION.cff`、`.github/FUNDING.yml`。
-- `CHANGELOG.md`、`version.txt`、`.release-please-manifest.json`、`package.json`、`package-lock.json`。
-- `docs/src/content/docs/**`、`TEMPLATE_CHECKLIST*`、`.prelude.json`、`.github/CODEOWNERS`。
+- `CHANGELOG.md`、`version.txt`、`.release-please-manifest.json`、`release-please-config.json`、`package.json`、`package-lock.json`。
+- `CONTRIBUTING*.md`、`CODE_OF_CONDUCT*.md`、`SECURITY*.md`、`SUPPORT*.md`、`ACCESSIBILITY*.md`、`GOVERNANCE*.md`。
+- `docs/src/content/docs/**`、`docs/public/**`、`docs/src/styles/**`、`docs/astro.config.mjs`、`docs/package.json`。
+- `TEMPLATE_CHECKLIST*`、`.prelude.json`、`.github/CODEOWNERS`。
 - `assets/brand/**` と、init が削除して引き継がない `AGENTS.md`。
 
 ## 競合と手動での上書き

@@ -15,7 +15,7 @@ Both branch rulesets ship with 0 required approvals while one maintainer runs th
 
 ## Does Dependabot auto-merge?
 
-No. Dependabot opens update pull requests against `development`, and a maintainer reviews and merges them manually after required checks pass. The template ships no auto-merge workflow, so no workflow needs the `pull_request_target` trigger. Major updates stay manual as well. The repository setting **Allow auto-merge** is off. Read the [GitHub settings guide](github-settings/) for the full ruleset list.
+No. Dependabot opens update pull requests against `development`, and a maintainer reviews and merges them manually after required checks pass. The template ships no auto-merge workflow, so no workflow needs the `pull_request_target` trigger. Major updates stay manual as well. The repository setting **Allow auto-merge** is on so maintainers can enable auto-merge on individual pull requests when they want, but nothing enables it automatically. Read the [GitHub settings guide](github-settings/) for the full ruleset list.
 
 ## How do I set up signed commits?
 

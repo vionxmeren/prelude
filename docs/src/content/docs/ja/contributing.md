@@ -33,11 +33,13 @@ release-please PR on production -> tag vX.Y.Z + GitHub Release
 hotfix/* -> production -> back-merge PR -> development
 ```
 
-短期ブランチはマージ後に削除します。長期間残る `release/*` や `chore/*` ブランチは作成しないでください。
+マージ済みの短期ブランチは自動で削除されます。長期間残る `release/*` や `chore/*` ブランチは作成しないでください。
 
 ## コミットとプルリクエスト
 
 コミットとプルリクエストのタイトルは、[Conventional Commits](https://www.conventionalcommits.org/) の `type(scope): summary` 形式を使います。スカッシュマージではプルリクエストのタイトルがコミットの件名になるため、CI はプルリクエストのタイトルを Lint します。
+
+プルリクエストを作成できるのはコラボレーターだけです。アクセスがない場合は、先にコラボレーターアクセス申請 Issue を開いてください。メンテナーは必要な最低限の権限を付与します。
 
 ```text
 feat(docs): add project board handbook page

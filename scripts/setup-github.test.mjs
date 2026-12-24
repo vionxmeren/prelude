@@ -10,13 +10,17 @@ import {
   DEPENDABOT_APP_ID,
   DESIRED_DISCUSSION_CATEGORIES,
   REQUIRED_CHECKS,
+  SELECTED_ACTION_PATTERNS,
+  buildActionsPermissionsPayload,
   buildActionsWorkflowPermissionsPayload,
   buildBranchRuleset,
   buildDefaultHomepage,
   buildForkApprovalPayload,
+  buildPullRequestCreationCapPayload,
   buildRepoDesiredFields,
   buildRulesetPayloads,
   buildSecurityPayload,
+  buildSelectedActionsPayload,
   buildTagRuleset,
   buildTopicsPayload,
   diffRepoPatch,
@@ -220,6 +224,33 @@ function makeApplyMock(overrides = {}) {
     ) {
       return { status: 0, stdout: JSON.stringify(state.forkApproval ?? buildForkApprovalPayload()) };
     }
+    if (method === 'GET' && endpoint === '/repos/octocat/acme-widget/immutable-releases') {
+      return { status: 0, stdout: JSON.stringify({ enabled: state.immutableReleasesEnabled ?? true }) };
+    }
+    if (
+      method === 'GET' &&
+      endpoint === '/repos/octocat/acme-widget/interaction-limits/pulls/creation-cap'
+    ) {
+      return {
+        status: 0,
+        stdout: JSON.stringify(state.creationCap ?? buildPullRequestCreationCapPayload()),
+      };
+    }
+    if (method === 'GET' && endpoint === '/repos/octocat/acme-widget/actions/permissions') {
+      return {
+        status: 0,
+        stdout: JSON.stringify(state.actionsPermissions ?? buildActionsPermissionsPayload()),
+      };
+    }
+    if (
+      method === 'GET' &&
+      endpoint === '/repos/octocat/acme-widget/actions/permissions/selected-actions'
+    ) {
+      return {
+        status: 0,
+        stdout: JSON.stringify(state.selectedActions ?? buildSelectedActionsPayload()),
+      };
+    }
     if (method === 'GET' && endpoint === '/repos/octocat/acme-widget/pages') {
       return state.pagesMissing
         ? { status: 1, stderr: 'gh: Not Found (HTTP 404)' }
@@ -313,10 +344,13 @@ test('repository payload builders are stable and produce minimal patches', () =>
   assert.equal(desired.allow_squash_merge, true);
   assert.equal(desired.allow_merge_commit, false);
   assert.equal(desired.allow_rebase_merge, false);
-  assert.equal(desired.delete_branch_on_merge, false);
-  assert.equal(desired.allow_auto_merge, false);
+  assert.equal(desired.delete_branch_on_merge, true);
+  assert.equal(desired.allow_auto_merge, true);
   assert.equal(desired.allow_update_branch, true);
   assert.equal(desired.squash_merge_commit_title, 'PR_TITLE');
+  assert.equal(desired.squash_merge_commit_message, 'COMMIT_MESSAGES');
+  assert.equal(desired.web_commit_signoff_required, true);
+  assert.equal(desired.pull_request_creation_policy, 'collaborators_only');
   assert.deepEqual(diffRepoPatch(desired, desired), {});
   const patch = diffRepoPatch(
     { ...desired, has_wiki: true, allow_squash_merge: false, description: 'Old' },
@@ -350,9 +384,26 @@ test('security and actions payload builders match the plan', () => {
   });
   assert.deepEqual(buildActionsWorkflowPermissionsPayload(), {
     default_workflow_permissions: 'read',
-    can_approve_pull_request_reviews: false,
+    can_approve_pull_request_reviews: true,
   });
   assert.deepEqual(buildForkApprovalPayload(), { approval_policy: 'first_time_contributors' });
+  assert.deepEqual(buildPullRequestCreationCapPayload(), {
+    enabled: true,
+    max_open_pull_requests: 5,
+    include_drafts: true,
+  });
+  assert.deepEqual(buildActionsPermissionsPayload(), {
+    enabled: true,
+    allowed_actions: 'selected',
+    sha_pinning_required: true,
+  });
+  assert.deepEqual(buildSelectedActionsPayload(), {
+    github_owned_allowed: true,
+    verified_allowed: true,
+    patterns_allowed: [...SELECTED_ACTION_PATTERNS],
+  });
+  assert.equal(SELECTED_ACTION_PATTERNS.length, 12);
+  assert.equal(SELECTED_ACTION_PATTERNS.includes('pnpm/action-setup@*'), true);
 });
 
 test('ruleset payloads cover production, development, and tags', () => {

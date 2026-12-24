@@ -15,7 +15,7 @@ description: 发布 PR 检查、批准数、Dependabot、签名提交、徽章�
 
 ## Dependabot 会自动合并吗？
 
-不会。Dependabot 向 `development` 打开更新拉取请求，维护者在必需检查通过后手动评审并合并。模板不附带自动合并工作流，因此没有工作流需要使用 `pull_request_target` 触发器。主版本更新也需要手动处理。仓库设置 **Allow auto-merge** 为关闭。完整规则集列表请阅读 [GitHub 设置指南](github-settings/)。
+不会。Dependabot 向 `development` 打开更新拉取请求，维护者在必需检查通过后手动评审并合并。模板不附带自动合并工作流，因此没有工作流需要使用 `pull_request_target` 触发器。主版本更新也需要手动处理。仓库设置 **Allow auto-merge** 已开启，维护者可以在需要时对单个拉取请求启用自动合并，但没有任何机制会自动启用它。完整规则集列表请阅读 [GitHub 设置指南](github-settings/)。
 
 ## 如何设置签名提交？
 

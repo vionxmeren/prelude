@@ -43,11 +43,11 @@ npm run init -- --name acme-widget --title "Acme Widget" --owner octocat --descr
 - `prelude:template-only` ブロックを削除し、`prelude:generated-only` コメントブロックのコメントを外します。
 - `CHANGELOG.md`、`.release-please-manifest.json`、`version.txt` をきれいな `0.0.0` の状態にリセットします。
 - ルートのパッケージ名をプロジェクト名に、ドキュメントのパッケージ名を `<name>-docs` に書き換えます。
-- `AGENTS.md` と `package-lock.json` を削除し、指定した場合はハンドブックも削除します。
+- `AGENTS.md` を削除し、指定した場合はハンドブックも削除します。`package-lock.json` は保持し、ルートとドキュメントのパッケージ名を書き換えます。そのため、任意のプラットフォーム依存関係がすべての OS で残ります。
 - `.prelude.json` にテンプレートの同期元、テンプレートのバージョン、初期化日、プロジェクトの値を書き込みます。
 - 残ったプレースホルダーを走査し、見つかればエラーで終了します。
 
-init の後は、新しいパッケージ名に合うロックファイルを作るため `npm install` を実行してください。
+init の後は、保持したロックファイルを新しいパッケージ名に合わせて更新するため `npm install` を実行してください。
 
 ## GitHub の設定
 

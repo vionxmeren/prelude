@@ -22,7 +22,7 @@ description: Projects v2 的字段、视图、内置工作流、标签和分拣�
 | Status | 内置单选 | `Backlog`、`Ready`、`In Progress`、`In Review`、`Done` |
 | Priority | 自定义单选 | `P1 - High`、`P2 - Medium`、`P3 - Low` |
 | Size | 自定义单选 | `S`、`M`、`L` |
-| Iteration | 自定义迭代，可选 | 两周周期，需要时启用 |
+| Iteration | 自定义迭代 | 两周周期，共 6 次迭代 |
 
 ## 视图
 
