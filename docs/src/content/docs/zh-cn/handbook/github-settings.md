@@ -73,7 +73,7 @@ description: 仓库设置、规则集、Pages 部署、Cloudflare 预览、分�
 | Actions 权限 | 允许 `{{OWNER}}` 和非 `{{OWNER}}` 的 Actions 和可重用工作流 |
 | 要求 Actions 固定到完整长度的提交 SHA | 开启 |
 
-启用 **Allow actions created by GitHub**，可选允许已验证创建者，并把工作流使用的固定第三方 Action 加入列表：`amannn/action-semantic-pull-request@*`、`AndreasAugustin/actions-template-sync@*`、`crate-ci/typos@*`、`crazy-max/ghaction-github-labeler@*`、`googleapis/release-please-action@*`、`ibiqlik/action-yamllint@*`、`lycheeverse/lychee-action@*`、`ossf/scorecard-action@*`、`raven-actions/actionlint@*`、`withastro/action@*` 和 `zizmorcore/zizmor-action@*`。
+启用 **Allow actions created by GitHub**，可选允许已验证创建者，并把工作流使用的固定第三方 Action 加入列表：`amannn/action-semantic-pull-request@*`、`AndreasAugustin/actions-template-sync@*`、`crate-ci/typos@*`、`crazy-max/ghaction-github-labeler@*`、`googleapis/release-please-action@*`、`ibiqlik/action-yamllint@*`、`lycheeverse/lychee-action@*`、`ossf/scorecard-action@*`、`pnpm/action-setup@*`、`raven-actions/actionlint@*`、`withastro/action@*` 和 `zizmorcore/zizmor-action@*`。`pnpm/action-setup` 由 `withastro/action` 在内部使用。
 
 仅所有者选项会阻止其他所有者的所有 Action，包括 `actions/checkout` 等 GitHub 编写的 Action。Prelude 的工作流会调用固定的外部 Action，因此必须把它们加入所选允许列表，检查才能运行。
 

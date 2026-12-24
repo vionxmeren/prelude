@@ -73,7 +73,7 @@ Under **Settings → Actions → General → Actions permissions**, choose which
 | Actions permissions | Allow `{{OWNER}}`, and select non-`{{OWNER}}`, actions and reusable workflows |
 | Require actions to be pinned to a full-length commit SHA | On |
 
-Enable **Allow actions created by GitHub**, optionally allow verified creators, and list the pinned third-party actions used by the workflows: `amannn/action-semantic-pull-request@*`, `AndreasAugustin/actions-template-sync@*`, `crate-ci/typos@*`, `crazy-max/ghaction-github-labeler@*`, `googleapis/release-please-action@*`, `ibiqlik/action-yamllint@*`, `lycheeverse/lychee-action@*`, `ossf/scorecard-action@*`, `raven-actions/actionlint@*`, `withastro/action@*` and `zizmorcore/zizmor-action@*`.
+Enable **Allow actions created by GitHub**, optionally allow verified creators, and list the pinned third-party actions used by the workflows: `amannn/action-semantic-pull-request@*`, `AndreasAugustin/actions-template-sync@*`, `crate-ci/typos@*`, `crazy-max/ghaction-github-labeler@*`, `googleapis/release-please-action@*`, `ibiqlik/action-yamllint@*`, `lycheeverse/lychee-action@*`, `ossf/scorecard-action@*`, `pnpm/action-setup@*`, `raven-actions/actionlint@*`, `withastro/action@*` and `zizmorcore/zizmor-action@*`. `pnpm/action-setup` is used internally by `withastro/action`.
 
 The owner-only option blocks all actions from other owners, including GitHub-authored actions such as `actions/checkout`. Prelude's workflows call pinned external actions, so adding them to the selected allowlist is required for checks to run.
 

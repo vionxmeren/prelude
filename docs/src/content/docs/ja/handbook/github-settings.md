@@ -73,7 +73,7 @@ Web ベースのコミットのサインオフでは、GitHub の Web インタ�
 | Actions の権限 | `{{OWNER}}` と非 `{{OWNER}}` のアクションと再利用可能なワークフローを許可する |
 | アクションをフルレングスのコミット SHA に固定することを必須にする | オン |
 
-**Allow actions created by GitHub** を有効にし、必要に応じて検証済み作成者を許可し、ワークフローが使う固定済みサードパーティアクションを一覧に追加します: `amannn/action-semantic-pull-request@*`、`AndreasAugustin/actions-template-sync@*`、`crate-ci/typos@*`、`crazy-max/ghaction-github-labeler@*`、`googleapis/release-please-action@*`、`ibiqlik/action-yamllint@*`、`lycheeverse/lychee-action@*`、`ossf/scorecard-action@*`、`raven-actions/actionlint@*`、`withastro/action@*`、`zizmorcore/zizmor-action@*`。
+**Allow actions created by GitHub** を有効にし、必要に応じて検証済み作成者を許可し、ワークフローが使う固定済みサードパーティアクションを一覧に追加します: `amannn/action-semantic-pull-request@*`、`AndreasAugustin/actions-template-sync@*`、`crate-ci/typos@*`、`crazy-max/ghaction-github-labeler@*`、`googleapis/release-please-action@*`、`ibiqlik/action-yamllint@*`、`lycheeverse/lychee-action@*`、`ossf/scorecard-action@*`、`pnpm/action-setup@*`、`raven-actions/actionlint@*`、`withastro/action@*`、`zizmorcore/zizmor-action@*`。`pnpm/action-setup` は `withastro/action` が内部で使います。
 
 所有者だけのオプションは、`actions/checkout` など GitHub が作成したアクションを含め、他の所有者のアクションをすべてブロックします。Prelude のワークフローは固定済みの外部アクションを呼び出すため、チェックを実行するにはそれらを選択許可リストに追加する必要があります。
 
