@@ -100,6 +100,10 @@ npm run setup:github -- --yes
 
 - [ ] 默认 `GITHUB_TOKEN` 权限为只读。
 - [ ] 首次贡献者的 fork 拉取请求工作流需要批准。
+- [ ] Actions 权限允许仓库所有者的 Actions 和可重用工作流，并要求 Actions 固定到完整长度的提交 SHA 开启。确认工作流使用的外部 Action 已被允许，或扩大允许列表。
+- [ ] Copilot 代码审查：审查工作量级别 Adaptive、最大审查工作量 Balanced、MCP 工具 开启、搜索公开仓库 开启、显示所有评论、自定义指令 开启；Secret Protection AI 扫描、许可证合规、依赖项漏洞 开启；允许 Copilot 批准拉取请求 开启，文件路径限制留空。
+- [ ] Copilot 云代理：沙盒大小 Small（S）、要求工作流运行获得批准 开启；允许自动化 开启、允许共享自动化 关闭、触发自动化需要写权限 开启、仅允许自动化更新触发它的资源 关闭、自动化拉取请求上的工作流需要批准 开启；CodeQL 代码扫描、Copilot 代码审查、密钥扫描、依赖项漏洞检查 开启。
+- [ ] Copilot Dreaming 在 Copilot Pro、Pro+ 或 Max 套餐上开启，在 Copilot Free 或预算套餐上关闭。
 - [ ] GitHub Pages 来源为 GitHub Actions。
 - [ ] 首次部署后 `github-pages` 环境存在。
 - [ ] 从 `production` 进行的首次文档部署成功。
