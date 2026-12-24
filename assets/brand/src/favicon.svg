@@ -1,10 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
   <title id="title">Prelude</title>
-  <desc id="desc">Prelude favicon: paper open ring and threshold dot on an ink tile.</desc>
+  <desc id="desc">Prelude favicon: paper Notebook Pen mark on an ink tile.</desc>
   <rect width="64" height="64" rx="14" fill="#0A0A0A"/>
   <g transform="translate(8 8) scale(2)" color="#FAFAFA" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M12.72 6.89 A6.5 6.5 0 1 0 16.9 11.87"/>
-    <path d="M17.6 4.6 V11.4"/>
-    <circle cx="17.6" cy="14.8" r="2.1" fill="currentColor" stroke="none"/>
+    <path d="M20 12.1317L20 19C20 20.6569 18.6569 22 17 22L7 22C5.3431 22 4 20.6569 4 19L4 5C4 3.3431 5.3431 2 7 2L13.8683 2M2 7L6 7M2 12L6 12M2 17L6 17M11.5 12.5L15.6248 10.8501L21.4874 4.9874C22.1709 4.304 22.1709 3.196 21.4874 2.5126C20.804 1.8291 19.696 1.8291 19.0126 2.5126L13.1499 8.3752Z"/>
   </g>
 </svg>
