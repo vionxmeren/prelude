@@ -20,6 +20,24 @@ This guide walks through the GitHub repository settings that `npm run setup:gith
 - Set the default squash commit title to the pull request title.
 - Protect both permanent branches so changes arrive only through pull requests. Read the [contributing guide](../contributing/) for the branch flow.
 
+## Pull request limits
+
+Open public repositories can attract repeated low-quality pull requests. Under **Settings → Moderation options → Interaction limits → Pull request limits**, set:
+
+| Setting | Value |
+| --- | --- |
+| Limit open pull requests from users without write access | On |
+| Maximum open pull requests per user | 5 |
+| Count draft pull requests toward the limit | On |
+| Exempt users based on account age | Off (minimum 30 days) |
+| Exempt users based on merged pull requests | On, minimum 10 merged pull requests in this repository |
+
+The limit applies only to users without write access. Maintainers and collaborators are not affected. Keep the exemption list empty by default and add trusted external contributors there instead of granting write access; the list supports up to 100 users. For organization-owned repositories, repository-level pull request limit settings override the organization's settings.
+
+This is separate from temporary interaction limits, which restrict comments, issues and pull requests for a limited time.
+
+These limits are not part of `npm run setup:github` yet, so set them in the repository settings UI. The creation cap can also be changed through the REST API (`GET` and `PATCH /repos/{owner}/{repo}/interaction-limits/pulls/creation-cap`), while the account-age and merged pull request exemption rules are UI-only.
+
 ## Rulesets
 
 | Ruleset | Target | Main rules |

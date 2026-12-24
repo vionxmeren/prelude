@@ -55,6 +55,12 @@ npm run setup:github -- --yes
 - [ ] Always suggest updating pull request branches ON.
 - [ ] Default squash commit title is set to pull request title.
 
+### Pull request limits
+
+- [ ] Under Settings, Moderation options, Interaction limits, Pull request limits is ON with maximum 5 open pull requests per user and draft pull requests counted toward the limit.
+- [ ] Exemption rules: account age OFF (minimum 30 days), merged pull requests ON (minimum 10 merged pull requests in this repository).
+- [ ] Exemption list is empty by default. Add trusted contributors there instead of granting write access.
+
 ## 5. Discussions
 
 - [ ] Discussions feature is ON.
