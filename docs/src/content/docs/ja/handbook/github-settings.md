@@ -70,10 +70,12 @@ Web ベースのコミットのサインオフでは、GitHub の Web インタ�
 
 | 設定 | 値 |
 | --- | --- |
-| Actions の権限 | `{{OWNER}}` のアクションと再利用可能なワークフローを許可する |
+| Actions の権限 | `{{OWNER}}` と非 `{{OWNER}}` のアクションと再利用可能なワークフローを許可する |
 | アクションをフルレングスのコミット SHA に固定することを必須にする | オン |
 
-`{{OWNER}}` ポリシーでは、リポジトリ所有者が所有するリポジトリで定義されたアクションと再利用可能なワークフローだけを利用できます。`actions/checkout` など GitHub が作成したアクションを含め、他の所有者のアクションはブロックされます。Prelude のワークフローは GitHub とサードパーティのリポジトリにある固定済みアクションを使うため、`{{OWNER}}` と非 `{{OWNER}}` のアクションを選択して GitHub 作成のアクション、検証済み作成者、ワークフローが使う特定のサードパーティアクションを追加するか、フルレングスのコミット SHA への固定をオンのまま全アクションを許可します。
+**Allow actions created by GitHub** を有効にし、必要に応じて検証済み作成者を許可し、ワークフローが使う固定済みサードパーティアクションを一覧に追加します: `amannn/action-semantic-pull-request@*`、`AndreasAugustin/actions-template-sync@*`、`crate-ci/typos@*`、`crazy-max/ghaction-github-labeler@*`、`googleapis/release-please-action@*`、`ibiqlik/action-yamllint@*`、`lycheeverse/lychee-action@*`、`ossf/scorecard-action@*`、`raven-actions/actionlint@*`、`withastro/action@*`、`zizmorcore/zizmor-action@*`。
+
+所有者だけのオプションは、`actions/checkout` など GitHub が作成したアクションを含め、他の所有者のアクションをすべてブロックします。Prelude のワークフローは固定済みの外部アクションを呼び出すため、チェックを実行するにはそれらを選択許可リストに追加する必要があります。
 
 フルレングスの SHA への固定は、所有者と GitHub が作成したアクションを含むすべてのアクションに適用されます。再利用可能なワークフローはタグで参照できます。
 
