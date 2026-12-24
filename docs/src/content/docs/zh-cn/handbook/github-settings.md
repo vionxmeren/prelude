@@ -16,8 +16,8 @@ description: 仓库设置、规则集、Pages 部署、Cloudflare 预览、分�
 ## 合并与分支
 
 - 把 `production` 设为默认分支，并把 `development` 保留为长期集成分支。不要创建 `main`。
-- 只允许压缩合并，关闭自动删除头分支（避免 `development` 到 `production` 的发布拉取请求删除 `development`）、关闭自动合并（由维护者手动合并）、并启用分支更新建议。
-- 把默认压缩提交标题设置为拉取请求标题。
+- 只允许压缩合并，关闭合并提交和变基合并，开启自动删除头分支（`protect-production` 和 `protect-development` 规则集限制删除），开启自动合并（维护者可以在单个拉取请求上启用；模板不附带自动合并工作流），并启用分支更新建议。
+- 把默认压缩提交信息设置为 **Pull request title and commit details**（`squash_merge_commit_title: PR_TITLE` 和 `squash_merge_commit_message: COMMIT_MESSAGES`）。
 - 保护两个长期分支，让修改只能通过拉取请求进入。分支流程请阅读[贡献指南](../contributing/)。
 
 ## 拉取请求限制
@@ -37,6 +37,16 @@ description: 仓库设置、规则集、Pages 部署、Cloudflare 预览、分�
 这与临时交互限制不同，后者会在一段时间内限制评论、Issue 和拉取请求。
 
 `npm run setup:github` 目前还不会设置此限制，请在仓库设置界面中配置。创建上限也可以通过 REST API（`GET` 和 `PATCH /repos/{owner}/{repo}/interaction-limits/pulls/creation-cap`）修改，但基于账户年龄和已合并拉取请求的豁免规则只能在界面中配置。
+
+## 发布
+
+在 **Settings → General → Releases** 中开启 **Enable release immutability**。
+
+发布发布记录后，其 Git 标签和发布资源无法修改或删除。发布标题、说明、预发布状态和最新发布标记仍可更改。删除不可变发布后可以删除其标签，但该标签名称无法再次使用。
+
+不可变发布还会生成发布证明，记录标签、提交 SHA 和资源。需要附加资源时，请先把发布保存为草稿，然后再发布。
+
+也可以通过 `PUT /repos/{owner}/{repo}/immutable-releases` 开启发布不可变性。`npm run setup:github` 目前不会开启它。
 
 ## 规则集
 

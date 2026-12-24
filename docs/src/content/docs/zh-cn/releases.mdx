@@ -5,6 +5,8 @@ description: 由 Conventional Commits 和更新日志生成的发布说明。
 
 发布遵循语义化版本，并由 release-please 根据 Conventional Commits 准备。发布条目保持英语，因为同样的文本会提交到 `CHANGELOG.md` 并发布在 GitHub Releases 中。
 
+仓库已开启发布不可变性。发布发布记录后，其 Git 标签和资源无法修改或删除。发布标题和说明仍可编辑。需要附加资源时，请先创建草稿发布，再将其发布。
+
 本页面在构建时读取根目录的 `CHANGELOG.md`。条目周围的标题和介绍会翻译，条目本身保持英语。
 
 import Changelog from '../../../components/Changelog.astro';

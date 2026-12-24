@@ -45,15 +45,16 @@ npm run setup:github -- --yes
 - [ ] Topics are set: `github-template`, `repository-template`, `community-health`, `issue-forms`, `github-actions`, `release-please`, `astro-starlight`, `documentation`, `i18n`, `conventional-commits`, `prelude`.
 - [ ] Social preview is uploaded from `assets/brand/export/social-preview.png` (Settings, General, Social preview).
 - [ ] Features: Issues ON, Discussions ON, Projects ON, Wiki OFF.
+- [ ] Release immutability is ON (Settings, General, Releases): published release tags and assets cannot be modified or deleted; use draft releases first when attaching assets.
 - [ ] Template repository is OFF for generated projects (ON only for Prelude itself).
 
 ## 4. Merge settings
 
 - [ ] Allow squash merging ON; allow merge commits OFF; allow rebase merging OFF.
-- [ ] Automatically delete head branches OFF (so the `development` to `production` release pull request never deletes `development`). Delete feature and hotfix branches manually after merge.
-- [ ] Allow auto-merge OFF (maintainers merge pull requests manually; the template has no auto-merge workflow).
+- [ ] Automatically delete head branches ON (the protected `production` and `development` branches are not deleted; merged feature and hotfix branches are removed automatically).
+- [ ] Allow auto-merge ON (maintainers can enable auto-merge on individual pull requests; the template has no auto-merge workflow).
 - [ ] Always suggest updating pull request branches ON.
-- [ ] Default squash commit title is set to pull request title.
+- [ ] Default squash commit message is set to Pull request title and commit details.
 
 ### Pull request limits
 

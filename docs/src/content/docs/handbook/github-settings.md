@@ -16,8 +16,8 @@ This guide walks through the GitHub repository settings that `npm run setup:gith
 ## Merging and branches
 
 - Make `production` the default branch and keep `development` as the permanent integration branch. Never create `main`.
-- Allow squash merging only, turn off auto-delete of head branches (so the `development` to `production` release pull request cannot delete `development`), turn off auto-merge (maintainers merge pull requests manually) and enable branch update suggestions.
-- Set the default squash commit title to the pull request title.
+- Allow squash merging only, turn off merge commits and rebase merging, turn on automatically delete head branches (the `protect-production` and `protect-development` rulesets restrict deletions), turn on auto-merge (maintainers can enable it on individual pull requests; the template ships no auto-merge workflow) and enable branch update suggestions.
+- Set the default squash commit message to **Pull request title and commit details** (`squash_merge_commit_title: PR_TITLE` and `squash_merge_commit_message: COMMIT_MESSAGES`).
 - Protect both permanent branches so changes arrive only through pull requests. Read the [contributing guide](../contributing/) for the branch flow.
 
 ## Pull request limits
@@ -37,6 +37,16 @@ The limit applies only to users without write access. Maintainers and collaborat
 This is separate from temporary interaction limits, which restrict comments, issues and pull requests for a limited time.
 
 These limits are not part of `npm run setup:github` yet, so set them in the repository settings UI. The creation cap can also be changed through the REST API (`GET` and `PATCH /repos/{owner}/{repo}/interaction-limits/pulls/creation-cap`), while the account-age and merged pull request exemption rules are UI-only.
+
+## Releases
+
+Under **Settings → General → Releases**, turn on **Enable release immutability**.
+
+Once a release is published, its Git tag and release assets cannot be modified or deleted. Release titles, release notes, pre-release status and the latest release flag can still be changed. Deleting an immutable release lets you delete its tag, but the tag name cannot be reused.
+
+Immutable releases also generate a release attestation that records the tag, commit SHA and assets. Create a release as a draft first when you need to attach assets, then publish it.
+
+Release immutability can also be enabled with `PUT /repos/{owner}/{repo}/immutable-releases`. `npm run setup:github` does not enable it yet.
 
 ## Rulesets
 
