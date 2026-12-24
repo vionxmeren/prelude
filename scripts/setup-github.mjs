@@ -87,14 +87,12 @@ export const DESIRED_DISCUSSION_CATEGORIES = [
 
 export const MANUAL_GAPS = [
   'Upload the social preview image from assets/brand/export/social-preview.png (Settings -> General -> Social preview).',
-  'Enable Release immutability (Settings -> General -> Releases) or PUT /repos/OWNER/REPO/immutable-releases so published release tags and assets cannot be modified or deleted.',
   'Configure repository extras in Settings -> General: turn off Allow comments on individual commits, keep Include Git LFS objects in archives off, keep Limit how many branches and tags can be updated in a single push off, and keep Auto-close issues with merged linked pull requests on.',
-  'Configure Actions permissions (Settings -> Actions -> General): allow the repository owner and selected non-owner actions (GitHub-authored actions, verified creators and the pinned third-party actions used by the workflows), and keep Require actions to be pinned to a full-length commit SHA on.',
   'Configure GitHub Copilot (Settings -> Copilot): code review, security, approvals, sandbox, policies, automations, validation tools and Dreaming. Dreaming is recommended ON unless the repo is on a budget plan; it requires Copilot Pro, Pro+ or Max.',
   'Configure Agent suggestions for issues (Settings -> Planning -> Agent suggestions for issues) to Full automation.',
   'Configure private vulnerability reporting submission requirements (Settings -> Security and quality -> Advanced Security -> Private vulnerability reporting): Require a CWE assignment ON, Daily advisory limit 10, and add trusted reporters only for researchers with a useful reporting track record.',
   'Optional: connect Cloudflare Pages Git integration (root /, build command npm run docs:build, output docs/dist, Node 24) or set PUBLIC_CF_ANALYTICS_TOKEN only if preview builds or analytics are wanted.',
-  'Configure Pull request limits (Settings -> Moderation options -> Interaction limits): enable the limit for users without write access, set 5 open pull requests per user, count drafts, exempt contributors with at least 10 merged pull requests, leave account-age exemption off, and keep the exemption list empty by default.',
+  'Configure Pull request limit exemption rules and bypass list (Settings -> Moderation options -> Interaction limits): the creation cap is applied by setup; leave account-age exemption off, set merged pull request exemption to 10, and keep the exemption list empty by default.',
   'Create fine-grained PATs: RELEASE_PLEASE_TOKEN (contents and pull requests: write). Generated projects also need TEMPLATE_SYNC_TOKEN (contents and pull requests: write for the template and the generated repo). Set them with gh secret set.',
   'Finish Project views and built-in workflows in the GitHub UI; Project v2 views and workflows may be UI-only.',
   'Optional: add a custom domain and docs/public/CNAME.',
@@ -258,6 +256,37 @@ export function buildActionsWorkflowPermissionsPayload() {
 
 export function buildForkApprovalPayload() {
   return { approval_policy: 'first_time_contributors' };
+}
+
+export function buildPullRequestCreationCapPayload() {
+  return { enabled: true, max_open_pull_requests: 5, include_drafts: true };
+}
+
+export function buildActionsPermissionsPayload() {
+  return { enabled: true, allowed_actions: 'selected', sha_pinning_required: true };
+}
+
+export const SELECTED_ACTION_PATTERNS = [
+  'amannn/action-semantic-pull-request@*',
+  'AndreasAugustin/actions-template-sync@*',
+  'crate-ci/typos@*',
+  'crazy-max/ghaction-github-labeler@*',
+  'googleapis/release-please-action@*',
+  'ibiqlik/action-yamllint@*',
+  'lycheeverse/lychee-action@*',
+  'ossf/scorecard-action@*',
+  'pnpm/action-setup@*',
+  'raven-actions/actionlint@*',
+  'withastro/action@*',
+  'zizmorcore/zizmor-action@*',
+];
+
+export function buildSelectedActionsPayload() {
+  return {
+    github_owned_allowed: true,
+    verified_allowed: true,
+    patterns_allowed: [...SELECTED_ACTION_PATTERNS],
+  };
 }
 
 export function buildBranchRuleset({ name, branch, dependabotActorId = DEPENDABOT_APP_ID }) {
@@ -546,6 +575,29 @@ function buildDryRunSteps(context) {
           endpoint: `/repos/${fullRepo}/actions/permissions/fork-pr-contributor-approval`,
           payload: buildForkApprovalPayload(),
           description: 'Require approval for fork pull requests from first-time contributors',
+        },
+        {
+          method: 'PUT',
+          endpoint: `/repos/${fullRepo}/immutable-releases`,
+          description: 'Enable release immutability',
+        },
+        {
+          method: 'PATCH',
+          endpoint: `/repos/${fullRepo}/interaction-limits/pulls/creation-cap`,
+          payload: buildPullRequestCreationCapPayload(),
+          description: 'Set pull request creation cap to 5 open pull requests per user, counting drafts',
+        },
+        {
+          method: 'PUT',
+          endpoint: `/repos/${fullRepo}/actions/permissions`,
+          payload: buildActionsPermissionsPayload(),
+          description: 'Allow owner and selected actions with full-length SHA pinning',
+        },
+        {
+          method: 'PUT',
+          endpoint: `/repos/${fullRepo}/actions/permissions/selected-actions`,
+          payload: buildSelectedActionsPayload(),
+          description: 'Allow GitHub-authored, verified and pinned third-party actions used by the workflows',
         },
       ],
       notes: [
@@ -1226,6 +1278,115 @@ export async function runSetupGithub(options = {}) {
       }
     }
 
+    const immutableRes = await apiRequest('GET', `/repos/${fullRepo}/immutable-releases`);
+    if (immutableRes.ok && immutableRes.json?.enabled === true) {
+      details.push('Release immutability is already enabled.');
+    } else {
+      const res = await apiRequest('PUT', `/repos/${fullRepo}/immutable-releases`);
+      if (res.ok) details.push('Enabled release immutability.');
+      else {
+        failures.push('Could not enable release immutability.');
+        manualFallback.push(
+          'Enable release immutability in Settings -> General -> Releases.',
+        );
+      }
+    }
+
+    const desiredCap = buildPullRequestCreationCapPayload();
+    const capRes = await apiRequest(
+      'GET',
+      `/repos/${fullRepo}/interaction-limits/pulls/creation-cap`,
+    );
+    if (
+      capRes.ok &&
+      capRes.json?.enabled === desiredCap.enabled &&
+      capRes.json?.max_open_pull_requests === desiredCap.max_open_pull_requests &&
+      capRes.json?.include_drafts === desiredCap.include_drafts
+    ) {
+      details.push(
+        'Pull request creation cap is already set to 5 open pull requests per user, counting drafts.',
+      );
+    } else {
+      const res = await apiRequest(
+        'PATCH',
+        `/repos/${fullRepo}/interaction-limits/pulls/creation-cap`,
+        desiredCap,
+      );
+      if (res.ok) {
+        details.push(
+          'Set pull request creation cap to 5 open pull requests per user, counting drafts.',
+        );
+      } else {
+        failures.push('Could not set pull request creation cap.');
+        manualFallback.push(
+          'Settings -> Moderation options -> Interaction limits -> Pull request limits: enable the limit, set 5, and count drafts.',
+        );
+      }
+    }
+
+    const desiredActions = buildActionsPermissionsPayload();
+    const actionsRes = await apiRequest('GET', `/repos/${fullRepo}/actions/permissions`);
+    if (
+      actionsRes.ok &&
+      actionsRes.json?.enabled === desiredActions.enabled &&
+      actionsRes.json?.allowed_actions === desiredActions.allowed_actions &&
+      actionsRes.json?.sha_pinning_required === desiredActions.sha_pinning_required
+    ) {
+      details.push('Actions permissions already allow owner and selected actions with SHA pinning.');
+    } else {
+      const res = await apiRequest(
+        'PUT',
+        `/repos/${fullRepo}/actions/permissions`,
+        desiredActions,
+      );
+      if (res.ok) details.push('Set Actions permissions to owner and selected actions with SHA pinning.');
+      else {
+        failures.push('Could not set Actions permissions.');
+        manualFallback.push(
+          'Settings -> Actions -> General -> Actions permissions: allow owner and selected actions, and require full-length commit SHA pinning.',
+        );
+      }
+    }
+
+    const desiredSelected = buildSelectedActionsPayload();
+    const selectedRes = await apiRequest(
+      'GET',
+      `/repos/${fullRepo}/actions/permissions/selected-actions`,
+    );
+    const samePatterns =
+      selectedRes.ok &&
+      Array.isArray(selectedRes.json?.patterns_allowed) &&
+      [...selectedRes.json.patterns_allowed].sort().join('\n') ===
+        [...desiredSelected.patterns_allowed].sort().join('\n');
+    if (
+      samePatterns &&
+      selectedRes.json?.github_owned_allowed === desiredSelected.github_owned_allowed &&
+      selectedRes.json?.verified_allowed === desiredSelected.verified_allowed
+    ) {
+      details.push(
+        'Selected actions already allow GitHub-authored, verified and pinned third-party actions.',
+      );
+    } else {
+      const res = await apiRequest(
+        'PUT',
+        `/repos/${fullRepo}/actions/permissions/selected-actions`,
+        desiredSelected,
+      );
+      if (res.ok) {
+        details.push(
+          'Set selected actions to GitHub-authored, verified and pinned third-party actions.',
+        );
+      } else {
+        failures.push('Could not set selected actions.');
+        manualFallback.push(
+          'Settings -> Actions -> General -> Actions permissions: allow GitHub-authored actions, verified creators and the pinned third-party actions used by the workflows.',
+        );
+      }
+    }
+
+    notes.push(
+      'Pull request limit exemption rules (account age, merged pull requests) and the bypass list are UI-only; the creation cap is applied above.',
+    );
     notes.push(
       'Dependency graph is enabled by default on public repositories; verify it in Settings -> Security if needed.',
     );

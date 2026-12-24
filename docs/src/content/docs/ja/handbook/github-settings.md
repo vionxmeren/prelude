@@ -37,7 +37,7 @@ description: リポジトリ設定、ルールセット、Pages のデプロイ�
 
 これは、コメント、Issue、プルリクエストを一時的に制限する一時的なインタラクション制限とは別の機能です。
 
-この上限はまだ `npm run setup:github` では設定しないため、リポジトリ設定の画面で設定してください。作成上限は REST API（`GET` と `PATCH /repos/{owner}/{repo}/interaction-limits/pulls/creation-cap`）からも変更できますが、アカウント経過日数とマージ済みプルリクエストによる除外ルールは画面でのみ設定できます。
+`npm run setup:github` は作成上限を REST API（`GET` と `PATCH /repos/{owner}/{repo}/interaction-limits/pulls/creation-cap`）で適用します。アカウント経過日数とマージ済みプルリクエストによる除外ルールとバイパスリストは画面でのみ設定できます。
 
 ## リリース
 
@@ -47,7 +47,7 @@ description: リポジトリ設定、ルールセット、Pages のデプロイ�
 
 変更不可のリリースは、タグ、コミット SHA、アセットを記録するリリース証明も生成します。アセットを添付する必要がある場合は、先に下書きとしてリリースを作成してから公開します。
 
-リリースの変更不可は `PUT /repos/{owner}/{repo}/immutable-releases` でも有効にできます。`npm run setup:github` はまだこれを有効にしません。
+リリースの変更不可は `PUT /repos/{owner}/{repo}/immutable-releases` でも有効にでき、`npm run setup:github` が有効にします。
 
 ## コミット、アーカイブ、プッシュ、Issue
 
@@ -80,7 +80,7 @@ Web ベースのコミットのサインオフでは、GitHub の Web インタ�
 
 フルレングスの SHA への固定は、所有者と GitHub が作成したアクションを含むすべてのアクションに適用されます。再利用可能なワークフローはタグで参照できます。
 
-これらの設定はまだ `npm run setup:github` では適用されません。リポジトリ設定の画面、または `PUT /repos/{owner}/{repo}/actions/permissions` で設定します。
+`npm run setup:github` はこれらの設定を `PUT /repos/{owner}/{repo}/actions/permissions` と `PUT /repos/{owner}/{repo}/actions/permissions/selected-actions` で適用します。
 
 ## GitHub Copilot
 
@@ -225,4 +225,4 @@ Cloudflare Web Analytics は任意で、Cookie を使わずプライバシーに
 
 ## 自動セットアップ
 
-`npm run setup:github` は、リポジトリの説明、機能、マージ設定、セキュリティ機能、Pages のソース、ルールセット、Discussions のカテゴリ、ラベル、変数、シークレットの入力、Projects v2 ボードの作成を可能な範囲で試みます。ドライランの出力と表示される手動の不足分を確認してください。よくある質問は [カスタマイズガイド](customize/) と [FAQ](faq/) を読んでください。
+`npm run setup:github` は、リポジトリの説明、機能、マージ設定、セキュリティ機能、プルリクエスト作成上限、Actions の権限、リリースの変更不可、Pages のソース、ルールセット、Discussions のカテゴリ、ラベル、変数、シークレットの入力、Projects v2 ボードの作成を可能な範囲で試みます。ドライランの出力と表示される手動の不足分を確認してください。よくある質問は [カスタマイズガイド](customize/) と [FAQ](faq/) を読んでください。
