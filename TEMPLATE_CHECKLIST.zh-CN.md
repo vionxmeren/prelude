@@ -46,6 +46,10 @@ npm run setup:github -- --yes
 - [ ] 已从 `assets/brand/export/social-preview.png` 上传社交预览图（Settings、General、Social preview）。
 - [ ] 功能设置：Issues 开启、Discussions 开启、Projects 开启、Wiki 关闭。
 - [ ] 发布不可变性已开启（Settings、General、Releases）：已发布发布的标签和资源无法修改或删除；需要附加资源时先使用草稿发布。
+- [ ] Commits：要求贡献者在基于网页的提交上签署开启；允许对单个提交发表评论关闭。
+- [ ] Archives：在归档中包含 Git LFS 对象关闭。
+- [ ] Pushes：限制单次推送中可以更新的分支和标签数量关闭（公开预览）。
+- [ ] Issues：合并已链接的拉取请求时自动关闭 Issue 开启。
 - [ ] 生成的项目关闭 Template repository（仅 Prelude 本身开启）。
 
 ## 4. 合并设置

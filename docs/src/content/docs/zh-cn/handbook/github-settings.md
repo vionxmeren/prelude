@@ -48,6 +48,22 @@ description: 仓库设置、规则集、Pages 部署、Cloudflare 预览、分�
 
 也可以通过 `PUT /repos/{owner}/{repo}/immutable-releases` 开启发布不可变性。`npm run setup:github` 目前不会开启它。
 
+## 提交、归档、推送和 Issue
+
+在 **Settings → General** 的 Commits、Archives、Pushes 和 Issues 部分设置以下选项：
+
+| 设置 | 值 |
+| --- | --- |
+| 要求贡献者在基于网页的提交上签署 | 开启 |
+| 允许对单个提交发表评论 | 关闭 |
+| 在归档中包含 Git LFS 对象 | 关闭 |
+| 限制单次推送中可以更新的分支和标签数量 | 关闭（公开预览） |
+| 合并已链接的拉取请求时自动关闭 Issue | 开启 |
+
+基于网页的提交签署要求贡献者对通过 GitHub 网页界面创建的提交确认 Developer Certificate of Origin（DCO）；本地提交仍需要单独签署。关闭提交评论会隐藏提交上的评论表单，但不会删除已有评论。除非项目使用 Git LFS，否则保持归档不包含 Git LFS 对象，因为下载归档会计入带宽用量。默认关闭单次推送的分支和标签限制：该功能处于公开预览，会阻止 `git push --mirror`，并拒绝更新超过所设上限的分支或标签的推送。开启自动关闭后，合并链接的拉取请求会让对应 Issue 自动关闭。
+
+`npm run setup:github` 会通过 REST API 设置 `web_commit_signoff_required`。此表中的其他选项在仓库设置界面中配置。
+
 ## 规则集
 
 | 规则集 | 目标 | 主要规则 |

@@ -46,6 +46,10 @@ npm run setup:github -- --yes
 - [ ] Social preview is uploaded from `assets/brand/export/social-preview.png` (Settings, General, Social preview).
 - [ ] Features: Issues ON, Discussions ON, Projects ON, Wiki OFF.
 - [ ] Release immutability is ON (Settings, General, Releases): published release tags and assets cannot be modified or deleted; use draft releases first when attaching assets.
+- [ ] Commits: require contributors to sign off on web-based commits ON; allow comments on individual commits OFF.
+- [ ] Archives: include Git LFS objects in archives OFF.
+- [ ] Pushes: limit how many branches and tags can be updated in a single push OFF (public preview).
+- [ ] Issues: auto-close issues with merged linked pull requests ON.
 - [ ] Template repository is OFF for generated projects (ON only for Prelude itself).
 
 ## 4. Merge settings
