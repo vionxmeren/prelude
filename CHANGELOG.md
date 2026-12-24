@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.2](https://github.com/vionxmeren/prelude/compare/v0.1.1...v0.1.2) (2026-12-24)
+
+
+### Bug Fixes
+
+* promote development to production ([#33](https://github.com/vionxmeren/prelude/issues/33)) ([6d15748](https://github.com/vionxmeren/prelude/commit/6d15748fcb5474ac4648896c51448fdd62b14a7f))
+
 ## [0.1.1](https://github.com/vionxmeren/prelude/compare/v0.1.0...v0.1.1) (2026-12-23)
 
 
