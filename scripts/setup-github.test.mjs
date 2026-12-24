@@ -318,6 +318,7 @@ test('repository payload builders are stable and produce minimal patches', () =>
   assert.equal(desired.allow_update_branch, true);
   assert.equal(desired.squash_merge_commit_title, 'PR_TITLE');
   assert.equal(desired.squash_merge_commit_message, 'COMMIT_MESSAGES');
+  assert.equal(desired.web_commit_signoff_required, true);
   assert.deepEqual(diffRepoPatch(desired, desired), {});
   const patch = diffRepoPatch(
     { ...desired, has_wiki: true, allow_squash_merge: false, description: 'Old' },

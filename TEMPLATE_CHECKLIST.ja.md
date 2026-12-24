@@ -46,6 +46,10 @@ npm run setup:github -- --yes
 - [ ] `assets/brand/export/social-preview.png` からソーシャルプレビューをアップロードしています（Settings、General、Social preview）。
 - [ ] 機能は Issues がオン、Discussions がオン、Projects がオン、Wiki がオフです。
 - [ ] リリースの変更不可がオンです（Settings、General、Releases）: 公開したリリースのタグとアセットは変更も削除もできません。アセットを添付する場合は先に下書きリリースを使います。
+- [ ] Commits: Web ベースのコミットでコントリビューターにサインオフを必須にするがオン、個々のコミットへのコメントを許可するがオフです。
+- [ ] Archives: アーカイブに Git LFS オブジェクトを含めるがオフです。
+- [ ] Pushes: 1 回のプッシュで更新できるブランチとタグの数を制限するがオフです（パブリックプレビュー）。
+- [ ] Issues: マージされたリンク済みプルリクエストで Issue を自動クローズするがオンです。
 - [ ] 生成プロジェクトでは Template repository がオフです（Prelude 本体のみオン）。
 
 ## 4. マージ設定

@@ -48,6 +48,22 @@ Immutable releases also generate a release attestation that records the tag, com
 
 Release immutability can also be enabled with `PUT /repos/{owner}/{repo}/immutable-releases`. `npm run setup:github` does not enable it yet.
 
+## Commits, archives, pushes and issues
+
+Under **Settings → General**, set these options in the Commits, Archives, Pushes and Issues sections:
+
+| Setting | Value |
+| --- | --- |
+| Require contributors to sign off on web-based commits | On |
+| Allow comments on individual commits | Off |
+| Include Git LFS objects in archives | Off |
+| Limit how many branches and tags can be updated in a single push | Off (public preview) |
+| Auto-close issues with merged linked pull requests | On |
+
+Web-based commit sign-off requires contributors to affirm the Developer Certificate of Origin (DCO) for commits made through the GitHub web interface; local commits still need their own sign-off. Turning off commit comments hides the comment form on commits without removing existing comments. Leave Git LFS objects out of generated archives unless the project uses Git LFS, because archive downloads count toward bandwidth. Leave the single-push branch and tag limit off by default: it is in public preview, blocks `git push --mirror`, and rejects pushes that update more branches or tags than the configured maximum. Auto-close keeps linked issues closing when their pull request merges.
+
+`npm run setup:github` sets `web_commit_signoff_required` through the REST API. The other options in this table are set in the repository settings UI.
+
 ## Rulesets
 
 | Ruleset | Target | Main rules |
