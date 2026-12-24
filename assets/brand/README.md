@@ -2,7 +2,7 @@
 
 Monochrome, editorial, calm. Tagline: **"Start every repository on the right note."**
 
-All artwork here is hand-authored SVG. No AI image generation, no raster stock art, no third-party logos.
+All artwork here is hand-authored SVG except the logo mark, which is the Keyline Icons Notebook Pen glyph (MIT). No AI image generation and no raster stock art.
 
 ## Palette
 
@@ -17,12 +17,37 @@ Use only these tokens. No extra colors, gradients, shadows, or filters. Text pai
 
 ## Mark
 
-- Open ring on a 24 unit grid with a 2 unit stroke and round caps and joins.
-- The ring is broken at the top right, with a short vertical stem and a solid dot at the threshold.
-- Reads as a "P" monogram, a prompt caret, and a note on a staff.
+- Logo mark: the Keyline Icons Notebook Pen glyph on a 24 unit grid with a 2 unit stroke and round caps and joins (<https://keylineicons.com/icons/notebook-pen>).
 - Drawn with `currentColor` so it can sit on light or dark surfaces.
 - `logo.svg` uses Ink. `logo-light.svg` uses Paper for dark surfaces.
 - Favicon uses the Paper mark on an Ink rounded square for contrast in any browser theme.
+- The Notebook Pen glyph is MIT licensed by Keyline Icons (copyright Keyline Icons, <https://keylineicons.com>).
+
+### Logo license
+
+```text
+MIT License
+
+Copyright (c) Keyline Icons (https://keylineicons.com)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
 
 ## Files
 
