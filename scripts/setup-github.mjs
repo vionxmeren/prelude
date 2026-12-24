@@ -88,6 +88,7 @@ export const DESIRED_DISCUSSION_CATEGORIES = [
 export const MANUAL_GAPS = [
   'Upload the social preview image from assets/brand/export/social-preview.png (Settings -> General -> Social preview).',
   'Optional: connect Cloudflare Pages Git integration (root /, build command npm run docs:build, output docs/dist, Node 24) or set PUBLIC_CF_ANALYTICS_TOKEN only if preview builds or analytics are wanted.',
+  'Configure Pull request limits (Settings -> Moderation options -> Interaction limits): enable the limit for users without write access, set 5 open pull requests per user, count drafts, exempt contributors with at least 10 merged pull requests, leave account-age exemption off, and keep the exemption list empty by default.',
   'Create fine-grained PATs: RELEASE_PLEASE_TOKEN (contents and pull requests: write). Generated projects also need TEMPLATE_SYNC_TOKEN (contents and pull requests: write for the template and the generated repo). Set them with gh secret set.',
   'Finish Project views and built-in workflows in the GitHub UI; Project v2 views and workflows may be UI-only.',
   'Optional: add a custom domain and docs/public/CNAME.',
