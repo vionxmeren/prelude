@@ -45,15 +45,16 @@ npm run setup:github -- --yes
 - [ ] トピックが設定されています: `github-template`、`repository-template`、`community-health`、`issue-forms`、`github-actions`、`release-please`、`astro-starlight`、`documentation`、`i18n`、`conventional-commits`、`prelude`。
 - [ ] `assets/brand/export/social-preview.png` からソーシャルプレビューをアップロードしています（Settings、General、Social preview）。
 - [ ] 機能は Issues がオン、Discussions がオン、Projects がオン、Wiki がオフです。
+- [ ] リリースの変更不可がオンです（Settings、General、Releases）: 公開したリリースのタグとアセットは変更も削除もできません。アセットを添付する場合は先に下書きリリースを使います。
 - [ ] 生成プロジェクトでは Template repository がオフです（Prelude 本体のみオン）。
 
 ## 4. マージ設定
 
 - [ ] Squash merging を許可し、merge commits と rebase merging は許可しません。
-- [ ] ヘッドブランチの自動削除がオフです（`development` から `production` へのリリースプルリクエストで `development` が削除されないようにするため）。マージ後、feature と hotfix のブランチは手動で削除します。
-- [ ] 自動マージがオフです（メンテナーが手動でマージし、テンプレートには自動マージのワークフローがありません）。
+- [ ] ヘッドブランチの自動削除がオンです（保護された `production` と `development` は削除されず、マージ済みの feature と hotfix ブランチは自動で削除されます）。
+- [ ] 自動マージがオンです（メンテナーが個別のプルリクエストで自動マージを有効にできます。テンプレートには自動マージのワークフローがありません）。
 - [ ] プルリクエストのブランチ更新を常に提案する設定がオンです。
-- [ ] Squash コミットの既定のタイトルがプルリクエストのタイトルになっています。
+- [ ] Squash コミットの既定のコミットメッセージが Pull request title and commit details になっています。
 
 ### プルリクエストの制限
 

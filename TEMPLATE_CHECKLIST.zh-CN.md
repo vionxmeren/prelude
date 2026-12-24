@@ -45,15 +45,16 @@ npm run setup:github -- --yes
 - [ ] 已设置主题标签：`github-template`、`repository-template`、`community-health`、`issue-forms`、`github-actions`、`release-please`、`astro-starlight`、`documentation`、`i18n`、`conventional-commits`、`prelude`。
 - [ ] 已从 `assets/brand/export/social-preview.png` 上传社交预览图（Settings、General、Social preview）。
 - [ ] 功能设置：Issues 开启、Discussions 开启、Projects 开启、Wiki 关闭。
+- [ ] 发布不可变性已开启（Settings、General、Releases）：已发布发布的标签和资源无法修改或删除；需要附加资源时先使用草稿发布。
 - [ ] 生成的项目关闭 Template repository（仅 Prelude 本身开启）。
 
 ## 4. 合并设置
 
 - [ ] 允许 squash merging；关闭 merge commits；关闭 rebase merging。
-- [ ] 自动删除头分支已关闭（避免 `development` 到 `production` 的发布拉取请求删除 `development`）。合并后手动删除 feature 和 hotfix 分支。
-- [ ] 允许自动合并已关闭（由维护者手动合并，模板不附带自动合并工作流）。
+- [ ] 自动删除头分支已开启（受保护的 `production` 和 `development` 不会被删除；已合并的 feature 和 hotfix 分支会自动删除）。
+- [ ] 允许自动合并已开启（维护者可以在单个拉取请求上启用自动合并；模板不附带自动合并工作流）。
 - [ ] 始终建议更新拉取请求分支已开启。
-- [ ] 默认 squash 提交标题设为拉取请求标题。
+- [ ] 默认 squash 提交信息设为 Pull request title and commit details。
 
 ### 拉取请求限制
 
