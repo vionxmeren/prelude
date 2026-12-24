@@ -46,42 +46,42 @@ export const DESIRED_DISCUSSION_CATEGORIES = [
     slug: 'announcements',
     format: 'ANNOUNCEMENT',
     emoji: ':mega:',
-    description: 'Updates and announcements from the maintainers.',
+    description: 'Release notes, template updates and important changes from maintainers.',
   },
   {
     name: 'General',
     slug: 'general',
     format: 'OPEN',
     emoji: ':speech_balloon:',
-    description: 'General discussion about the project.',
+    description: 'General chat about the project.',
   },
   {
     name: 'Ideas',
     slug: 'ideas',
     format: 'OPEN',
     emoji: ':bulb:',
-    description: 'Share ideas and suggestions for the project.',
+    description: 'Share ideas for the project before opening a feature request.',
   },
   {
     name: 'Q&A',
     slug: 'q-a',
     format: 'QUESTION',
     emoji: ':pray:',
-    description: 'Ask questions and get answers from the community.',
+    description: 'Ask for help with setup, CI or docs. Answers can be marked as the solution.',
   },
   {
     name: 'Show and tell',
     slug: 'show-and-tell',
     format: 'OPEN',
     emoji: ':raised_hands:',
-    description: 'Show what you built with the project.',
+    description: 'Share sites, tools and projects built from the template.',
   },
   {
     name: 'Polls',
     slug: 'polls',
     format: 'POLL',
-    emoji: ':bar_chart:',
-    description: 'Ask the community for their opinion.',
+    emoji: ':ballot_box:',
+    description: 'Vote on template defaults, tooling and direction.',
   },
 ];
 
@@ -208,6 +208,7 @@ export function buildRepoDesiredFields({ description, homepage, isTemplate }) {
     has_discussions: true,
     has_projects: true,
     has_wiki: false,
+    pull_request_creation_policy: 'collaborators_only',
     is_template: Boolean(isTemplate),
     allow_squash_merge: true,
     allow_merge_commit: false,
@@ -251,7 +252,7 @@ export function buildSecurityPayload() {
 export function buildActionsWorkflowPermissionsPayload() {
   return {
     default_workflow_permissions: 'read',
-    can_approve_pull_request_reviews: false,
+    can_approve_pull_request_reviews: true,
   };
 }
 
